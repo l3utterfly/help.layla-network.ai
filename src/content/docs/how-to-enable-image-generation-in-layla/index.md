@@ -214,6 +214,7 @@ On-device models are not the only route. Layla's agents can generate images too,
 - [Nano Banana API in Layla: AI chat with image generation](/how-to-use-the-google-nano-banana-image-generation-agent/) connects Google's Nano Banana model with an API key from Google AI Studio.
 - [OpenRouter image generation in Layla](/how-to-use-the-openrouter-image-generation-agent/) connects image models from many companies, such as FLUX, Seedream and GPT Image, with one OpenRouter API key.
 - [NanoGPT image generation in Layla](/how-to-create-a-nanogpt-image-generation-agent-in-layla/) builds an agent step by step that uses NanoGPT's pay-as-you-go image models, such as HiDream, FLUX and SDXL, and explains its code line by line.
+- [Consistent AI character images with reference photos](/how-to-create-a-nanogpt-reference-image-agent-in-layla/) builds a NanoGPT agent that sends reference photos to MiniMax H3 Image Edit, so the same person appears in every picture.
 
 ## Frequently asked questions
 
