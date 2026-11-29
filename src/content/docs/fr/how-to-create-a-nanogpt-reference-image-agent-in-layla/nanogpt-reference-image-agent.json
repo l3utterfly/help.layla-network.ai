@@ -1,0 +1,35 @@
+{
+  "id": "nanogpt-reference-image",
+  "name": "NanoGPT Reference Image",
+  "description": "Generate images with NanoGPT's MiniMax H3 Image Edit, keeping the person in a reference photo consistent. Set API_KEY in the eval code first. Set Image Generation to No Image Generation so Layla does not also answer the tag.",
+  "systemPrompt": "You can create images. When {{user}} asks to see, draw, paint, picture or imagine something, end your reply with one tag:\n\n<stable_diffusion_prompt>your image prompt here</stable_diffusion_prompt>\n\nWrite the prompt in English on one line, under 75 words: describe the scene, setting, pose, clothing, lighting, framing and style. Do not use backticks, dollar signs, backslashes or other tags inside the prompt. Use at most one tag per reply. If generating an image fails, tell {{user}} and retry at most once.",
+  "version": 1,
+  "enabled": false,
+  "auto_triggered": false,
+  "triggers": [
+    {
+      "type": "on_regex",
+      "data": {
+        "regex": "/<stable_diffusion_prompt>([^`$\\\\]*?)<\\/stable_diffusion_prompt>/",
+        "trigger_on_output": true
+      },
+      "exclusivity": "AND"
+    }
+  ],
+  "toolsData": [
+    {
+      "toolId": "eval",
+      "parameters": {
+        "code": "// NanoGPT image generation with reference images (MiniMax H3 Image Edit).\n//\n// The output trigger captures the image prompt from the model's reply. Each\n// reference image is downloaded in-app and sent as a base64 data URL; if a\n// download fails, its HTTPS URL is passed to NanoGPT to fetch instead. The\n// generated image is saved to the character workspace and its relative path is\n// handed to the display-image step.\n\n// --- Settings: the only part to edit -----------------------------------------\nconst API_KEY = \"YOUR_NANOGPT_API_KEY\";\nconst MODEL = \"minimax-h3/image-edit\";\nconst RESOLUTION = \"1k\";\nconst OUTPUT_FORMAT = \"jpeg\"; // jpeg, png or webp\n// 1 to 9 HTTPS image URLs (PNG, JPEG or WebP).\n// Default: \"Smiling in a cornfield\" by Allef Vinicius, CC0 1.0 (public domain),\n// https://commons.wikimedia.org/wiki/File:Smiling_in_a_cornfield_(Unsplash).jpg\nconst REFERENCE_IMAGES = [\n  \"https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Smiling_in_a_cornfield_%28Unsplash%29.jpg/1280px-Smiling_in_a_cornfield_%28Unsplash%29.jpg\",\n];\n// Prepended to the model's prompt, so the character never has to know about the\n// reference images.\nconst PROMPT_PREFIX = \"Keep the person in the reference image consistent.\";\n// -----------------------------------------------------------------------------\n\nconst ENDPOINT = \"https://api.nano-gpt.com/api/v1/images\";\n// The trigger regex rejects backticks, \"$\" and backslashes, so the captured\n// prompt cannot close this literal or interpolate code.\nconst PROMPT = String.raw`{{match$1}}`.trim();\n\nfunction mimeFromBase64(b64) {\n  if (b64.startsWith(\"/9j/\")) return \"image/jpeg\";\n  if (b64.startsWith(\"iVBOR\")) return \"image/png\";\n  if (b64.startsWith(\"UklGR\")) return \"image/webp\";\n  return null;\n}\n\nasync function toReference(url) {\n  try {\n    // Wikimedia and some other hosts throttle or refuse requests without a\n    // descriptive User-Agent.\n    const response = await fetch(url, {\n      headers: { \"User-Agent\": \"LaylaNanoGPTImageAgent/1.0 (https://www.layla-network.ai)\" },\n    });\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const b64 = (await response.bytes()).toBase64();\n    const mime = mimeFromBase64(b64);\n    if (!mime) throw new Error(\"not a PNG, JPEG or WebP image\");\n    return `data:${mime};base64,${b64}`;\n  } catch (error) {\n    console.log(`Reference download failed (${error.message}); sending the URL instead.`);\n    return url;\n  }\n}\n\nasync function generate() {\n  if (!PROMPT) throw new Error(\"The image prompt is empty.\");\n  if (!API_KEY || API_KEY.startsWith(\"YOUR_\")) {\n    throw new Error(\"Set API_KEY in the NanoGPT Reference Image agent.\");\n  }\n  if (REFERENCE_IMAGES.length < 1 || REFERENCE_IMAGES.length > 9) {\n    throw new Error(\"REFERENCE_IMAGES must list 1 to 9 image URLs.\");\n  }\n\n  console.log(\"Preparing reference images...\");\n  const references = [];\n  for (const url of REFERENCE_IMAGES) references.push(await toReference(url));\n\n  console.log(\"Generating image with NanoGPT...\");\n  const response = await fetch(ENDPOINT, {\n    method: \"POST\",\n    headers: {\n      Authorization: `Bearer ${API_KEY}`,\n      \"Content-Type\": \"application/json\",\n    },\n    body: JSON.stringify({\n      model: MODEL,\n      prompt: PROMPT_PREFIX ? `${PROMPT_PREFIX} ${PROMPT}` : PROMPT,\n      input_references: references,\n      resolution: RESOLUTION,\n      output_format: OUTPUT_FORMAT,\n      response_format: \"b64_json\",\n      n: 1,\n    }),\n  });\n  const text = await response.text();\n  if (!response.ok) {\n    throw new Error(`NanoGPT returned HTTP ${response.status}: ${text.slice(0, 500)}`);\n  }\n\n  let item;\n  try {\n    item = (JSON.parse(text).data || [])[0];\n  } catch (error) {\n    throw new Error(`NanoGPT returned invalid JSON: ${text.slice(0, 500)}`);\n  }\n  if (!item) throw new Error(`NanoGPT returned no image: ${text.slice(0, 500)}`);\n\n  let base64;\n  if (item.b64_json) {\n    base64 = item.b64_json.replace(/^data:[^,]*,/, \"\");\n  } else if (item.url) {\n    const download = await fetch(item.url);\n    if (!download.ok) throw new Error(`Image download failed with HTTP ${download.status}.`);\n    base64 = (await download.bytes()).toBase64();\n  } else {\n    throw new Error(`NanoGPT response had no image data: ${text.slice(0, 500)}`);\n  }\n\n  const mime = mimeFromBase64(base64) || \"image/png\";\n  const ext = mime === \"image/jpeg\" ? \"jpg\" : mime.slice(\"image/\".length);\n  const filename = `nanogpt_${Date.now()}.${ext}`;\n  await layla.utils.saveFile(filename, base64);\n  return filename;\n}\n\ngenerate();\n"
+      },
+      "ai_decides_input": false
+    },
+    {
+      "toolId": "display-image",
+      "parameters": {
+        "imagePath": "{{input}}"
+      },
+      "ai_decides_input": false
+    }
+  ]
+}

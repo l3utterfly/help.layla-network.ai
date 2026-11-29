@@ -195,6 +195,7 @@ Inference Settings는 기본값일 뿐입니다. 각 사용자 지정 캐릭터�
 - [Layla의 Nano Banana API](/ko/how-to-use-the-google-nano-banana-image-generation-agent/): Google AI Studio API 키로 Google 모델 연결.
 - [Layla의 OpenRouter 이미지 생성](/ko/how-to-use-the-openrouter-image-generation-agent/): OpenRouter API 키 하나로 FLUX, Seedream, GPT Image 등 여러 회사의 이미지 모델 연결.
 - [Layla의 NanoGPT 이미지 생성](/ko/how-to-create-a-nanogpt-image-generation-agent-in-layla/): HiDream, FLUX, SDXL 등 NanoGPT의 종량제 이미지 모델을 쓰는 에이전트를 단계별로 만들고 코드를 한 줄씩 설명.
+- [참조 사진으로 일관된 AI 캐릭터 이미지 만들기](/ko/how-to-create-a-nanogpt-reference-image-agent-in-layla/): 참조 사진을 MiniMax H3 Image Edit에 보내 모든 이미지에 같은 사람이 나오게 하는 NanoGPT 에이전트 만들기.
 
 ## 자주 묻는 질문
 

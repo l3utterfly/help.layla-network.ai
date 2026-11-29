@@ -195,6 +195,7 @@ Les agents peuvent aussi générer des images, notamment si votre téléphone es
 - [API Nano Banana dans Layla](/fr/how-to-use-the-google-nano-banana-image-generation-agent/) utilise le modèle Google avec une clé d'API Google AI Studio.
 - [Génération d'images OpenRouter dans Layla](/fr/how-to-use-the-openrouter-image-generation-agent/) connecte les modèles d'image de nombreuses entreprises, comme FLUX, Seedream et GPT Image, avec une seule clé d'API OpenRouter.
 - [Génération d'images NanoGPT dans Layla](/fr/how-to-create-a-nanogpt-image-generation-agent-in-layla/) construit pas à pas un agent qui utilise les modèles d'image NanoGPT payés à l'usage, comme HiDream, FLUX et SDXL, et explique son code ligne par ligne.
+- [Images cohérentes de personnages IA avec des photos de référence](/fr/how-to-create-a-nanogpt-reference-image-agent-in-layla/) construit un agent NanoGPT qui envoie des photos de référence à MiniMax H3 Image Edit, pour que la même personne apparaisse sur chaque image.
 
 ## Questions fréquentes
 
