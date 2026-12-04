@@ -77,7 +77,7 @@ You can also choose an animated background. Layla provides three options:
 
 ![The Rive, Live2D, and custom mini-app animated background choices.](./choose-animated-bg.jpg)
 
-Rive, Live2D, and custom character mini-apps require their own setup. Later guides will cover how each format works in more detail; you can leave the animated background empty when creating your first character.
+Rive, Live2D, and custom character mini-apps require their own setup. To build a mini-app background and set it on a character, see [How to use a custom mini-app as a character's animated background](/custom-mini-app-character-animated-background/). Later guides will cover Rive and Live2D in more detail; you can leave the animated background empty when creating your first character.
 
 ### Add images for different expressions
 
@@ -153,7 +153,7 @@ The profile picture is the small circular image displayed beside the character's
 
 ### Can a Layla character use an animated background?
 
-Yes. A custom character can use a Rive animation, a Live2D model, or a custom Layla mini-app as its animated background.
+Yes. A custom character can use a Rive animation, a Live2D model, or a custom Layla mini-app as its animated background. A mini-app background can react to the character's mood and speech; see [How to use a custom mini-app as a character's animated background](/custom-mini-app-character-animated-background/).
 
 ### Can I share a Layla character privately?
 
