@@ -79,7 +79,7 @@ Du kannst außerdem einen animierten Hintergrund auswählen:
 
 ![Auswahl zwischen Rive, Live2D und einer eigenen Mini-App als animiertem Hintergrund.](./choose-animated-bg.jpg)
 
-Rive, Live2D und Charakter-Mini-Apps erfordern eine eigene Einrichtung. Spätere Leitfäden erklären sie genauer; beim ersten Charakter kannst du den animierten Hintergrund leer lassen.
+Rive, Live2D und Charakter-Mini-Apps erfordern eine eigene Einrichtung. Wie du einen Mini-App-Hintergrund baust und einem Charakter zuweist, erfährst du unter [So verwendest du eine eigene Mini-App als animierten Hintergrund eines Charakters](/de/custom-mini-app-character-animated-background/). Spätere Leitfäden erklären Rive und Live2D genauer; beim ersten Charakter kannst du den animierten Hintergrund leer lassen.
 
 ### Bilder für verschiedene Ausdrücke hinzufügen
 
@@ -155,7 +155,7 @@ Das Profilbild ist der kleine Kreis neben den Nachrichten. Der Chathintergrund i
 
 ### Kann ein Layla-Charakter einen animierten Hintergrund verwenden?
 
-Ja. Er kann eine Rive-Animation, ein Live2D-Modell oder eine eigene Layla-Mini-App verwenden.
+Ja. Er kann eine Rive-Animation, ein Live2D-Modell oder eine eigene Layla-Mini-App verwenden. Ein Mini-App-Hintergrund kann auf die Stimmung und die Sprachausgabe des Charakters reagieren; siehe [So verwendest du eine eigene Mini-App als animierten Hintergrund eines Charakters](/de/custom-mini-app-character-animated-background/).
 
 ### Kann ich einen Layla-Charakter privat teilen?
 

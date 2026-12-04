@@ -79,7 +79,7 @@ Vous pouvez aussi choisir un arrière-plan animé. Layla propose :
 
 ![Choix d’arrière-plans animés Rive, Live2D et mini-application personnalisée.](./choose-animated-bg.jpg)
 
-Rive, Live2D et les mini-applications de personnage nécessitent leur propre configuration. Des guides ultérieurs les expliqueront en détail ; vous pouvez laisser l’arrière-plan animé vide pour votre premier personnage.
+Rive, Live2D et les mini-applications de personnage nécessitent leur propre configuration. Pour créer un arrière-plan en mini-application et l’attribuer à un personnage, consultez [Comment utiliser une mini-application personnalisée comme arrière-plan animé d’un personnage](/fr/custom-mini-app-character-animated-background/). Des guides ultérieurs expliqueront Rive et Live2D en détail ; vous pouvez laisser l’arrière-plan animé vide pour votre premier personnage.
 
 ### Ajouter des images pour différentes expressions
 
@@ -155,7 +155,7 @@ La photo de profil est le petit cercle affiché près des messages. L’arrière
 
 ### Un personnage Layla peut-il utiliser un arrière-plan animé ?
 
-Oui. Il peut utiliser une animation Rive, un modèle Live2D ou une mini-application Layla personnalisée.
+Oui. Il peut utiliser une animation Rive, un modèle Live2D ou une mini-application Layla personnalisée. Un arrière-plan en mini-application peut réagir à l’humeur et à la parole du personnage ; consultez [Comment utiliser une mini-application personnalisée comme arrière-plan animé d’un personnage](/fr/custom-mini-app-character-animated-background/).
 
 ### Puis-je partager un personnage Layla en privé ?
 

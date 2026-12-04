@@ -70,7 +70,7 @@ Puoi scegliere anche uno sfondo animato:
 
 ![Scelte di sfondo animato Rive, Live2D e mini-app personalizzata.](./choose-animated-bg.jpg)
 
-Queste opzioni richiedono una configurazione dedicata. Puoi lasciarle vuote per il primo personaggio.
+Queste opzioni richiedono una configurazione dedicata. Per creare uno sfondo con una mini-app e impostarlo su un personaggio, consulta [come usare una mini-app personalizzata come sfondo animato](/it/custom-mini-app-character-animated-background/). Puoi lasciarle vuote per il primo personaggio.
 
 ### Aggiungi immagini per le espressioni
 
@@ -144,7 +144,7 @@ L’immagine profilo è il piccolo cerchio accanto ai messaggi. Lo sfondo chat �
 
 ### Un personaggio può usare uno sfondo animato?
 
-Sì. Può usare un’animazione Rive, un modello Live2D o una mini-app Layla personalizzata.
+Sì. Può usare un’animazione Rive, un modello Live2D o una mini-app Layla personalizzata. Uno sfondo basato su una mini-app può reagire all’umore del personaggio e a quando parla; consulta [come usare una mini-app personalizzata come sfondo animato](/it/custom-mini-app-character-animated-background/).
 
 ### Posso condividere privatamente un personaggio?
 
