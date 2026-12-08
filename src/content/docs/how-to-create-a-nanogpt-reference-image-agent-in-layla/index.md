@@ -641,7 +641,7 @@ _Display Image_ receives the file name through `{{input}}`, finds the file in th
 - **Make tall pictures for your phone screen.** MiniMax H3 accepts an `aspect_ratio` field. Add `aspect_ratio: "9:16",` to the object inside `JSON.stringify` for portrait pictures. Without it, NanoGPT uses the model's default.
 - **Sharper pictures.** Set `RESOLUTION` to `"2k"`. Each image then costs $0.09 instead of $0.03.
 - **Use a different model.** Change `MODEL` to another model that accepts reference images, and `RESOLUTION` to a value from its `supported_parameters` in the catalog. Some models use size names such as `1024x1024`, and some accept fewer than nine references, so check both. If the new model takes fewer references, change the `9` in the reference check to match.
-- **A different reference for each character.** The references are part of the Agent, so every character that uses it gets the same face. For a second character, duplicate the Agent, give the copy its own references, and turn on only the Agent for the character you are chatting with.
+- **A different reference for each character.** The references are part of the Agent, so every character that uses it gets the same face. For a second character, duplicate the Agent, give the copy its own references, and attach each copy to its own character.
 - **Generate an image after every message.** Change the system prompt to ask for an image prompt of the current scene at the end of every reply, as in [AI roleplay with image generation](/creating-an-image-generation-agent/). This suits AI roleplay, but every reply then costs one picture.
 
 Attach only one image Agent to a character at a time, because they all react to the same tag.
