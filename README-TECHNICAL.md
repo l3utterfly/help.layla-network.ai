@@ -196,8 +196,11 @@ kind of raw article asset needs to be copied to the static build.
 - is formatted with Prettier;
 - has valid YAML frontmatter and all required fields;
 - uses a category registered in `src/lib/docs.ts`;
-- has a non-empty body; and
-- references local assets that exist with the correct letter case.
+- has a non-empty body;
+- references local assets that exist with the correct letter case; and
+- if it is a translation, links to other articles in its own language
+  (`/de/<article>/` from a German article), whenever that translation exists.
+  Asset paths such as `/assets/articles/...` stay unprefixed.
 
 Pull requests into `main` run `.github/workflows/validate-articles.yml`. The
 workflow runs `npm ci`, `npm run check`, and article validation for files added

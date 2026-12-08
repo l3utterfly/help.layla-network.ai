@@ -257,8 +257,12 @@ function removeCode(content) {
     })
     .join("\n");
 
-  return withoutFences.replace(/(`+)(?:[^`]|`(?!\1))*\1/g, (match) =>
-    match.replace(/[^\n]/g, " "),
+  // An inline code span ends at the next backtick run of the same length, and
+  // never crosses a blank line. A greedier pattern would blank everything
+  // between the first and last backtick of the article.
+  return withoutFences.replace(
+    /(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\1(?!`)/g,
+    (match) => match.replace(/[^\n]/g, " "),
   );
 }
 
@@ -267,6 +271,15 @@ function lineAt(content, index) {
 }
 
 function extractLocalReferences(content) {
+  return extractReferences(content).filter(
+    ({ target }) =>
+      target.startsWith("./") ||
+      target.startsWith("../") ||
+      target.startsWith("/assets/articles/"),
+  );
+}
+
+function extractReferences(content) {
   const searchable = removeCode(content);
   const references = [];
 
@@ -313,12 +326,54 @@ function extractLocalReferences(content) {
     }
   }
 
-  return references.filter(
-    ({ target }) =>
-      target.startsWith("./") ||
-      target.startsWith("../") ||
-      target.startsWith("/assets/articles/"),
+  return references;
+}
+
+function isArticleDirectory(directory) {
+  return ["index.md", "index.mdx"].some((name) =>
+    existsSync(path.join(directory, name)),
   );
+}
+
+function isLocaleDirectory(name) {
+  return (
+    /^[a-z]{2}$/.test(name) &&
+    existsSync(path.join(docsRoot, name)) &&
+    !isArticleDirectory(path.join(docsRoot, name))
+  );
+}
+
+/**
+ * A translated article must link to other articles in its own language:
+ * Astro does not rewrite Markdown links, so `/some-article/` from a German
+ * article opens the English page. Asset paths stay unprefixed, and a link to
+ * an article that has no translation in this language may stay in English.
+ */
+function validateLocaleLinks(articlePath, content) {
+  const [locale] = path.relative(docsRoot, articlePath).split(path.sep);
+  if (!isLocaleDirectory(locale)) return [];
+
+  const errors = [];
+
+  for (const { target, line } of extractReferences(content)) {
+    const match = target.match(/^\/([^/?#]+)(\/[^?#]*)?/);
+    if (!match) continue;
+
+    const [, first, rest = ""] = match;
+    const linkLocale = isLocaleDirectory(first) ? first : undefined;
+    if (linkLocale === locale) continue;
+
+    const slug = linkLocale ? rest.split("/").filter(Boolean)[0] : first;
+    if (!slug || !isArticleDirectory(path.join(docsRoot, slug))) continue;
+    if (!isArticleDirectory(path.join(docsRoot, locale, slug))) continue;
+
+    errors.push({
+      line,
+      message: `Link to another article must use this article's language: /${locale}/${slug}/ instead of ${target}`,
+    });
+  }
+
+  return errors;
 }
 
 function isInside(parent, candidate) {
@@ -443,6 +498,7 @@ async function validateArticle(articlePath, categories) {
   const parsed = parseFrontmatter(content, articlePath);
   errors.push(...validateFrontmatter(parsed, categories));
   errors.push(...validateReferences(articlePath, content));
+  errors.push(...validateLocaleLinks(articlePath, content));
 
   return errors;
 }
