@@ -16,7 +16,7 @@ keywords:
   - Stable Diffusionプロンプト
   - Stable Diffusionの代替
   - Webブラウジングの自動化
-lastUpdated: 2026-10-16
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-perchance-image-generation-agent
 ai_translated: true
 ---
@@ -29,6 +29,15 @@ Agentの動作デモは次のとおりです。
 
 <video controls playsinline src="/assets/articles/how-to-use-the-perchance-image-generation-agent/perhance-auto.mp4"></video>
 
+<div class="file-download">
+  <div class="file-download-info">
+    <span class="file-download-label">Agentファイル</span>
+    <span class="file-download-name">perchance-ai-girl-generator-auto.json</span>
+    <span class="file-download-hint">AgentミニアプリとPythonインタープリターミニアプリも必要です。詳しくは以下で説明します。</span>
+  </div>
+  <a class="file-download-button" href="/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json" download="perchance-ai-girl-generator-auto.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>ダウンロード</a>
+</div>
+
 ## 必要なもの
 
 - インストール済みの*Agent*ミニアプリと*Pythonインタープリター*ミニアプリ。まだ設定していない場合は、[LaylaでPython対応を有効にする方法](/how-to-enable-python-support-in-layla/)に従ってください。
@@ -37,19 +46,31 @@ Agentの動作デモは次のとおりです。
 
 ## 手順1：Laylaのデフォルト画像生成をオフにする
 
-この手順は必須です。*推論設定*を開き、*画像生成*セクションまでスクロールして、画像生成モデルを**なし**（_None_）に設定します。
+この手順は必須です。*推論設定*を開き、*画像生成*セクションまでスクロールして、画像生成モデルを**No Image Generation**（画像生成なし）に設定します。
 
-理由は、Layla自身の画像生成もキャラクターの返信から`<stable_diffusion_prompt>`タグを読み取るためです。モデルが選択されたままだと、Laylaが同じタグから独自に画像を生成し、Agentの画像に加えてもう1枚の画像が表示されます。モデルを*None*にしておけば、タグはAgentに任されます。
+理由は、Layla自身の画像生成もキャラクターの返信から`<stable_diffusion_prompt>`タグを読み取るためです。モデルが選択されたままだと、Laylaが同じタグから独自に画像を生成し、Agentの画像に加えてもう1枚の画像が表示されます。*No Image Generation*を選んでおけば、タグはAgentに任されます。
 
 この設定の場所は、[Laylaで画像生成を有効にする方法](/how-to-enable-image-generation-in-layla/)で推論設定の画像生成セクションとして確認できます。
 
+推論設定のモデルはデフォルトにすぎません。カスタムキャラクターには独自の画像生成モデルを設定でき、その場合はそちらが使われます。チャットするキャラクターに独自のモデルが設定されている場合は、キャラクターエディターで**詳細**タブに移動し、**画像生成**をタップして、そこでも**No Image Generation**（画像生成なし）を選んでください。[キャラクターごとに画像生成を設定する](/ja/how-to-enable-image-generation-in-layla/#キャラクターごとに画像生成を設定する)で、この設定の場所を確認できます。
+
 ## 手順2：Agentをインポートする
 
-この記事の末尾にあるAgentファイルをダウンロードし、*Agent*ミニアプリを開いて*Add New Agent*ボタンからインポートします。Agent名は*Perchance AI Girl: generate image*です。
+この記事の末尾にあるAgentファイルをダウンロードし、*Agent*ミニアプリを開いて**Import**ボタンからインポートします。Agent名は*Perchance AI Girl: generate image*です。
 
-Agentのアイコンの下にあるスイッチがオンになっていることを確認してください。デフォルトでは、Agentミニアプリで有効にしたAgentはすべてキャラクターから利用できます。また、[LaylaでAgent、関数、ツール呼び出しを有効にする方法](/how-to-enable-agents-functions-and-tool-calling-in-layla/)で説明しているとおり、キャラクター作成画面の*詳細*タブから特定のカスタムキャラクターに関連付けることもできます。
+## 手順3：Agentをキャラクターに関連付ける
 
-## 手順3：画像をリクエストする
+LaylaのAgentは、キャラクターごとに個別に関連付けます。
+
+1. キャラクターエディターで**詳細**タブに移動します。
+2. **エージェント**をタップして**エージェントを選択**を開き、Perchance Agentを選びます。
+3. **保存**をタップします。
+
+内蔵のLaylaキャラクターは有効なAgentをすべて使うため、Laylaの場合は代わりに、*Agent*ミニアプリでAgentのカードのスイッチをオンにします。インポートしたAgentはオフの状態で始まります。
+
+Agentをキャラクターに関連付ける仕組みは、[LaylaでAgent、Function、Tool Callingを有効にする方法](/ja/how-to-enable-agents-functions-and-tool-calling-in-layla/)で説明しています。
+
+## 手順4：画像をリクエストする
 
 チャットを開始し、画像を依頼します。たとえば「あなたの見た目を見せて」や「夕暮れのビーチの画像を送って」などです。
 
@@ -135,10 +156,10 @@ Laylaには、Pythonスクリプトから操作できる組み込みブラウザ
 
 - **キャラクターの見た目を一貫させる。** 別のAgentで*Provide Context*ツールを使い、キャラクターの外見の説明をモデルに渡して、その説明をすべての画像プロンプトに含めるよう指示します。
 - **スタイルを追加する。** 「watercolor, soft lighting」などの固定スタイルを、キャラクターの*シナリオ*の指示やAgentのコンテキストで指定すると、モデルがすべてのプロンプトにそれを含めます。
-- **メッセージごとに画像を生成する。** [画像生成Agentを作成する方法](/creating-an-image-generation-agent/)で説明しているとおり、キャラクターの*シナリオ*に、すべての返信の最後に`<stable_diffusion_prompt>`タグを付けるよう指示を追加します。すると、PerchanceのAgentは、依頼したときだけでなく、メッセージごとに実行されます。
+- **メッセージごとに画像を生成する。** [画像生成付きAIロールプレイ](/ja/creating-an-image-generation-agent/)で説明しているとおり、キャラクターの*シナリオ*に、すべての返信の最後に`<stable_diffusion_prompt>`タグを付けるよう指示を追加します。すると、PerchanceのAgentは、依頼したときだけでなく、メッセージごとに実行されます。
 - **別のジェネレーターを使う。** このAgentのツールは、通常のPythonスクリプトと*Display Image*です。Agentを複製してスクリプトを変更すれば、システムプロンプトとトリガーはそのままで、別のWebサイトを自動操作できます。
 
-モデルの出力で起動するAgentは、1回の返信につき1つ（最も一致するもの）だけが実行され、返信にツール呼び出しも含まれている場合はどれも実行されません。同じタグで起動するAgentを同時に2つ有効にしないでください。ジェネレーターを変更するためにこのAgentを複製した場合は、元のAgentを無効にしてください。
+モデルの出力で起動するAgentは、1回の返信につき1つ（最も一致するもの）だけが実行され、返信にツール呼び出しも含まれている場合はどれも実行されません。同じタグで起動するAgentを2つ、同じキャラクターに関連付けないでください。ジェネレーターを変更するためにこのAgentを複製した場合は、元のAgentをキャラクターから外してください。
 
 ## よくある質問
 
@@ -148,11 +169,11 @@ Laylaには、Pythonスクリプトから操作できる組み込みブラウザ
 
 ### Stable Diffusionモデルをダウンロードする必要がありますか？
 
-いいえ。画像はPerchanceのサーバーで生成されるため、モデルのダウンロードは不要です。ただし、Layla自身の画像生成モデルは*None*に設定する必要があります。
+いいえ。画像はPerchanceのサーバーで生成されるため、モデルのダウンロードは不要です。ただし、Layla自身の画像生成モデルは*No Image Generation*に設定する必要があります。
 
 ### 画像が2枚生成されたのはなぜですか？
 
-Laylaの組み込み画像生成が有効のままになっている可能性があります。推論設定で画像生成モデルを*None*に設定してください。
+Laylaの組み込み画像生成が有効のままになっているか、`<stable_diffusion_prompt>`に反応する別のAgentがキャラクターに関連付けられています。推論設定とキャラクター自身の画像生成設定で*No Image Generation*を選び、他の画像Agentをキャラクターから外してください。
 
 ### インターネット接続なしで使えますか？
 
@@ -164,6 +185,11 @@ Laylaの組み込み画像生成が有効のままになっている可能性が
 
 ## Agentをダウンロードする
 
-[perchance-ai-girl-generator-auto.jsonをダウンロード](/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json)
-
-Agentミニアプリの*Add New Agent*ボタンでインポートしてください。
+<div class="file-download">
+  <div class="file-download-info">
+    <span class="file-download-label">Agentファイル</span>
+    <span class="file-download-name">perchance-ai-girl-generator-auto.json</span>
+    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートしてから、キャラクターに関連付けてください。</span>
+  </div>
+  <a class="file-download-button" href="/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json" download="perchance-ai-girl-generator-auto.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>ダウンロード</a>
+</div>

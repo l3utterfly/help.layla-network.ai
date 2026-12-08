@@ -16,7 +16,7 @@ keywords:
   - Stable Diffusion 프롬프트
   - Stable Diffusion 대안
   - 웹 브라우징 자동화
-lastUpdated: 2026-10-16
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-perchance-image-generation-agent
 ai_translated: true
 ---
@@ -29,6 +29,15 @@ ai_translated: true
 
 <video controls playsinline src="/assets/articles/how-to-use-the-perchance-image-generation-agent/perhance-auto.mp4"></video>
 
+<div class="file-download">
+  <div class="file-download-info">
+    <span class="file-download-label">Agent 파일</span>
+    <span class="file-download-name">perchance-ai-girl-generator-auto.json</span>
+    <span class="file-download-hint">Agent 미니 앱과 Python 인터프리터 미니 앱도 필요하며, 아래에서 설명합니다.</span>
+  </div>
+  <a class="file-download-button" href="/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json" download="perchance-ai-girl-generator-auto.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>다운로드</a>
+</div>
+
 ## 필요한 것
 
 - 설치된 _Agent_ 미니 앱과 _Python 인터프리터_ 미니 앱. 아직 설정하지 않았다면 [Layla에서 Python 지원을 활성화하는 방법](/how-to-enable-python-support-in-layla/)을 따라 하세요.
@@ -37,19 +46,31 @@ ai_translated: true
 
 ## 1단계: Layla의 기본 이미지 생성 끄기
 
-이 단계는 필수입니다. *추론 설정*을 열고 _이미지 생성_ 섹션까지 스크롤한 다음, 이미지 생성 모델을 **없음**(_None_)으로 설정합니다.
+이 단계는 필수입니다. *추론 설정*을 열고 _이미지 생성_ 섹션까지 스크롤한 다음, 이미지 생성 모델을 **No Image Generation**(이미지 생성 안 함)으로 설정합니다.
 
-이유는 Layla 자체의 이미지 생성도 캐릭터 응답에서 `<stable_diffusion_prompt>` 태그를 읽기 때문입니다. 모델이 여전히 선택되어 있으면 Layla가 같은 태그로 자체 이미지를 생성하여, Agent가 만든 이미지 외에 이미지가 하나 더 생깁니다. 모델을 *None*으로 설정하면 태그는 Agent가 처리하도록 남겨집니다.
+이유는 Layla 자체의 이미지 생성도 캐릭터 응답에서 `<stable_diffusion_prompt>` 태그를 읽기 때문입니다. 모델이 여전히 선택되어 있으면 Layla가 같은 태그로 자체 이미지를 생성하여, Agent가 만든 이미지 외에 이미지가 하나 더 생깁니다. *No Image Generation*을 선택하면 태그는 Agent가 처리하도록 남겨집니다.
 
 이 설정의 위치는 [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)에서 추론 설정의 이미지 생성 섹션으로 확인할 수 있습니다.
 
+추론 설정의 모델은 기본값일 뿐입니다. 사용자 지정 캐릭터는 자체 이미지 생성 모델을 가질 수 있으며, 그 모델이 기본값 대신 쓰입니다. 채팅할 캐릭터에 자체 모델이 있다면 캐릭터 편집기에서 **고급** 탭으로 이동해 **Image generation**을 누르고, 거기서도 **No Image Generation**을 선택하세요. [캐릭터별 이미지 생성 설정](/ko/how-to-enable-image-generation-in-layla/#캐릭터별-이미지-생성-설정)에서 위치를 확인할 수 있습니다.
+
 ## 2단계: Agent 가져오기
 
-이 문서 끝에 있는 Agent 파일을 다운로드한 다음, _Agent_ 미니 앱을 열고 _Add New Agent_ 버튼으로 가져옵니다. Agent의 이름은 *Perchance AI Girl: generate image*입니다.
+이 문서 끝에 있는 Agent 파일을 다운로드한 다음, _Agent_ 미니 앱을 열고 **Import** 버튼으로 가져옵니다. Agent의 이름은 *Perchance AI Girl: generate image*입니다.
 
-Agent 아이콘 아래의 스위치가 켜져 있는지 확인하세요. 기본적으로 Agent 미니 앱에서 활성화한 모든 Agent는 캐릭터가 사용할 수 있습니다. 또한 [Layla에서 Agent, 함수, 도구 호출을 활성화하는 방법](/how-to-enable-agents-functions-and-tool-calling-in-layla/)에 설명된 대로, 캐릭터 만들기 화면의 _고급_ 탭에서 특정 커스텀 캐릭터에 연결할 수도 있습니다.
+## 3단계: 캐릭터에 Agent 연결하기
 
-## 3단계: 이미지 요청하기
+Layla에서 Agent는 캐릭터마다 따로 연결합니다.
+
+1. 캐릭터 편집기에서 **고급** 탭으로 이동합니다.
+2. **에이전트**를 눌러 **에이전트 선택**을 열고 Perchance Agent를 선택합니다.
+3. **저장**을 누릅니다.
+
+기본 제공 캐릭터인 Layla는 활성화된 모든 Agent를 사용하므로, Layla에서는 대신 _Agent_ 미니 앱에서 Agent 카드의 스위치를 켜세요. 가져온 Agent는 꺼진 상태로 시작합니다.
+
+[Layla에서 Agent, Function 및 Tool Calling을 활성화하는 방법](/ko/how-to-enable-agents-functions-and-tool-calling-in-layla/)에서 Agent를 캐릭터에 연결하는 방식을 설명합니다.
+
+## 4단계: 이미지 요청하기
 
 채팅을 시작하고 이미지를 요청합니다. 예를 들어 "네 모습을 보여 줘" 또는 "해 질 녘 해변 사진을 보내 줘"라고 말합니다.
 
@@ -135,10 +156,10 @@ Layla에는 Python 스크립트가 조작할 수 있는 내장 브라우저(WebV
 
 - **캐릭터의 모습을 일관되게 유지하기.** 다른 Agent에서 _Provide Context_ 도구를 사용해 모델에 캐릭터의 외모 설명을 제공하고, 모든 이미지 프롬프트에 그 설명을 포함하도록 지시합니다.
 - **스타일 추가하기.** "watercolor, soft lighting" 같은 고정 스타일을 캐릭터의 _시나리오_ 지시나 Agent의 컨텍스트에서 요청하면 모델이 모든 프롬프트에 이를 포함합니다.
-- **메시지마다 이미지 생성하기.** [이미지 생성 Agent 만들기](/creating-an-image-generation-agent/)에 설명된 대로, 캐릭터의 *시나리오*에 모든 응답을 `<stable_diffusion_prompt>` 태그로 끝내도록 지시를 추가합니다. 그러면 Perchance Agent는 사용자가 요청할 때만이 아니라 매 메시지 후에 실행됩니다.
+- **메시지마다 이미지 생성하기.** [이미지 생성 AI 롤플레이: Layla에서 장면마다 그림 받기](/ko/creating-an-image-generation-agent/)에 설명된 대로, 캐릭터의 *시나리오*에 모든 응답을 `<stable_diffusion_prompt>` 태그로 끝내도록 지시를 추가합니다. 그러면 Perchance Agent는 사용자가 요청할 때만이 아니라 매 메시지 후에 실행됩니다.
 - **다른 생성기 사용하기.** 이 Agent의 도구는 일반 Python 스크립트와 *Display Image*입니다. Agent를 복제하고 스크립트를 수정하면 같은 시스템 프롬프트와 트리거를 유지한 채 다른 웹사이트를 자동화할 수 있습니다.
 
-모델의 출력으로 실행되는 Agent는 응답 하나당 하나(가장 잘 일치하는 것)만 실행되며, 응답에 도구 호출도 포함되어 있으면 어느 것도 실행되지 않습니다. 같은 태그에 반응하는 Agent를 동시에 둘 이상 활성화하지 마세요. 생성기를 바꾸려고 이 Agent를 복제했다면 원본은 비활성화하세요.
+모델의 출력으로 실행되는 Agent는 응답 하나당 하나(가장 잘 일치하는 것)만 실행되며, 응답에 도구 호출도 포함되어 있으면 어느 것도 실행되지 않습니다. 같은 태그에 반응하는 Agent 두 개를 같은 캐릭터에 연결하지 마세요. 생성기를 바꾸려고 이 Agent를 복제했다면 원본은 연결 해제하세요.
 
 ## 자주 묻는 질문
 
@@ -148,11 +169,11 @@ Perchance Agent가 한 가지 방법입니다. 무료 온라인 생성기를 사
 
 ### Stable Diffusion 모델을 다운로드해야 하나요?
 
-아니요. 이미지는 Perchance 서버에서 생성되므로 모델을 다운로드할 필요가 없습니다. 다만 Layla 자체의 이미지 생성 모델은 *None*으로 설정해야 합니다.
+아니요. 이미지는 Perchance 서버에서 생성되므로 모델을 다운로드할 필요가 없습니다. 다만 Layla 자체의 이미지 생성 모델은 *No Image Generation*으로 설정해야 합니다.
 
 ### 이미지가 두 장 생성된 이유는 무엇인가요?
 
-Layla의 내장 이미지 생성이 아직 켜져 있을 가능성이 큽니다. 추론 설정에서 이미지 생성 모델을 *None*으로 설정하세요.
+Layla의 내장 이미지 생성이 아직 켜져 있거나, `<stable_diffusion_prompt>`에 반응하는 다른 Agent가 캐릭터에 연결되어 있기 때문입니다. 추론 설정과 캐릭터 자체의 이미지 생성 설정에서 *No Image Generation*을 선택하고, 다른 이미지 Agent를 연결 해제하세요.
 
 ### 인터넷 연결 없이 사용할 수 있나요?
 
@@ -164,6 +185,11 @@ Layla의 내장 이미지 생성이 아직 켜져 있을 가능성이 큽니다.
 
 ## Agent 다운로드
 
-[perchance-ai-girl-generator-auto.json 다운로드](/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json)
-
-Agent 미니 앱의 _Add New Agent_ 버튼으로 가져오세요.
+<div class="file-download">
+  <div class="file-download-info">
+    <span class="file-download-label">Agent 파일</span>
+    <span class="file-download-name">perchance-ai-girl-generator-auto.json</span>
+    <span class="file-download-hint">Agent 미니 앱의 <em>Import</em> 버튼으로 가져온 다음 캐릭터에 연결하세요.</span>
+  </div>
+  <a class="file-download-button" href="/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json" download="perchance-ai-girl-generator-auto.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>다운로드</a>
+</div>

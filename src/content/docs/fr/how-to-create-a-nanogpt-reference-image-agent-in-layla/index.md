@@ -31,7 +31,7 @@ keywords:
   - Agent JavaScript Layla
   - Agent de génération d'images Layla
   - Agents Layla
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-08
 translationKey: how-to-create-a-nanogpt-reference-image-agent-in-layla
 ai_translated: true
 ---
@@ -150,7 +150,9 @@ Ouvrez vos _Paramètres d'inférence_, faites défiler jusqu'à la section _Gén
 
 La génération d'images intégrée de Layla lit la même balise `<stable_diffusion_prompt>` dans la réponse d'un personnage. Si un modèle est encore sélectionné, Layla génère sa propre image à partir de la balise et vous recevez deux images. Avec _No Image Generation_ sélectionné, la balise est laissée à l'Agent.
 
-Si vous utilisez aussi l'[Agent de génération d'images NanoGPT](/fr/how-to-create-a-nanogpt-image-generation-agent-in-layla/), l'[Agent OpenRouter](/fr/how-to-use-the-openrouter-image-generation-agent/), l'[Agent Nano Banana](/fr/how-to-use-the-google-nano-banana-image-generation-agent/) ou un autre Agent qui réagit à `<stable_diffusion_prompt>`, désactivez-le pour la même raison.
+Le modèle défini dans les Paramètres d'inférence n'est que le modèle par défaut. Un personnage personnalisé peut avoir son propre modèle de génération d'images, qui le remplace. Si le personnage avec lequel vous allez discuter en a un, ouvrez l'éditeur de personnage, allez dans l'onglet **Avancé**, appuyez sur **Génération d'images** et choisissez là aussi **No Image Generation**. [Configurer la génération pour chaque personnage](/fr/how-to-enable-image-generation-in-layla/#configurer-la-génération-pour-chaque-personnage) montre où cela se trouve.
+
+Si vous utilisez aussi l'[Agent de génération d'images NanoGPT](/fr/how-to-create-a-nanogpt-image-generation-agent-in-layla/), l'[Agent OpenRouter](/fr/how-to-use-the-openrouter-image-generation-agent/), l'[Agent Nano Banana](/fr/how-to-use-the-google-nano-banana-image-generation-agent/) ou un autre Agent qui réagit à `<stable_diffusion_prompt>`, dissociez-le de votre personnage pour la même raison, comme décrit à l'[Étape 9](#étape-9--associer-lagent-à-votre-personnage).
 
 ## Étape 2 : créer un nouvel Agent
 
@@ -160,7 +162,7 @@ Ouvrez la mini-app _Agents_. Le moyen le plus rapide de commencer un nouvel Agen
 2. Sur la copie, sélectionnez **Edit**. L'écran _Edit Agent_ s'ouvre avec les informations de l'Agent, ses déclencheurs et son enchaînement d'outils.
 3. Supprimez les déclencheurs existants de la copie avec l'icône de corbeille de chacun, et retirez chacun de ses outils avec **Remove tool**, afin de partir d'un Agent vide.
 
-Si vous préférez sauter les étapes de construction, téléchargez le fichier de l'Agent depuis cet article et utilisez plutôt le bouton **Import** en haut de la mini-app _Agents_. Passez ensuite à l'[Étape 7](#étape-7--ajouter-votre-clé-api-et-vos-images-de-référence). Un Agent importé est désactivé au départ, activez donc l'interrupteur de sa carte.
+Si vous préférez sauter les étapes de construction, téléchargez le fichier de l'Agent depuis cet article et utilisez plutôt le bouton **Import** en haut de la mini-app _Agents_. Passez ensuite à l'[Étape 7](#étape-7--ajouter-votre-clé-api-et-vos-images-de-référence).
 
 ## Étape 3 : nommer l'Agent et ajouter le prompt système
 
@@ -337,7 +339,7 @@ Sélectionnez à nouveau **Add tool** et choisissez **Display Image**. Il appara
 {{input}}
 ```
 
-Sélectionnez **Save changes**. De retour dans la liste des Agents, vérifiez que l'interrupteur de la carte de l'Agent est activé.
+Sélectionnez **Save changes**.
 
 ## Étape 7 : ajouter votre clé API et vos images de référence
 
@@ -377,7 +379,17 @@ La liste _Activity_ affiche l'état de chaque outil pendant son exécution, ains
 
 Le test ne place pas l'image dans un chat. Une fois le test réussi, essayez l'Agent dans une vraie conversation.
 
-## Étape 9 : demander une image dans le chat
+## Étape 9 : associer l'Agent à votre personnage
+
+Dans Layla, les Agents sont associés à chaque personnage séparément :
+
+1. Dans l'éditeur de personnage, allez dans l'onglet **Avancé**.
+2. Appuyez sur **Agents** pour ouvrir **Sélectionner des agents**, et sélectionnez l'Agent NanoGPT Reference Image.
+3. Appuyez sur **Enregistrer**.
+
+Le personnage Layla intégré utilise tous les Agents activés, donc pour Layla, activez plutôt l'interrupteur de la carte de l'Agent dans la mini-app _Agents_. Un Agent importé est désactivé au départ.
+
+## Étape 10 : demander une image dans le chat
 
 Démarrez un chat et demandez une image, par exemple « montre-moi une photo de toi en train de marcher sur la plage au coucher du soleil ». Le personnage répond avec un prompt d'image à la fin de son message, l'Agent s'exécute, et l'image apparaît dans le chat un peu plus tard. La personne sur l'image devrait être celle de votre image de référence.
 
@@ -387,7 +399,7 @@ Cette section explique chaque partie de l'Agent. Les parties qu'il partage avec 
 
 ### 1. Le prompt système
 
-Le prompt système d'un Agent est ajouté au prompt système de votre personnage à chaque tour tant que l'Agent est activé. Layla remplace `{{user}}` par votre nom avant que le prompt n'atteigne le modèle.
+Le prompt système d'un Agent est ajouté au prompt système de votre personnage à chaque tour tant que l'Agent est associé à ce personnage. Layla remplace `{{user}}` par votre nom avant que le prompt n'atteigne le modèle.
 
 Ce prompt est plus court que celui du premier Agent NanoGPT, car l'image de référence fait une partie du travail :
 
@@ -631,20 +643,24 @@ _Display Image_ reçoit le nom du fichier via `{{input}}`, trouve le fichier dan
 - **Créer des images verticales pour l'écran de votre téléphone.** MiniMax H3 accepte un champ `aspect_ratio`. Ajoutez `aspect_ratio: "9:16",` à l'objet passé à `JSON.stringify` pour obtenir des images en portrait. Sans ce champ, NanoGPT utilise le réglage par défaut du modèle.
 - **Des images plus nettes.** Définissez `RESOLUTION` sur `"2k"`. Chaque image coûte alors 0,09 $ au lieu de 0,03 $.
 - **Utiliser un autre modèle.** Remplacez `MODEL` par un autre modèle qui accepte des images de référence, et `RESOLUTION` par une valeur de ses `supported_parameters` dans le catalogue. Certains modèles utilisent des noms de taille comme `1024x1024`, et certains acceptent moins de neuf références, vérifiez donc les deux. Si le nouveau modèle accepte moins de références, modifiez le `9` de la vérification des références en conséquence.
-- **Une référence différente pour chaque personnage.** Les références font partie de l'Agent, donc chaque personnage qui l'utilise reçoit le même visage. Pour un deuxième personnage, dupliquez l'Agent, donnez à la copie ses propres références, et n'activez que l'Agent du personnage avec lequel vous discutez.
-- **Générer une image après chaque message.** Modifiez le prompt système pour demander un prompt d'image de la scène en cours à la fin de chaque réponse, comme dans [Créer un Agent de génération d'images](/fr/creating-an-image-generation-agent/). Cela convient au jeu de rôle IA, mais chaque réponse coûte alors une image.
+- **Une référence différente pour chaque personnage.** Les références font partie de l'Agent, donc chaque personnage qui l'utilise reçoit le même visage. Pour un deuxième personnage, dupliquez l'Agent, donnez à la copie ses propres références, et associez chaque copie à son propre personnage.
+- **Générer une image après chaque message.** Modifiez le prompt système pour demander un prompt d'image de la scène en cours à la fin de chaque réponse, comme dans [Jeu de rôle IA avec génération d'images](/fr/creating-an-image-generation-agent/). Cela convient au jeu de rôle IA, mais chaque réponse coûte alors une image.
 
-Un seul Agent d'images doit être activé à la fois, car ils réagissent tous à la même balise.
+N'associez qu'un seul Agent d'images à un personnage à la fois, car ils réagissent tous à la même balise.
 
 ## Dépannage
 
 ### Pourquoi ai-je reçu deux images ?
 
-Soit la génération d'images intégrée de Layla est encore activée, soit un autre Agent qui réagit à `<stable_diffusion_prompt>` est activé. Sélectionnez _No Image Generation_ dans les Paramètres d'inférence et désactivez les autres Agents d'images.
+Soit la génération d'images intégrée de Layla est encore activée, soit un autre Agent qui réagit à `<stable_diffusion_prompt>` est associé au personnage. Sélectionnez _No Image Generation_ dans les Paramètres d'inférence et dans le réglage de génération d'images propre au personnage, et dissociez les autres Agents d'images.
 
 ### L'Agent affiche « Set API_KEY in the NanoGPT Reference Image agent. »
 
 Le texte de remplacement de la clé figure encore dans le code. Ouvrez l'Agent, modifiez le code d'_Eval_ et remplacez `YOUR_NANOGPT_API_KEY` par votre clé.
+
+### Le personnage n'écrit jamais la balise
+
+Vérifiez que l'Agent est sélectionné dans la liste **Agents** du personnage, ou, pour le personnage Layla intégré, que son interrupteur est activé. Sinon, son prompt système n'est pas ajouté au chat, et le personnage ne sait pas qu'il peut envoyer des images.
 
 ### Le personnage écrit la balise mais rien ne se passe
 
@@ -695,7 +711,7 @@ N'utilisez que des photos de vous-même, de personnes qui ont donné leur accord
 
 ### Cet Agent fonctionne-t-il avec le premier Agent d'images NanoGPT ?
 
-Ce sont deux Agents distincts qui réagissent à la même balise, n'activez donc que l'un d'eux à la fois. Les deux peuvent utiliser la même clé API NanoGPT. Le [premier Agent NanoGPT](/fr/how-to-create-a-nanogpt-image-generation-agent-in-layla/) génère des images à partir du seul texte et propose des modèles moins chers, tandis que celui-ci garde une personne cohérente.
+Ce sont deux Agents distincts qui réagissent à la même balise, n'associez donc que l'un d'eux à un personnage à la fois. Les deux peuvent utiliser la même clé API NanoGPT. Le [premier Agent NanoGPT](/fr/how-to-create-a-nanogpt-image-generation-agent-in-layla/) génère des images à partir du seul texte et propose des modèles moins chers, tandis que celui-ci garde une personne cohérente.
 
 ### Mes images de référence sont-elles privées ?
 
@@ -721,7 +737,7 @@ Les modèles locaux de Layla restent le choix pour un chat et une génération d
   <div class="file-download-info">
     <span class="file-download-label">Fichier de l&#x27;Agent</span>
     <span class="file-download-name">nanogpt-reference-image-agent.json</span>
-    <span class="file-download-hint">Utilisez le bouton <em>Import</em> de la mini-app Agents pour l'importer, puis ajoutez votre clé API et vos images de référence.</span>
+    <span class="file-download-hint">Utilisez le bouton <em>Import</em> de la mini-app Agents pour l'importer, ajoutez votre clé API et vos images de référence, puis associez-le à votre personnage.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-create-a-nanogpt-reference-image-agent-in-layla/nanogpt-reference-image-agent.json" download="nanogpt-reference-image-agent.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Télécharger</a>
 </div>

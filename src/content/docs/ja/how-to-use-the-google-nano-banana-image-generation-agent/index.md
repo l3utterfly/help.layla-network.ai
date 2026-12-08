@@ -28,7 +28,7 @@ keywords:
   - Layla Agents
   - Evalツール
   - Stable Diffusionの代替
-lastUpdated: 2026-10-28
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-google-nano-banana-image-generation-agent
 ai_translated: true
 ---
@@ -167,13 +167,15 @@ Nano Banana ProとNano Banana 2を比べると、Proは1K画像あたりの価�
 
 Layla内蔵の画像生成も、キャラクターの返信から同じ`<stable_diffusion_prompt>`タグを読み取ります。モデルが選択されたままだと、Laylaがそのタグから独自の画像を生成し、画像が2枚届きます。*No Image Generation*を選んでおけば、タグはAgentに任されます。[Laylaで画像生成を有効にする方法](/how-to-enable-image-generation-in-layla/)で、この設定の場所を確認できます。
 
+推論設定のモデルはデフォルトにすぎません。カスタムキャラクターには独自の画像生成モデルを設定でき、その場合はそちらが使われます。チャットするキャラクターに独自のモデルが設定されている場合は、キャラクターエディターで**詳細**タブに移動し、**画像生成**をタップして、そこでも**No Image Generation**（画像生成なし）を選んでください。[キャラクターごとに画像生成を設定する](/ja/how-to-enable-image-generation-in-layla/#キャラクターごとに画像生成を設定する)で、この設定の場所を確認できます。
+
 ### ステップ2：Agentをインポートする
 
 この記事の最後にあるAgentファイルをダウンロードします。*Agent*ミニアプリを開き、右上の**Import**ボタンでインポートします。Agent名は*Google Nano Banana: generate image*で、カードには使用する2つのツール、*Eval*と*Display Image*が表示されます。
 
 ![インポートしたGoogle Nano Banana Agentと、そのEvalおよびDisplay Imageツール、Edit、Test、Moreボタンが表示されたAgentミニアプリ。](./imported-agent.jpg)
 
-Agentのカードの右上にあるスイッチがオンになっていることを確認してください。スクリーンショットでは、まだオフになっています。
+スクリーンショットのように、インポートしたAgentはオフの状態で始まります。キャラクターでAgentを実行させる方法は[ステップ4](#ステップ4agentをキャラクターに関連付ける)で説明します。
 
 ### ステップ3：APIキーを追加する
 
@@ -187,7 +189,17 @@ const API_KEY = "PUT YOUR API KEY HERE";
 
 キーはAgentの内部に保存されました。Agentファイルを共有したりどこかにアップロードしたりする前に、キーを元のプレースホルダーに戻してください。
 
-### ステップ4：画像をリクエストする
+### ステップ4：Agentをキャラクターに関連付ける
+
+LaylaのAgentは、キャラクターごとに個別に関連付けます。
+
+1. キャラクターエディターで**詳細**タブに移動します。
+2. **エージェント**をタップして**エージェントを選択**を開き、Nano Banana Agentを選びます。
+3. **保存**をタップします。
+
+内蔵のLaylaキャラクターは有効なAgentをすべて使うため、Laylaの場合は代わりに、*Agent*ミニアプリでAgentのカードのスイッチをオンにします。インポートしたAgentはオフの状態で始まります。
+
+### ステップ5：画像をリクエストする
 
 チャットを開始し、画像をリクエストします。たとえば「夕暮れの崖の上の灯台を見せて」と送ります。キャラクターが画像の描写を返信し、Agentが実行され、数秒後にこの記事の冒頭のスクリーンショットのように画像がチャットに表示されます。
 
@@ -199,7 +211,7 @@ Agentは3つの部分でできています。システムプロンプト、ト�
 
 ### 1. システムプロンプト
 
-システムプロンプトは、Agentが有効な間、Laylaが会話に追加する指示です。このAgentのプロンプトは英語で書かれており、ファイルにもそのまま含まれています。
+システムプロンプトは、チャットしているキャラクターにAgentが関連付けられている間、Laylaが会話に追加する指示です。このAgentのプロンプトは英語で書かれており、ファイルにもそのまま含まれています。
 
 ```text
 When the user asks you to generate, draw or create an image, write a detailed
@@ -416,7 +428,7 @@ throw new Error(
 
 - **キャラクターを一度だけ描写する。** キャラクターの*シナリオ*に、次のような指示を追加します。「`<stable_diffusion_prompt>`を書くときは、自分自身についての次の描写から始めること：20代後半の女性、短い赤い髪、緑の瞳、そばかす。そのあとでシーンを描写すること。」モデルがすべてのプロンプトで外見を繰り返すため、画像モデルが毎回同じキャラクターを描きやすくなります。
 - **画風を固定する。** 同じ指示に画風を加えます。たとえば「35mmフィルム写真、自然光」や「水彩イラスト」などです。[PerchanceのAgentでLaylaにAI画像を生成させる方法](/how-to-use-the-perchance-image-generation-agent/)でも同じ方法を説明しており、このタグを使うどのAgentでも使えます。
-- **メッセージごとに画像を生成する。** [画像生成Agentを作成する方法](/creating-an-image-generation-agent/)のように、*シナリオ*に各返信の最後にタグを付ける指示を追加します。すると、すべての返信に画像が付きます。AIロールプレイやストーリーに向いています。画像1枚ごとに課金されるため、リクエストしたときだけ画像を出す場合より費用がかかります。
+- **メッセージごとに画像を生成する。** [画像生成付きAIロールプレイ](/ja/creating-an-image-generation-agent/)のように、*シナリオ*に各返信の最後にタグを付ける指示を追加します。すると、すべての返信に画像が付きます。AIロールプレイやストーリーに向いています。画像1枚ごとに課金されるため、リクエストしたときだけ画像を出す場合より費用がかかります。
 - **参照画像を使う。** Nano Bananaモデルは画像を入力として受け取ることもでき、キャラクターの顔を保つのに役立ちます。このAgentが送るのはテキストだけなので、リクエストに参照画像を追加するのは、次に取り組むのに良いプロジェクトです。
 
 ## 同じパターンで他のAgentを作る
@@ -435,7 +447,7 @@ Nano Banana Agentはテンプレートです。システムプロンプト、正
 - **必ずタイムアウトを設定する。** 終わらないリクエストは、メッセージを出して失敗するリクエストより悪い結果になります。
 - **失敗時に読める内容を返す。** エラーテキストは**Test**ボタンに表示される内容なので、何が起きたか分かるようにします。
 - **データではなくパスを渡す。** スクリプトは画像を保存し、短いパスを次のツールに渡すため、大きなデータがチェーンの中を流れずに済みます。
-- **タグごとに1つのAgentにする。** `<stable_diffusion_prompt>`に反応する別のAgentを作る場合は、このAgentを無効にしてください。あるいは、新しいAgentのシステムプロンプトとトリガーの両方で、独自のタグを使います。
+- **タグごとに1つのAgentにする。** `<stable_diffusion_prompt>`に反応する別のAgentを作る場合は、1つのキャラクターにはどちらか一方だけを関連付けてください。あるいは、新しいAgentのシステムプロンプトとトリガーの両方で、独自のタグを使います。
 - **`{{match$1}}`をコードとして扱う。** 取り出したテキストは、実行前にスクリプトへ貼り付けられます。文字列リテラルで囲み、モデルに避けるべき文字を伝えてください。
 
 ## よくある質問
@@ -470,7 +482,7 @@ Nano Banana Proは複雑なシーン向けのGoogleのプレミアム画像モ�
 
 ### 画像が2枚届いたのはなぜですか？
 
-Layla内蔵の画像生成がまだ有効になっている可能性が高いです。推論設定で*No Image Generation*を選び、タグをAgentだけが処理するようにしてください。
+Layla内蔵の画像生成がまだ有効になっているか、`<stable_diffusion_prompt>`に反応する別のAgentがキャラクターに関連付けられています。推論設定とキャラクター自身の画像生成設定で*No Image Generation*を選び、他の画像Agentをキャラクターから外して、タグをこのAgentだけが処理するようにしてください。
 
 ### Agentに「Set API_KEY in this agent first.」と表示されます
 
@@ -512,7 +524,7 @@ Nano Banana Agentは、AIチャット向けの画像生成Agentがどれほど�
   <div class="file-download-info">
     <span class="file-download-label">Agentファイル</span>
     <span class="file-download-name">google-nano-banana-generate-image.json</span>
-    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートし、APIキーを追加してください。</span>
+    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートし、APIキーを追加してから、キャラクターに関連付けてください。</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-use-the-google-nano-banana-image-generation-agent/google-nano-banana-generate-image.json" download="google-nano-banana-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>ダウンロード</a>
 </div>

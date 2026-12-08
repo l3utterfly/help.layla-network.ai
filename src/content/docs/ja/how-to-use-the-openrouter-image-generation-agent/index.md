@@ -30,7 +30,7 @@ keywords:
   - ローカルLLMとクラウド画像生成
   - Layla画像生成Agent
   - Layla Agents
-lastUpdated: 2026-11-14
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-openrouter-image-generation-agent
 ai_translated: true
 ---
@@ -178,13 +178,13 @@ OpenRouterは、すべての画像生成モデルを[モデルページ（画像
 
 Layla内蔵の画像生成も、キャラクターの返信から同じ`<stable_diffusion_prompt>`タグを読み取ります。モデルが選択されたままだと、Laylaがそのタグから独自の画像を生成し、画像が2枚届きます。*No Image Generation*を選んでおけば、タグはAgentに任されます。[LaylaでオフラインAI画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)で、この設定の場所を確認できます。
 
+推論設定のモデルはデフォルトにすぎません。カスタムキャラクターには独自の画像生成モデルを設定でき、その場合はそちらが使われます。チャットするキャラクターに独自のモデルが設定されている場合は、キャラクターエディターで**詳細**タブに移動し、**画像生成**をタップして、そこでも**No Image Generation**（画像生成なし）を選んでください。[キャラクターごとに画像生成を設定する](/ja/how-to-enable-image-generation-in-layla/#キャラクターごとに画像生成を設定する)で、この設定の場所を確認できます。
+
 ### ステップ2：Agentをインポートする
 
 この記事の最後にあるAgentファイルをダウンロードします。*Agent*ミニアプリを開き、右上の**Import**ボタンでインポートします。Agent名は*OpenRouter: generate image*で、カードには使用する2つのツール、*Eval*と*Display Image*が表示されます。
 
-Agentのカードの右上にあるスイッチがオンになっていることを確認してください。
-
-すでに[Nano Banana Agent](/ja/how-to-use-the-google-nano-banana-image-generation-agent/)や、`<stable_diffusion_prompt>`に反応する別のAgentを使っている場合は、それをオフにしてください。そうしないと、画像をリクエストするたびに両方のAgentが実行され、2枚分の料金がかかります。
+すでに[Nano Banana Agent](/ja/how-to-use-the-google-nano-banana-image-generation-agent/)や、`<stable_diffusion_prompt>`に反応する別のAgentを使っている場合は、[ステップ4](#ステップ4agentをキャラクターに関連付ける)でそのAgentをキャラクターから外してください。そうしないと、画像をリクエストするたびに両方のAgentが実行され、2枚分の料金がかかります。
 
 ### ステップ3：APIキーを追加する
 
@@ -198,7 +198,17 @@ const API_KEY = "PUT YOUR API KEY HERE";
 
 キーはAgentの内部に保存されました。Agentファイルを共有したりどこかにアップロードしたりする前に、キーを元のプレースホルダーに戻してください。
 
-### ステップ4：画像をリクエストする
+### ステップ4：Agentをキャラクターに関連付ける
+
+LaylaのAgentは、キャラクターごとに個別に関連付けます。
+
+1. キャラクターエディターで**詳細**タブに移動します。
+2. **エージェント**をタップして**エージェントを選択**を開き、OpenRouter Agentを選びます。
+3. **保存**をタップします。
+
+内蔵のLaylaキャラクターは有効なAgentをすべて使うため、Laylaの場合は代わりに、*Agent*ミニアプリでAgentのカードのスイッチをオンにします。インポートしたAgentはオフの状態で始まります。
+
+### ステップ5：画像をリクエストする
 
 チャットを開始し、画像をリクエストします。たとえば「夕暮れの崖の上の灯台を見せて」と送ります。キャラクターが画像の描写を返信し、Agentが実行され、数秒後に画像がチャットに表示されます。
 
@@ -210,7 +220,7 @@ Agentは3つの部分でできています。システムプロンプト、ト�
 
 ### 1. システムプロンプト
 
-システムプロンプトは、Agentが有効な間、Laylaが会話に追加する指示です。このAgentのプロンプトは英語で書かれており、ファイルにもそのまま含まれています。
+システムプロンプトは、チャットしているキャラクターにAgentが関連付けられている間、Laylaが会話に追加する指示です。このAgentのプロンプトは英語で書かれており、ファイルにもそのまま含まれています。
 
 ```text
 When the user asks you to generate, draw or create an image, write a detailed
@@ -425,14 +435,14 @@ throw new Error(`No image was found in the response. ${detail}`);
 
 - **キャラクターを一度だけ描写する。** キャラクターの*シナリオ*に、次のような指示を追加します。「`<stable_diffusion_prompt>`を書くときは、自分自身についての次の描写から始めること：20代後半の女性、短い赤い髪、緑の瞳、そばかす。そのあとでシーンを描写すること。」モデルがすべてのプロンプトで外見を繰り返すため、画像モデルが毎回同じキャラクターを描きやすくなります。
 - **画風を固定する。** 同じ指示に画風を加えます。たとえば「35mmフィルム写真、自然光」や「水彩イラスト」などです。
-- **メッセージごとに画像を生成する。** [画像生成Agentを作成する方法](/ja/creating-an-image-generation-agent/)のように、*シナリオ*に各返信の最後にタグを付ける指示を追加します。すると、すべての返信に画像が付きます。AIロールプレイやストーリーに向いています。画像1枚ごとに課金されるため、リクエストしたときだけ画像を出す場合より費用がかかります。FLUX 3 Image Kleinのような低価格のモデルを使えば、費用を抑えられます。
+- **メッセージごとに画像を生成する。** [画像生成付きAIロールプレイ](/ja/creating-an-image-generation-agent/)のように、*シナリオ*に各返信の最後にタグを付ける指示を追加します。すると、すべての返信に画像が付きます。AIロールプレイやストーリーに向いています。画像1枚ごとに課金されるため、リクエストしたときだけ画像を出す場合より費用がかかります。FLUX 3 Image Kleinのような低価格のモデルを使えば、費用を抑えられます。
 - **参照画像を使う。** OpenRouterのほとんどの画像モデルは、`input_references`設定で参照画像も受け付けます。これはキャラクターの顔を保つのに役立ちます。OpenRouterのFLUX 3 Image Kleinの説明には、画像間でキャラクターを一貫させる複数参照の編集機能が挙げられています。このAgentが送るのはテキストだけなので、リクエストに参照画像を追加するのは、次に取り組むのに良いプロジェクトです。
 
 ## 同じパターンで他のAgentを作る
 
 システムプロンプト、正規表現トリガー、*Display Image*のステップは、どの画像サービスでも変わりません。変わるのはスクリプトだけです。このAgentと[Nano Banana Agent](/ja/how-to-use-the-google-nano-banana-image-generation-agent/)の違いが、リクエストとレスポンスの処理だけなのはそのためです。次のアイデアはそれを土台にしています。
 
-- **2つのバージョンを用意する。** Agentを複製し、それぞれに別の`MODEL_ID`を設定して、使いたいほうをオンにします。どちらも同じタグに反応するため、一度に有効にするのは1つだけにしてください。
+- **2つのバージョンを用意する。** Agentを複製し、それぞれに別の`MODEL_ID`を設定して、使いたいほうをキャラクターに関連付けます。どちらも同じタグに反応するため、関連付けるのは一度に1つだけにしてください。
 - **描写以外の情報もモデルに求める。** システムプロンプトで、自由なテキストではなく、`prompt`と`aspect_ratio`を持つ短いJSONオブジェクトなど、いくつかのフィールドを求めることができます。スクリプトは取り出したテキストからフィールドを読み取ります。Agentが`PROMPT`で行っているように、プレースホルダーは文字列リテラルの中に置き、テキストの解析は自分のコードで行ってください。
 - **プロンプトの送信先を管理する。** OpenRouterでは、データを学習に使わないプロバイダーだけにリクエストを限定できます。スクリプトに`payload.provider = { data_collection: 'deny' };`を追加するか、OpenRouterの[プライバシー設定ページ](https://openrouter.ai/settings/privacy)でアカウント全体に同じ設定をします。そのモデルのプロバイダーに条件を満たすものがない場合、リクエストはエラーで失敗します。
 - **画像以外のことをする。** 別のタグを選び、*Eval*に別のAPIを呼び出させ、最後に*Provide Context*ツールを使って、キャラクターが結果について話せるようにします。[Brave Search Agent](/ja/how-to-create-a-brave-search-agent/)が、この流れの例です。
@@ -473,7 +483,7 @@ OpenRouter自体はWebサイトとAPIです。Laylaは、OpenRouterと連携で�
 
 ### 画像が2枚届いたのはなぜですか？
 
-Layla内蔵の画像生成がまだ有効になっているか、`<stable_diffusion_prompt>`に反応する別のAgentがオンになっています。推論設定で*No Image Generation*を選び、他の画像Agentをオフにしてください。
+Layla内蔵の画像生成がまだ有効になっているか、`<stable_diffusion_prompt>`に反応する別のAgentがキャラクターに関連付けられています。推論設定とキャラクター自身の画像生成設定で*No Image Generation*を選び、他の画像Agentをキャラクターから外してください。
 
 ### Agentに「Set API_KEY in this agent first.」と表示されます
 
@@ -507,7 +517,7 @@ LaylaはAndroid向けのオフラインAIアシスタントとして作られて
   <div class="file-download-info">
     <span class="file-download-label">Agentファイル</span>
     <span class="file-download-name">openrouter-generate-image.json</span>
-    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートし、APIキーを追加してください。</span>
+    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートし、APIキーを追加してから、キャラクターに関連付けてください。</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-use-the-openrouter-image-generation-agent/openrouter-generate-image.json" download="openrouter-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>ダウンロード</a>
 </div>

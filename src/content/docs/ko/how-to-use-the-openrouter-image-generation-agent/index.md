@@ -30,7 +30,7 @@ keywords:
   - 로컬 LLM과 클라우드 이미지 생성
   - Layla 이미지 생성 Agent
   - Layla Agents
-lastUpdated: 2026-11-14
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-openrouter-image-generation-agent
 ai_translated: true
 ---
@@ -178,13 +178,13 @@ OpenRouter는 [이미지 출력으로 필터링한 모델 페이지](https://ope
 
 Layla에 내장된 이미지 생성도 캐릭터의 응답에서 같은 `<stable_diffusion_prompt>` 태그를 읽습니다. 모델이 여전히 선택되어 있으면 Layla가 그 태그로 자체 이미지를 생성해서 이미지가 두 장 나옵니다. *No Image Generation*을 선택하면 태그는 Agent에게 남겨집니다. [Layla에서 이미지 생성을 활성화하는 방법](/ko/how-to-enable-image-generation-in-layla/)에서 이 설정의 위치를 확인할 수 있습니다.
 
+추론 설정의 모델은 기본값일 뿐입니다. 사용자 지정 캐릭터는 자체 이미지 생성 모델을 가질 수 있으며, 그 모델이 기본값 대신 쓰입니다. 채팅할 캐릭터에 자체 모델이 있다면 캐릭터 편집기에서 **고급** 탭으로 이동해 **Image generation**을 누르고, 거기서도 **No Image Generation**을 선택하세요. [캐릭터별 이미지 생성 설정](/ko/how-to-enable-image-generation-in-layla/#캐릭터별-이미지-생성-설정)에서 위치를 확인할 수 있습니다.
+
 ### 2단계: Agent 가져오기
 
 이 글의 끝에 있는 Agent 파일을 다운로드합니다. _Agent_ 미니 앱을 열고 오른쪽 위의 **Import** 버튼으로 가져옵니다. Agent 이름은 *OpenRouter: generate image*이며, 카드에는 사용하는 두 도구인 *Eval*과 *Display Image*가 표시됩니다.
 
-Agent 카드 오른쪽 위의 스위치가 켜져 있는지 확인하세요.
-
-이미 [Nano Banana Agent](/ko/how-to-use-the-google-nano-banana-image-generation-agent/)나 `<stable_diffusion_prompt>`에 반응하는 다른 Agent를 사용 중이라면 꺼 두세요. 그렇지 않으면 이미지를 요청할 때마다 두 Agent가 모두 실행되어 이미지 두 장 값을 내게 됩니다.
+이미 [Nano Banana Agent](/ko/how-to-use-the-google-nano-banana-image-generation-agent/)나 `<stable_diffusion_prompt>`에 반응하는 다른 Agent를 사용 중이라면 [4단계](#4단계-캐릭터에-agent-연결하기)에서 그 Agent를 캐릭터에서 연결 해제하세요. 그렇지 않으면 이미지를 요청할 때마다 두 Agent가 모두 실행되어 이미지 두 장 값을 내게 됩니다.
 
 ### 3단계: API 키 추가하기
 
@@ -198,7 +198,17 @@ const API_KEY = "PUT YOUR API KEY HERE";
 
 이제 키가 Agent 안에 저장되었습니다. Agent 파일을 공유하거나 어딘가에 업로드하기 전에 키를 원래의 자리표시자로 되돌리세요.
 
-### 4단계: 이미지 요청하기
+### 4단계: 캐릭터에 Agent 연결하기
+
+Layla에서 Agent는 캐릭터마다 따로 연결합니다.
+
+1. 캐릭터 편집기에서 **고급** 탭으로 이동합니다.
+2. **에이전트**를 눌러 **에이전트 선택**을 열고 OpenRouter Agent를 선택합니다.
+3. **저장**을 누릅니다.
+
+기본 제공 캐릭터인 Layla는 활성화된 모든 Agent를 사용하므로, Layla에서는 대신 _Agent_ 미니 앱에서 Agent 카드의 스위치를 켜세요. 가져온 Agent는 꺼진 상태로 시작합니다.
+
+### 5단계: 이미지 요청하기
 
 채팅을 시작하고 이미지를 요청합니다. 예를 들어 "해 질 녘 절벽 위의 등대를 보여 줘"라고 보내 보세요. 캐릭터가 이미지 묘사로 응답하고 Agent가 실행되며, 몇 초 후 이미지가 채팅에 나타납니다.
 
@@ -210,7 +220,7 @@ Agent는 세 부분으로 이루어집니다. 시스템 프롬프트, 트리거,
 
 ### 1. 시스템 프롬프트
 
-시스템 프롬프트는 Agent가 활성화되어 있는 동안 Layla가 대화에 추가하는 지시문입니다. 이 Agent의 프롬프트는 영어로 작성되어 있으며, 파일에도 그대로 들어 있습니다.
+시스템 프롬프트는 Agent가 채팅 중인 캐릭터에 연결되어 있는 동안 Layla가 대화에 추가하는 지시문입니다. 이 Agent의 프롬프트는 영어로 작성되어 있으며, 파일에도 그대로 들어 있습니다.
 
 ```text
 When the user asks you to generate, draw or create an image, write a detailed
@@ -425,14 +435,14 @@ throw new Error(`No image was found in the response. ${detail}`);
 
 - **캐릭터를 한 번만 묘사하기.** 캐릭터의 *시나리오*에 다음과 같은 지시문을 추가하세요. "`<stable_diffusion_prompt>`를 쓸 때는 자신에 대한 다음 묘사로 시작할 것: 20대 후반의 여성, 짧은 붉은 머리, 초록색 눈, 주근깨. 그다음 장면을 묘사할 것." 모델이 모든 프롬프트에서 외모를 반복하므로, 이미지 모델이 매번 같은 캐릭터를 그리는 데 도움이 됩니다.
 - **화풍 고정하기.** 같은 지시문에 화풍을 추가하세요. 예를 들어 "35mm 필름 사진, 자연광"이나 "수채화 일러스트" 등입니다.
-- **메시지마다 이미지 생성하기.** [이미지 생성 Agent 만들기](/ko/creating-an-image-generation-agent/)처럼, *시나리오*에 모든 응답을 태그로 끝내라는 지시문을 추가합니다. 그러면 모든 응답에 이미지가 붙으며, AI 롤플레이와 스토리텔링에 잘 맞습니다. 이미지마다 비용이 들므로, 요청할 때만 이미지를 받는 것보다 비용이 더 듭니다. FLUX 3 Image Klein 같은 저렴한 모델을 쓰면 비용을 낮출 수 있습니다.
+- **메시지마다 이미지 생성하기.** [이미지 생성 AI 롤플레이: Layla에서 장면마다 그림 받기](/ko/creating-an-image-generation-agent/)처럼, *시나리오*에 모든 응답을 태그로 끝내라는 지시문을 추가합니다. 그러면 모든 응답에 이미지가 붙으며, AI 롤플레이와 스토리텔링에 잘 맞습니다. 이미지마다 비용이 들므로, 요청할 때만 이미지를 받는 것보다 비용이 더 듭니다. FLUX 3 Image Klein 같은 저렴한 모델을 쓰면 비용을 낮출 수 있습니다.
 - **참조 이미지 사용하기.** OpenRouter의 이미지 모델 대부분은 `input_references` 설정으로 참조 이미지도 받으므로, 캐릭터가 같은 얼굴을 유지하는 데 도움이 됩니다. OpenRouter의 FLUX 3 Image Klein 설명에는 여러 이미지에 걸쳐 캐릭터를 일관되게 유지하는 다중 참조 편집 기능이 나와 있습니다. 이 Agent는 텍스트만 보내므로, 요청에 참조 이미지를 추가하는 것이 다음에 해 볼 만한 좋은 프로젝트입니다.
 
 ## 같은 패턴으로 다른 Agent 만들기
 
 시스템 프롬프트, 정규식 트리거, _Display Image_ 단계는 어떤 이미지 서비스에서도 그대로입니다. 바뀌는 것은 스크립트뿐이며, 그래서 이 Agent와 [Nano Banana Agent](/ko/how-to-use-the-google-nano-banana-image-generation-agent/)는 요청과 응답 처리 부분만 다릅니다. 다음 아이디어는 이를 바탕으로 합니다.
 
-- **두 가지 버전 두기.** Agent를 복제하고 각 사본에 다른 `MODEL_ID`를 지정한 다음, 원하는 쪽을 켜세요. 둘 다 같은 태그에 반응하므로 한 번에 하나만 활성화해야 합니다.
+- **두 가지 버전 두기.** Agent를 복제하고 각 사본에 다른 `MODEL_ID`를 지정한 다음, 원하는 쪽을 캐릭터에 연결하세요. 둘 다 같은 태그에 반응하므로 한 번에 하나만 연결하세요.
 - **묘사 외의 정보도 모델에게 요청하기.** 시스템 프롬프트에서 자유 텍스트 대신 `prompt`와 `aspect_ratio`가 담긴 짧은 JSON 객체처럼 몇 가지 필드를 요청할 수 있습니다. 그러면 스크립트가 캡처한 텍스트에서 필드를 읽습니다. Agent가 `PROMPT`로 하는 것처럼 자리표시자는 문자열 리터럴 안에 두고, 텍스트 분석은 자신의 코드에서 하세요.
 - **프롬프트가 전달되는 곳 제어하기.** OpenRouter는 내 데이터를 학습에 사용하지 않는 제공자로만 요청을 제한할 수 있습니다. 스크립트에 `payload.provider = { data_collection: 'deny' };`를 추가하거나, OpenRouter의 [개인정보 설정 페이지](https://openrouter.ai/settings/privacy)에서 계정 전체에 같은 옵션을 설정하세요. 조건을 충족하는 모델 제공자가 없으면 요청은 오류와 함께 실패합니다.
 - **이미지가 아닌 다른 일 하기.** 다른 태그를 고르고, *Eval*이 다른 API를 호출하게 한 뒤, _Provide Context_ 도구로 마무리하면 캐릭터가 결과에 대해 이야기할 수 있습니다. [Brave Search Agent](/ko/how-to-create-a-brave-search-agent/)가 이 흐름의 예시입니다.
@@ -473,7 +483,7 @@ OpenRouter 자체는 웹사이트와 API입니다. Layla는 OpenRouter와 함께
 
 ### 이미지가 두 장 나온 이유는 무엇인가요?
 
-Layla에 내장된 이미지 생성이 아직 켜져 있거나, `<stable_diffusion_prompt>`에 반응하는 다른 Agent가 켜져 있기 때문입니다. 추론 설정에서 *No Image Generation*을 선택하고 다른 이미지 Agent를 끄세요.
+Layla에 내장된 이미지 생성이 아직 켜져 있거나, `<stable_diffusion_prompt>`에 반응하는 다른 Agent가 캐릭터에 연결되어 있기 때문입니다. 추론 설정과 캐릭터 자체의 이미지 생성 설정에서 *No Image Generation*을 선택하고, 다른 이미지 Agent를 연결 해제하세요.
 
 ### Agent가 "Set API_KEY in this agent first."라고 표시합니다
 
@@ -507,7 +517,7 @@ Layla는 Android용 오프라인 AI 어시스턴트로 만들어졌으며, 완�
   <div class="file-download-info">
     <span class="file-download-label">Agent 파일</span>
     <span class="file-download-name">openrouter-generate-image.json</span>
-    <span class="file-download-hint">Agent 미니 앱의 <em>Import</em> 버튼으로 가져온 다음 API 키를 추가하세요.</span>
+    <span class="file-download-hint">Agent 미니 앱의 <em>Import</em> 버튼으로 가져오고 API 키를 추가한 다음 캐릭터에 연결하세요.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-use-the-openrouter-image-generation-agent/openrouter-generate-image.json" download="openrouter-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>다운로드</a>
 </div>

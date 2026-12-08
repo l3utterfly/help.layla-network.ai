@@ -28,7 +28,7 @@ keywords:
   - Layla Agents
   - Eval 도구
   - Stable Diffusion 대안
-lastUpdated: 2026-10-28
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-google-nano-banana-image-generation-agent
 ai_translated: true
 ---
@@ -167,13 +167,15 @@ Nano Banana Pro와 Nano Banana 2를 비교하면, Pro는 1K 이미지당 가격�
 
 Layla에 내장된 이미지 생성도 캐릭터의 응답에서 같은 `<stable_diffusion_prompt>` 태그를 읽습니다. 모델이 여전히 선택되어 있으면 Layla가 그 태그로 자체 이미지를 생성해서 이미지가 두 장 나옵니다. *No Image Generation*을 선택하면 태그는 Agent에게 남겨집니다. [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)에서 이 설정의 위치를 확인할 수 있습니다.
 
+추론 설정의 모델은 기본값일 뿐입니다. 사용자 지정 캐릭터는 자체 이미지 생성 모델을 가질 수 있으며, 그 모델이 기본값 대신 쓰입니다. 채팅할 캐릭터에 자체 모델이 있다면 캐릭터 편집기에서 **고급** 탭으로 이동해 **Image generation**을 누르고, 거기서도 **No Image Generation**을 선택하세요. [캐릭터별 이미지 생성 설정](/ko/how-to-enable-image-generation-in-layla/#캐릭터별-이미지-생성-설정)에서 위치를 확인할 수 있습니다.
+
 ### 2단계: Agent 가져오기
 
 이 글의 끝에 있는 Agent 파일을 다운로드합니다. _Agent_ 미니 앱을 열고 오른쪽 위의 **Import** 버튼으로 가져옵니다. Agent 이름은 *Google Nano Banana: generate image*이며, 카드에는 사용하는 두 도구인 *Eval*과 *Display Image*가 표시됩니다.
 
 ![가져온 Google Nano Banana Agent와 그 Eval 및 Display Image 도구, Edit, Test, More 버튼이 보이는 Agent 미니 앱.](./imported-agent.jpg)
 
-Agent 카드 오른쪽 위의 스위치가 켜져 있는지 확인하세요. 스크린샷에서는 아직 꺼져 있습니다.
+가져온 Agent는 스크린샷처럼 꺼진 상태로 시작합니다. 캐릭터에서 Agent가 실행되게 하는 방법은 [4단계](#4단계-캐릭터에-agent-연결하기)에서 설명합니다.
 
 ### 3단계: API 키 추가하기
 
@@ -187,7 +189,17 @@ const API_KEY = "PUT YOUR API KEY HERE";
 
 이제 키가 Agent 안에 저장되었습니다. Agent 파일을 공유하거나 어딘가에 업로드하기 전에 키를 원래의 자리표시자로 되돌리세요.
 
-### 4단계: 이미지 요청하기
+### 4단계: 캐릭터에 Agent 연결하기
+
+Layla에서 Agent는 캐릭터마다 따로 연결합니다.
+
+1. 캐릭터 편집기에서 **고급** 탭으로 이동합니다.
+2. **에이전트**를 눌러 **에이전트 선택**을 열고 Nano Banana Agent를 선택합니다.
+3. **저장**을 누릅니다.
+
+기본 제공 캐릭터인 Layla는 활성화된 모든 Agent를 사용하므로, Layla에서는 대신 _Agent_ 미니 앱에서 Agent 카드의 스위치를 켜세요. 가져온 Agent는 꺼진 상태로 시작합니다.
+
+### 5단계: 이미지 요청하기
 
 채팅을 시작하고 이미지를 요청합니다. 예를 들어 "해 질 녘 절벽 위의 등대를 보여 줘"라고 보내 보세요. 캐릭터가 이미지 묘사로 응답하고 Agent가 실행되며, 몇 초 후 이 글 맨 위의 스크린샷처럼 이미지가 채팅에 나타납니다.
 
@@ -199,7 +211,7 @@ Agent는 세 부분으로 이루어집니다. 시스템 프롬프트, 트리거,
 
 ### 1. 시스템 프롬프트
 
-시스템 프롬프트는 Agent가 활성화되어 있는 동안 Layla가 대화에 추가하는 지시문입니다. 이 Agent의 프롬프트는 영어로 작성되어 있으며, 파일에도 그대로 들어 있습니다.
+시스템 프롬프트는 Agent가 채팅 중인 캐릭터에 연결되어 있는 동안 Layla가 대화에 추가하는 지시문입니다. 이 Agent의 프롬프트는 영어로 작성되어 있으며, 파일에도 그대로 들어 있습니다.
 
 ```text
 When the user asks you to generate, draw or create an image, write a detailed
@@ -416,7 +428,7 @@ throw new Error(
 
 - **캐릭터를 한 번만 묘사하기.** 캐릭터의 *시나리오*에 다음과 같은 지시문을 추가하세요. "`<stable_diffusion_prompt>`를 쓸 때는 자신에 대한 다음 묘사로 시작할 것: 20대 후반의 여성, 짧은 붉은 머리, 초록색 눈, 주근깨. 그다음 장면을 묘사할 것." 모델이 모든 프롬프트에서 외모를 반복하므로, 이미지 모델이 매번 같은 캐릭터를 그리는 데 도움이 됩니다.
 - **화풍 고정하기.** 같은 지시문에 화풍을 추가하세요. 예를 들어 "35mm 필름 사진, 자연광"이나 "수채화 일러스트" 등입니다. [Perchance Agent로 Layla에서 AI 이미지를 생성하는 방법](/how-to-use-the-perchance-image-generation-agent/)에서도 같은 방식을 설명하며, 이 태그를 사용하는 모든 Agent에서 작동합니다.
-- **메시지마다 이미지 생성하기.** [이미지 생성 Agent 만들기](/creating-an-image-generation-agent/)처럼, *시나리오*에 모든 응답을 태그로 끝내라는 지시문을 추가합니다. 그러면 모든 응답에 이미지가 붙으며, AI 롤플레이와 스토리텔링에 잘 맞습니다. 이미지마다 요금이 부과되므로, 요청할 때만 이미지를 받는 것보다 비용이 더 듭니다.
+- **메시지마다 이미지 생성하기.** [이미지 생성 AI 롤플레이: Layla에서 장면마다 그림 받기](/ko/creating-an-image-generation-agent/)처럼, *시나리오*에 모든 응답을 태그로 끝내라는 지시문을 추가합니다. 그러면 모든 응답에 이미지가 붙으며, AI 롤플레이와 스토리텔링에 잘 맞습니다. 이미지마다 요금이 부과되므로, 요청할 때만 이미지를 받는 것보다 비용이 더 듭니다.
 - **참조 이미지 사용하기.** Nano Banana 모델은 이미지를 입력으로 받을 수도 있어서, 캐릭터가 같은 얼굴을 유지하는 데 도움이 됩니다. 이 Agent는 텍스트만 보내므로, 요청에 참조 이미지를 추가하는 것이 다음에 해 볼 만한 좋은 프로젝트입니다.
 
 ## 같은 패턴으로 다른 Agent 만들기
@@ -435,7 +447,7 @@ Nano Banana Agent는 템플릿입니다. 시스템 프롬프트, 정규식 트�
 - **항상 타임아웃 설정하기.** 끝나지 않는 요청은 메시지와 함께 실패하는 요청보다 나쁩니다.
 - **실패했을 때 읽을 수 있는 내용 반환하기.** 오류 텍스트는 **Test** 버튼이 보여 주는 내용이므로, 무엇이 잘못되었는지 알려 주도록 만드세요.
 - **데이터가 아니라 경로 넘기기.** 스크립트가 이미지를 저장하고 짧은 경로를 다음 도구에 전달하므로, 큰 데이터가 체인을 오가지 않습니다.
-- **태그마다 Agent 하나만 사용하기.** `<stable_diffusion_prompt>`에 반응하는 다른 Agent를 만든다면 이 Agent를 비활성화하세요. 또는 새 Agent의 시스템 프롬프트와 트리거 모두에서 고유한 태그를 사용하세요.
+- **태그마다 Agent 하나만 사용하기.** `<stable_diffusion_prompt>`에 반응하는 다른 Agent를 만든다면 한 캐릭터에는 둘 중 하나만 연결하세요. 또는 새 Agent의 시스템 프롬프트와 트리거 모두에서 고유한 태그를 사용하세요.
 - **`{{match$1}}`을 코드로 취급하기.** 캡처한 텍스트는 실행 전에 스크립트에 붙여 넣어집니다. 따라서 문자열 리터럴로 감싸고, 모델에게 피해야 할 문자를 알려 주세요.
 
 ## 자주 묻는 질문
@@ -470,7 +482,7 @@ Nano Banana Pro는 복잡한 장면을 위한 Google의 프리미엄 이미지 �
 
 ### 이미지가 두 장 나온 이유는 무엇인가요?
 
-Layla에 내장된 이미지 생성이 아직 켜져 있을 가능성이 큽니다. 추론 설정에서 *No Image Generation*을 선택해 Agent만 태그를 처리하도록 하세요.
+Layla에 내장된 이미지 생성이 아직 켜져 있거나, `<stable_diffusion_prompt>`에 반응하는 다른 Agent가 캐릭터에 연결되어 있기 때문입니다. 추론 설정과 캐릭터 자체의 이미지 생성 설정에서 *No Image Generation*을 선택하고 다른 이미지 Agent를 연결 해제해, 이 Agent만 태그를 처리하도록 하세요.
 
 ### Agent가 "Set API_KEY in this agent first."라고 표시합니다
 
@@ -512,7 +524,7 @@ Nano Banana Agent는 AI 채팅용 이미지 생성 Agent가 얼마나 작을 수
   <div class="file-download-info">
     <span class="file-download-label">Agent 파일</span>
     <span class="file-download-name">google-nano-banana-generate-image.json</span>
-    <span class="file-download-hint">Agent 미니 앱의 <em>Import</em> 버튼으로 가져온 다음 API 키를 추가하세요.</span>
+    <span class="file-download-hint">Agent 미니 앱의 <em>Import</em> 버튼으로 가져오고 API 키를 추가한 다음 캐릭터에 연결하세요.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-use-the-google-nano-banana-image-generation-agent/google-nano-banana-generate-image.json" download="google-nano-banana-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>다운로드</a>
 </div>

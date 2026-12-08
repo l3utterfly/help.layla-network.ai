@@ -28,7 +28,7 @@ keywords:
   - Agenti Layla
   - strumento Eval
   - alternativa a Stable Diffusion
-lastUpdated: 2026-10-28
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-google-nano-banana-image-generation-agent
 ai_translated: true
 ---
@@ -167,13 +167,15 @@ Apri le _Impostazioni di inferenza_, scorri fino alla sezione _Generazione di im
 
 La generazione di immagini integrata di Layla legge lo stesso tag `<stable_diffusion_prompt>` dalla risposta di un personaggio. Se un modello è ancora selezionato, Layla genera una propria immagine a partire dal tag e ricevi due immagini. Con _No Image Generation_ selezionato, il tag resta a disposizione dell'Agente. [Come attivare la generazione di immagini in Layla](/how-to-enable-image-generation-in-layla/) mostra dove si trova questa impostazione.
 
+Il modello nelle Impostazioni di inferenza è solo quello predefinito. Un personaggio personalizzato può avere un proprio modello di generazione di immagini, che lo sostituisce. Se il personaggio con cui chatterai ne ha uno, apri l'editor dei personaggi, vai alla scheda **Advanced**, tocca **Image generation** e scegli **No Image Generation** anche lì. [Configurare le immagini per ciascun personaggio](/it/how-to-enable-image-generation-in-layla/#configurare-le-immagini-per-ciascun-personaggio) mostra dove si trova.
+
 ### Passaggio 2: importare l'Agente
 
 Scarica il file dell'Agente alla fine di questo articolo. Apri la mini-app _Agenti_ e usa il pulsante **Import** in alto a destra per importarlo. L'Agente si chiama _Google Nano Banana: generate image_, e la sua scheda elenca i due strumenti che usa: _Eval_ e _Display Image_.
 
 ![La mini-app Agenti con l'Agente Google Nano Banana importato, i suoi strumenti Eval e Display Image e i pulsanti Edit, Test e More.](./imported-agent.jpg)
 
-Assicurati che l'interruttore in alto a destra nella scheda dell'Agente sia attivo. Nello screenshot è ancora disattivato.
+Un Agente importato parte disattivato, come nello screenshot. Il [Passaggio 4](#passaggio-4-collegare-lagente-al-personaggio) spiega come farlo funzionare per il tuo personaggio.
 
 ### Passaggio 3: aggiungere la tua chiave API
 
@@ -187,7 +189,17 @@ Sostituisci `PUT YOUR API KEY HERE` con la tua chiave, mantenendo le virgolette.
 
 La tua chiave è ora memorizzata all'interno dell'Agente. Prima di condividere o caricare il file dell'Agente ovunque, rimetti il segnaposto al posto della chiave.
 
-### Passaggio 4: chiedere un'immagine
+### Passaggio 4: collegare l'Agente al personaggio
+
+In Layla gli Agenti vengono collegati a ciascun personaggio separatamente:
+
+1. Nell'editor dei personaggi, vai alla scheda **Advanced**.
+2. Tocca **Agents** per aprire **Select Agents** e seleziona l'Agente Nano Banana.
+3. Tocca **Save**.
+
+Il personaggio Layla integrato usa tutti gli Agenti attivi, quindi per Layla attiva invece l'interruttore sulla scheda dell'Agente nella mini-app _Agenti_. Un Agente importato parte disattivato.
+
+### Passaggio 5: chiedere un'immagine
 
 Avvia una chat e chiedi un'immagine, ad esempio "mostrami un faro su una scogliera al crepuscolo". Il personaggio risponde con una descrizione dell'immagine, l'Agente si avvia e dopo alcuni secondi l'immagine compare nella chat, come nello screenshot all'inizio di questo articolo.
 
@@ -199,7 +211,7 @@ Un Agente ha tre parti: un prompt di sistema, un attivatore e un elenco di strum
 
 ### 1. Il prompt di sistema
 
-Il prompt di sistema è un'istruzione che Layla aggiunge alla conversazione ogni volta che l'Agente è attivo. Il prompt dell'Agente è scritto in inglese, e il file lo contiene esattamente così:
+Il prompt di sistema è un'istruzione che Layla aggiunge alla conversazione ogni volta che l'Agente è collegato al personaggio con cui stai chattando. Il prompt dell'Agente è scritto in inglese, e il file lo contiene esattamente così:
 
 ```text
 When the user asks you to generate, draw or create an image, write a detailed
@@ -416,7 +428,7 @@ Un modello linguistico scrive ogni descrizione di immagine da zero. Senza indica
 
 - **Descrivere il personaggio una sola volta.** Nello _Scenario_ del personaggio aggiungi un'istruzione come: "Ogni volta che scrivi uno `<stable_diffusion_prompt>`, inizia con questa descrizione di te stessa: una donna sulla fine dei vent'anni con capelli rossi corti, occhi verdi e lentiggini. Poi descrivi la scena." Il modello ripete l'aspetto in ogni prompt, il che aiuta il modello di immagini a disegnare ogni volta lo stesso personaggio.
 - **Fissare lo stile artistico.** Aggiungi uno stile alla stessa istruzione, ad esempio "fotografia a pellicola 35 mm, luce naturale" o "illustrazione ad acquerello". [Come generare immagini IA in Layla con l'Agente Perchance](/how-to-use-the-perchance-image-generation-agent/) descrive lo stesso approccio, e funziona con qualsiasi Agente che usi questo tag.
-- **Generare un'immagine dopo ogni messaggio.** Aggiungi allo _Scenario_ un'istruzione per terminare ogni risposta con il tag, come in [Creare un Agente per la generazione di immagini](/creating-an-image-generation-agent/). Ogni risposta è così accompagnata da un'immagine, il che si adatta ai giochi di ruolo IA e alla narrazione. Ogni immagine viene addebitata, quindi costa di più che chiedere le immagini su richiesta.
+- **Generare un'immagine dopo ogni messaggio.** Aggiungi allo _Scenario_ un'istruzione per terminare ogni risposta con il tag, come in [Gioco di ruolo IA con generazione di immagini: un'immagine di ogni scena in Layla](/it/creating-an-image-generation-agent/). Ogni risposta è così accompagnata da un'immagine, il che si adatta ai giochi di ruolo IA e alla narrazione. Ogni immagine viene addebitata, quindi costa di più che chiedere le immagini su richiesta.
 - **Usare immagini di riferimento.** I modelli Nano Banana possono anche accettare un'immagine come input, il che aiuta un personaggio a mantenere lo stesso volto. Questo Agente invia solo testo, quindi aggiungere un'immagine di riferimento alla richiesta è un buon progetto successivo.
 
 ## Usare lo stesso schema per altri Agenti
@@ -435,7 +447,7 @@ Quando scrivi un tuo Agente, vale la pena mantenere alcune abitudini di questo:
 - **Impostare sempre un timeout.** Una richiesta che non finisce mai è peggio di una che fallisce con un messaggio.
 - **Restituire qualcosa di leggibile in caso di errore.** Il testo dell'errore è ciò che mostra il pulsante **Test**, quindi fa' in modo che dica cosa è andato storto.
 - **Passare un percorso, non un carico di dati.** Lo script salva l'immagine e passa un breve percorso allo strumento successivo, evitando di far circolare grandi quantità di dati nella catena.
-- **Un solo Agente per tag.** Se crei un altro Agente che reagisce a `<stable_diffusion_prompt>`, disattiva questo. In alternativa, dai al nuovo Agente un tag distinto sia nel prompt di sistema sia nell'attivatore.
+- **Un solo Agente per tag.** Se crei un altro Agente che reagisce a `<stable_diffusion_prompt>`, collegane solo uno a un personaggio. In alternativa, dai al nuovo Agente un tag distinto sia nel prompt di sistema sia nell'attivatore.
 - **Trattare `{{match$1}}` come codice.** Il testo catturato viene incollato nello script prima dell'esecuzione, quindi racchiudilo in uno string literal e indica al modello quali caratteri evitare.
 
 ## Domande frequenti
@@ -470,7 +482,7 @@ Sì. Google applica alle API Gemini le proprie politiche di sicurezza, e una ric
 
 ### Perché ho ricevuto due immagini?
 
-La generazione di immagini integrata di Layla è probabilmente ancora attiva. Seleziona _No Image Generation_ nelle Impostazioni di inferenza in modo che solo l'Agente gestisca il tag.
+La generazione di immagini integrata di Layla è ancora attiva, oppure al personaggio è collegato un altro Agente che reagisce a `<stable_diffusion_prompt>`. Seleziona _No Image Generation_ nelle Impostazioni di inferenza e nell'impostazione di generazione di immagini del personaggio, e scollega gli altri Agenti di immagini, in modo che solo questo Agente gestisca il tag.
 
 ### L'Agente dice "Set API_KEY in this agent first."
 
@@ -512,7 +524,7 @@ I modelli locali di Layla restano la scelta per la generazione di immagini compl
   <div class="file-download-info">
     <span class="file-download-label">File dell&#x27;Agente</span>
     <span class="file-download-name">google-nano-banana-generate-image.json</span>
-    <span class="file-download-hint">Usa il pulsante <em>Import</em> nella mini-app Agenti per importarlo, poi aggiungi la tua chiave API.</span>
+    <span class="file-download-hint">Usa il pulsante <em>Import</em> nella mini-app Agenti per importarlo, aggiungi la tua chiave API, poi collegalo al tuo personaggio.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-use-the-google-nano-banana-image-generation-agent/google-nano-banana-generate-image.json" download="google-nano-banana-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Scarica</a>
 </div>

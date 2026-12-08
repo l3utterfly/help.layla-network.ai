@@ -31,7 +31,7 @@ keywords:
   - Layla JavaScript Agent
   - Layla画像生成Agent
   - Layla Agents
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-08
 translationKey: how-to-create-a-nanogpt-reference-image-agent-in-layla
 ai_translated: true
 ---
@@ -150,7 +150,9 @@ Agentファイルには参照画像が1枚設定済みなので、すぐにテ�
 
 Layla内蔵の画像生成も、キャラクターの返信から同じ`<stable_diffusion_prompt>`タグを読み取ります。モデルが選択されたままだと、Laylaがそのタグから独自の画像を生成し、画像が2枚届きます。*No Image Generation*を選んでおけば、タグはAgentに任されます。
 
-[NanoGPT画像生成Agent](/ja/how-to-create-a-nanogpt-image-generation-agent-in-layla/)、[OpenRouter Agent](/ja/how-to-use-the-openrouter-image-generation-agent/)、[Nano Banana Agent](/ja/how-to-use-the-google-nano-banana-image-generation-agent/)、または`<stable_diffusion_prompt>`に反応する別のAgentも使っている場合は、同じ理由でそれをオフにしてください。
+推論設定のモデルはデフォルトにすぎません。カスタムキャラクターには独自の画像生成モデルを設定でき、その場合はそちらが使われます。チャットするキャラクターに独自のモデルが設定されている場合は、キャラクターエディターで**詳細**タブに移動し、**画像生成**をタップして、そこでも**No Image Generation**（画像生成なし）を選んでください。[キャラクターごとに画像生成を設定する](/ja/how-to-enable-image-generation-in-layla/#キャラクターごとに画像生成を設定する)で、この設定の場所を確認できます。
+
+[NanoGPT画像生成Agent](/ja/how-to-create-a-nanogpt-image-generation-agent-in-layla/)、[OpenRouter Agent](/ja/how-to-use-the-openrouter-image-generation-agent/)、[Nano Banana Agent](/ja/how-to-use-the-google-nano-banana-image-generation-agent/)、または`<stable_diffusion_prompt>`に反応する別のAgentも使っている場合は、同じ理由で、[ステップ9](#ステップ9agentをキャラクターに関連付ける)で説明するように、そのAgentをキャラクターから外してください。
 
 ## ステップ2：新しいAgentを作成する
 
@@ -160,7 +162,7 @@ Layla内蔵の画像生成も、キャラクターの返信から同じ`<stable_
 2. コピーで**Edit**を選びます。*Edit Agent*画面が開き、Agentの詳細、トリガー、ツールの流れが表示されます。
 3. コピーにある既存のトリガーをそれぞれのゴミ箱アイコンで削除し、各ツールを**Remove tool**で削除して、空のAgentから始めます。
 
-作成手順を省きたい場合は、この記事のAgentファイルをダウンロードし、代わりに*Agent*ミニアプリ上部の**Import**ボタンを使ってください。そのあとは[ステップ7](#ステップ7apiキーと参照画像を追加する)に進みます。インポートしたAgentはオフの状態で始まるため、カードのスイッチをオンにしてください。
+作成手順を省きたい場合は、この記事のAgentファイルをダウンロードし、代わりに*Agent*ミニアプリ上部の**Import**ボタンを使ってください。そのあとは[ステップ7](#ステップ7apiキーと参照画像を追加する)に進みます。
 
 ## ステップ3：Agentに名前を付けてシステムプロンプトを追加する
 
@@ -337,7 +339,7 @@ generate();
 {{input}}
 ```
 
-**Save changes**を選びます。Agentの一覧に戻ったら、Agentのカードのスイッチがオンになっていることを確認してください。
+**Save changes**を選びます。
 
 ## ステップ7：APIキーと参照画像を追加する
 
@@ -377,7 +379,17 @@ Agentのカードで**Test**を選びます。テスト画面で次のように�
 
 テストでは画像はチャットに表示されません。テストに成功したら、実際の会話でAgentを試してください。
 
-## ステップ9：チャットで画像をリクエストする
+## ステップ9：Agentをキャラクターに関連付ける
+
+LaylaのAgentは、キャラクターごとに個別に関連付けます。
+
+1. キャラクターエディターで**詳細**タブに移動します。
+2. **エージェント**をタップして**エージェントを選択**を開き、NanoGPT Reference Image Agentを選びます。
+3. **保存**をタップします。
+
+内蔵のLaylaキャラクターは有効なAgentをすべて使うため、Laylaの場合は代わりに、*Agent*ミニアプリでAgentのカードのスイッチをオンにします。インポートしたAgentはオフの状態で始まります。
+
+## ステップ10：チャットで画像をリクエストする
 
 チャットを開始し、画像をリクエストします。たとえば「夕暮れのビーチを歩いているあなたの写真を見せて」と送ります。キャラクターがメッセージの最後に画像プロンプトを付けて返信し、Agentが実行され、少しあとに画像がチャットに表示されます。画像の人物は、参照画像の人物になっているはずです。
 
@@ -387,7 +399,7 @@ Agentのカードで**Test**を選びます。テスト画面で次のように�
 
 ### 1. システムプロンプト
 
-Agentのシステムプロンプトは、Agentが有効な間、毎ターン、キャラクターのシステムプロンプトに追加されます。プロンプトがモデルに届く前に、Laylaは`{{user}}`をあなたの名前に置き換えます。
+Agentのシステムプロンプトは、Agentがそのキャラクターに関連付けられている間、毎ターン、キャラクターのシステムプロンプトに追加されます。プロンプトがモデルに届く前に、Laylaは`{{user}}`をあなたの名前に置き換えます。
 
 参照画像が仕事の一部を担うため、このプロンプトは最初のNanoGPT Agentのものより短くなっています。
 
@@ -631,20 +643,24 @@ return filename;
 - **スマートフォンの画面に合う縦長の画像にする。** MiniMax H3は`aspect_ratio`フィールドを受け付けます。縦長の画像にするには、`JSON.stringify`の中のオブジェクトに`aspect_ratio: "9:16",`を追加します。これがない場合、NanoGPTはモデルのデフォルトを使います。
 - **より鮮明な画像にする。** `RESOLUTION`を`"2k"`に設定します。画像1枚の料金は$0.03ではなく$0.09になります。
 - **別のモデルを使う。** `MODEL`を参照画像を受け付ける別のモデルに、`RESOLUTION`をカタログにあるそのモデルの`supported_parameters`の値に変更します。`1024x1024`のようなサイズ名を使うモデルや、受け付ける参照画像が9枚より少ないモデルもあるため、両方を確認してください。新しいモデルが受け付ける参照画像が少ない場合は、参照画像のチェックにある`9`もそれに合わせて変更します。
-- **キャラクターごとに別の参照画像を使う。** 参照画像はAgentの一部なので、Agentを使うすべてのキャラクターが同じ顔になります。2人目のキャラクターには、Agentを複製してコピーに独自の参照画像を設定し、チャットしているキャラクター用のAgentだけをオンにします。
-- **メッセージごとに画像を生成する。** [画像生成Agentを作成する方法](/ja/creating-an-image-generation-agent/)のように、すべての返信の最後に現在のシーンの画像プロンプトを付けるようシステムプロンプトを変更します。AIロールプレイに向いていますが、すべての返信に画像1枚分の料金がかかります。
+- **キャラクターごとに別の参照画像を使う。** 参照画像はAgentの一部なので、Agentを使うすべてのキャラクターが同じ顔になります。2人目のキャラクターには、Agentを複製してコピーに独自の参照画像を設定し、それぞれのコピーを対応するキャラクターに関連付けます。
+- **メッセージごとに画像を生成する。** [画像生成付きAIロールプレイ](/ja/creating-an-image-generation-agent/)のように、すべての返信の最後に現在のシーンの画像プロンプトを付けるようシステムプロンプトを変更します。AIロールプレイに向いていますが、すべての返信に画像1枚分の料金がかかります。
 
-画像Agentはどれも同じタグに反応するため、オンにするのは一度に1つだけにしてください。
+画像Agentはどれも同じタグに反応するため、1つのキャラクターに関連付ける画像Agentは一度に1つだけにしてください。
 
 ## トラブルシューティング
 
 ### 画像が2枚届いたのはなぜですか？
 
-Layla内蔵の画像生成がまだ有効になっているか、`<stable_diffusion_prompt>`に反応する別のAgentがオンになっています。推論設定で*No Image Generation*を選び、他の画像Agentをオフにしてください。
+Layla内蔵の画像生成がまだ有効になっているか、`<stable_diffusion_prompt>`に反応する別のAgentがキャラクターに関連付けられています。推論設定とキャラクター自身の画像生成設定で*No Image Generation*を選び、他の画像Agentをキャラクターから外してください。
 
 ### Agentに「Set API_KEY in the NanoGPT Reference Image agent.」と表示されます
 
 キーのプレースホルダーがコードに残っています。Agentを開いて*Eval*のコードを編集し、`YOUR_NANOGPT_API_KEY`を自分のキーに置き換えてください。
+
+### キャラクターがタグを書かない
+
+キャラクターの**エージェント**一覧でAgentが選択されていること、内蔵のLaylaキャラクターの場合はAgentのスイッチがオンになっていることを確認してください。そうでないと、システムプロンプトがチャットに追加されず、キャラクターは画像を送れることを知りません。
 
 ### キャラクターがタグを書いても何も起こらない
 
@@ -695,7 +711,7 @@ Agentでは、各参照画像がHTTPSのWebアドレスにある必要があり�
 
 ### 最初のNanoGPT画像Agentと一緒に使えますか？
 
-この2つは同じタグに反応する別々のAgentなので、オンにするのは一度にどちらか1つだけにしてください。どちらも同じNanoGPT APIキーを使えます。[最初のNanoGPT Agent](/ja/how-to-create-a-nanogpt-image-generation-agent-in-layla/)はテキストだけから画像を生成し、より安いモデルを使えます。このAgentは人物の一貫性を保ちます。
+この2つは同じタグに反応する別々のAgentなので、1つのキャラクターに関連付けるのは一度にどちらか1つだけにしてください。どちらも同じNanoGPT APIキーを使えます。[最初のNanoGPT Agent](/ja/how-to-create-a-nanogpt-image-generation-agent-in-layla/)はテキストだけから画像を生成し、より安いモデルを使えます。このAgentは人物の一貫性を保ちます。
 
 ### 参照画像はプライベートですか？
 
@@ -721,7 +737,7 @@ Agentでは、各参照画像がHTTPSのWebアドレスにある必要があり�
   <div class="file-download-info">
     <span class="file-download-label">Agentファイル</span>
     <span class="file-download-name">nanogpt-reference-image-agent.json</span>
-    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートし、APIキーと参照画像を追加してください。</span>
+    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートし、APIキーと参照画像を追加してから、キャラクターに関連付けてください。</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-create-a-nanogpt-reference-image-agent-in-layla/nanogpt-reference-image-agent.json" download="nanogpt-reference-image-agent.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>ダウンロード</a>
 </div>

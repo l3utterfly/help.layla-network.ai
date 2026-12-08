@@ -31,7 +31,7 @@ keywords:
   - Layla JavaScript Agent
   - Layla 이미지 생성 Agent
   - Layla Agents
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-08
 translationKey: how-to-create-a-nanogpt-reference-image-agent-in-layla
 ai_translated: true
 ---
@@ -150,7 +150,9 @@ Agent 파일에는 참조 이미지 한 장이 이미 설정되어 있으므로 
 
 Layla에 내장된 이미지 생성도 캐릭터의 응답에서 같은 `<stable_diffusion_prompt>` 태그를 읽습니다. 모델이 여전히 선택되어 있으면 Layla가 그 태그로 자체 이미지를 생성해서 이미지가 두 장 나옵니다. *No Image Generation*을 선택하면 태그는 Agent에게 남겨집니다.
 
-[NanoGPT 이미지 생성 Agent](/ko/how-to-create-a-nanogpt-image-generation-agent-in-layla/), [OpenRouter Agent](/ko/how-to-use-the-openrouter-image-generation-agent/), [Nano Banana Agent](/ko/how-to-use-the-google-nano-banana-image-generation-agent/) 또는 `<stable_diffusion_prompt>`에 반응하는 다른 Agent도 사용 중이라면, 같은 이유로 그 Agent를 끄세요.
+추론 설정의 모델은 기본값일 뿐입니다. 사용자 지정 캐릭터는 자체 이미지 생성 모델을 가질 수 있으며, 그 모델이 기본값 대신 쓰입니다. 채팅할 캐릭터에 자체 모델이 있다면 캐릭터 편집기에서 **고급** 탭으로 이동해 **Image generation**을 누르고, 거기서도 **No Image Generation**을 선택하세요. [캐릭터별 이미지 생성 설정](/ko/how-to-enable-image-generation-in-layla/#캐릭터별-이미지-생성-설정)에서 위치를 확인할 수 있습니다.
+
+[NanoGPT 이미지 생성 Agent](/ko/how-to-create-a-nanogpt-image-generation-agent-in-layla/), [OpenRouter Agent](/ko/how-to-use-the-openrouter-image-generation-agent/), [Nano Banana Agent](/ko/how-to-use-the-google-nano-banana-image-generation-agent/) 또는 `<stable_diffusion_prompt>`에 반응하는 다른 Agent도 사용 중이라면, 같은 이유로 [9단계](#9단계-캐릭터에-agent-연결하기)에서 설명하는 방법으로 그 Agent를 캐릭터에서 연결 해제하세요.
 
 ## 2단계: 새 Agent 만들기
 
@@ -160,7 +162,7 @@ _Agent_ 미니 앱을 엽니다. 새 Agent를 가장 빠르게 시작하는 방�
 2. 복사본에서 **Edit**를 선택합니다. Agent의 세부 정보, 트리거, 도구 흐름이 있는 _Edit Agent_ 화면이 열립니다.
 3. 복사본의 기존 트리거는 각 트리거의 휴지통 아이콘으로, 각 도구는 **Remove tool**로 삭제해 빈 Agent에서 시작합니다.
 
-만드는 단계를 건너뛰고 싶다면 이 글의 Agent 파일을 다운로드하고 _Agent_ 미니 앱 위쪽의 **Import** 버튼으로 가져오세요. 그런 다음 [7단계](#7단계-api-키와-참조-이미지-추가하기)부터 진행합니다. 가져온 Agent는 꺼진 상태로 시작하므로 카드의 스위치를 켜세요.
+만드는 단계를 건너뛰고 싶다면 이 글의 Agent 파일을 다운로드하고 _Agent_ 미니 앱 위쪽의 **Import** 버튼으로 가져오세요. 그런 다음 [7단계](#7단계-api-키와-참조-이미지-추가하기)부터 진행합니다.
 
 ## 3단계: Agent 이름 정하고 시스템 프롬프트 추가하기
 
@@ -337,7 +339,7 @@ generate();
 {{input}}
 ```
 
-**Save changes**를 선택합니다. Agent 목록으로 돌아가 Agent 카드의 스위치가 켜져 있는지 확인하세요.
+**Save changes**를 선택합니다.
 
 ## 7단계: API 키와 참조 이미지 추가하기
 
@@ -377,7 +379,17 @@ _Activity_ 목록에 각 도구가 실행되는 동안의 상태와 함께, 스�
 
 테스트는 이미지를 채팅에 넣지 않습니다. 테스트가 통과하면 실제 대화에서 Agent를 사용해 보세요.
 
-## 9단계: 채팅에서 이미지 요청하기
+## 9단계: 캐릭터에 Agent 연결하기
+
+Layla에서 Agent는 캐릭터마다 따로 연결합니다.
+
+1. 캐릭터 편집기에서 **고급** 탭으로 이동합니다.
+2. **에이전트**를 눌러 **에이전트 선택**을 열고 NanoGPT Reference Image Agent를 선택합니다.
+3. **저장**을 누릅니다.
+
+기본 제공 캐릭터인 Layla는 활성화된 모든 Agent를 사용하므로, Layla에서는 대신 _Agent_ 미니 앱에서 Agent 카드의 스위치를 켜세요. 가져온 Agent는 꺼진 상태로 시작합니다.
+
+## 10단계: 채팅에서 이미지 요청하기
 
 채팅을 시작하고 이미지를 요청합니다. 예를 들어 "해 질 녘 해변을 걷는 네 사진을 보여 줘"라고 보내 보세요. 캐릭터가 메시지 끝에 이미지 프롬프트를 넣어 응답하고 Agent가 실행되며, 잠시 후 이미지가 채팅에 나타납니다. 이미지 속 인물은 참조 이미지 속 인물과 같아야 합니다.
 
@@ -387,7 +399,7 @@ _Activity_ 목록에 각 도구가 실행되는 동안의 상태와 함께, 스�
 
 ### 1. 시스템 프롬프트
 
-Agent의 시스템 프롬프트는 Agent가 활성화되어 있는 동안 매 턴 캐릭터의 시스템 프롬프트에 추가됩니다. 프롬프트가 모델에 전달되기 전에 Layla는 `{{user}}`를 내 이름으로 바꿉니다.
+Agent의 시스템 프롬프트는 Agent가 해당 캐릭터에 연결되어 있는 동안 매 턴 캐릭터의 시스템 프롬프트에 추가됩니다. 프롬프트가 모델에 전달되기 전에 Layla는 `{{user}}`를 내 이름으로 바꿉니다.
 
 참조 이미지가 일의 일부를 맡기 때문에, 이 프롬프트는 첫 번째 NanoGPT Agent의 프롬프트보다 짧습니다.
 
@@ -631,20 +643,24 @@ return filename;
 - **휴대폰 화면에 맞는 세로로 긴 이미지 만들기.** MiniMax H3는 `aspect_ratio` 필드를 받습니다. 세로 이미지를 원하면 `JSON.stringify` 안의 객체에 `aspect_ratio: "9:16",`을 추가하세요. 이 필드가 없으면 NanoGPT는 모델의 기본값을 사용합니다.
 - **더 선명한 이미지.** `RESOLUTION`을 `"2k"`로 설정하세요. 그러면 이미지당 가격이 $0.03에서 $0.09로 바뀝니다.
 - **다른 모델 사용하기.** `MODEL`을 참조 이미지를 받는 다른 모델로, `RESOLUTION`을 카탈로그의 `supported_parameters`에 있는 값으로 바꾸세요. `1024x1024` 같은 크기 이름을 쓰는 모델도 있고, 참조 이미지를 9장보다 적게 받는 모델도 있으므로 둘 다 확인하세요. 새 모델이 받는 참조 이미지 수가 더 적다면, 참조 이미지 확인 코드의 `9`도 그에 맞게 바꾸세요.
-- **캐릭터마다 다른 참조 이미지.** 참조 이미지는 Agent의 일부이므로, 이 Agent를 쓰는 모든 캐릭터가 같은 얼굴을 갖게 됩니다. 두 번째 캐릭터용으로는 Agent를 복제해 복사본에 별도의 참조 이미지를 넣고, 채팅 중인 캐릭터의 Agent만 켜세요.
-- **메시지마다 이미지 생성하기.** [이미지 생성 Agent 만들기](/ko/creating-an-image-generation-agent/)처럼, 모든 응답 끝에 현재 장면의 이미지 프롬프트를 쓰라고 시스템 프롬프트를 바꾸세요. AI 롤플레이에 잘 맞지만, 그러면 응답마다 이미지 한 장의 요금이 듭니다.
+- **캐릭터마다 다른 참조 이미지.** 참조 이미지는 Agent의 일부이므로, 이 Agent를 쓰는 모든 캐릭터가 같은 얼굴을 갖게 됩니다. 두 번째 캐릭터용으로는 Agent를 복제해 복사본에 별도의 참조 이미지를 넣고, 각 복사본을 해당 캐릭터에 연결하세요.
+- **메시지마다 이미지 생성하기.** [이미지 생성 AI 롤플레이: Layla에서 장면마다 그림 받기](/ko/creating-an-image-generation-agent/)처럼, 모든 응답 끝에 현재 장면의 이미지 프롬프트를 쓰라고 시스템 프롬프트를 바꾸세요. AI 롤플레이에 잘 맞지만, 그러면 응답마다 이미지 한 장의 요금이 듭니다.
 
-이미지 Agent는 한 번에 하나만 켜 두세요. 모두 같은 태그에 반응하기 때문입니다.
+한 캐릭터에는 이미지 Agent를 한 번에 하나만 연결하세요. 모두 같은 태그에 반응하기 때문입니다.
 
 ## 문제 해결
 
 ### 이미지가 두 장 나온 이유는 무엇인가요?
 
-Layla에 내장된 이미지 생성이 아직 켜져 있거나, `<stable_diffusion_prompt>`에 반응하는 다른 Agent가 켜져 있습니다. 추론 설정에서 *No Image Generation*을 선택하고 다른 이미지 Agent를 끄세요.
+Layla에 내장된 이미지 생성이 아직 켜져 있거나, `<stable_diffusion_prompt>`에 반응하는 다른 Agent가 캐릭터에 연결되어 있습니다. 추론 설정과 캐릭터 자체의 이미지 생성 설정에서 *No Image Generation*을 선택하고, 다른 이미지 Agent를 연결 해제하세요.
 
 ### Agent가 "Set API_KEY in the NanoGPT Reference Image agent."라고 표시합니다
 
 키 자리표시자가 코드에 그대로 남아 있습니다. Agent를 열고 _Eval_ 코드를 편집해 `YOUR_NANOGPT_API_KEY`를 내 키로 바꾸세요.
+
+### 캐릭터가 태그를 전혀 쓰지 않습니다
+
+캐릭터의 **에이전트** 목록에서 Agent가 선택되어 있는지, 기본 제공 캐릭터인 Layla라면 Agent의 스위치가 켜져 있는지 확인하세요. 그렇지 않으면 Agent의 시스템 프롬프트가 채팅에 추가되지 않아, 캐릭터는 이미지를 보낼 수 있다는 것을 모릅니다.
 
 ### 캐릭터가 태그를 썼는데 아무 일도 일어나지 않습니다
 
@@ -695,7 +711,7 @@ Agent가 쓰려면 각 참조 이미지가 HTTPS 웹 주소에 있어야 합니�
 
 ### 첫 번째 NanoGPT 이미지 Agent와 함께 쓸 수 있나요?
 
-두 Agent는 같은 태그에 반응하는 별개의 Agent이므로, 한 번에 하나만 켜세요. 같은 NanoGPT API 키는 둘 다 쓸 수 있습니다. [첫 번째 NanoGPT Agent](/ko/how-to-create-a-nanogpt-image-generation-agent-in-layla/)는 텍스트만으로 이미지를 생성하고 더 저렴한 모델을 제공하며, 이 Agent는 인물을 일관되게 유지합니다.
+두 Agent는 같은 태그에 반응하는 별개의 Agent이므로, 한 캐릭터에는 한 번에 하나만 연결하세요. 같은 NanoGPT API 키는 둘 다 쓸 수 있습니다. [첫 번째 NanoGPT Agent](/ko/how-to-create-a-nanogpt-image-generation-agent-in-layla/)는 텍스트만으로 이미지를 생성하고 더 저렴한 모델을 제공하며, 이 Agent는 인물을 일관되게 유지합니다.
 
 ### 참조 이미지는 비공개인가요?
 
@@ -721,7 +737,7 @@ Agent가 쓰려면 각 참조 이미지가 HTTPS 웹 주소에 있어야 합니�
   <div class="file-download-info">
     <span class="file-download-label">Agent 파일</span>
     <span class="file-download-name">nanogpt-reference-image-agent.json</span>
-    <span class="file-download-hint">Agent 미니 앱의 <em>Import</em> 버튼으로 가져온 다음 API 키와 참조 이미지를 추가하세요.</span>
+    <span class="file-download-hint">Agent 미니 앱의 <em>Import</em> 버튼으로 가져오고 API 키와 참조 이미지를 추가한 다음 캐릭터에 연결하세요.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-create-a-nanogpt-reference-image-agent-in-layla/nanogpt-reference-image-agent.json" download="nanogpt-reference-image-agent.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>다운로드</a>
 </div>

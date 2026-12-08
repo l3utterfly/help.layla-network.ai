@@ -16,7 +16,7 @@ keywords:
   - prompt Stable Diffusion
   - alternative à Stable Diffusion
   - navigation web automatisée
-lastUpdated: 2026-10-16
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-perchance-image-generation-agent
 ai_translated: true
 ---
@@ -29,6 +29,15 @@ Voici une démonstration de l'Agent en action :
 
 <video controls playsinline src="/assets/articles/how-to-use-the-perchance-image-generation-agent/perhance-auto.mp4"></video>
 
+<div class="file-download">
+  <div class="file-download-info">
+    <span class="file-download-label">Fichier de l&#x27;Agent</span>
+    <span class="file-download-name">perchance-ai-girl-generator-auto.json</span>
+    <span class="file-download-hint">Vous aurez aussi besoin des mini-applications Agents et Interpréteur Python, décrites ci-dessous.</span>
+  </div>
+  <a class="file-download-button" href="/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json" download="perchance-ai-girl-generator-auto.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Télécharger</a>
+</div>
+
 ## Ce dont vous avez besoin
 
 - Les mini-applications _Agents_ et _Interpréteur Python_ installées. Si vous ne les avez pas encore configurées, suivez [Comment activer la prise en charge de Python dans Layla](/how-to-enable-python-support-in-layla/).
@@ -37,19 +46,31 @@ Voici une démonstration de l'Agent en action :
 
 ## Étape 1 : désactiver la génération d'images par défaut de Layla
 
-Cette étape est obligatoire. Ouvrez vos _Paramètres d'inférence_, faites défiler jusqu'à la section _Génération d'images_ et définissez le modèle de génération d'images sur **Aucun** (_None_).
+Cette étape est obligatoire. Ouvrez vos _Paramètres d'inférence_, faites défiler jusqu'à la section _Génération d'images_ et définissez le modèle de génération d'images sur **No Image Generation** (aucune génération d'images).
 
-La raison : la génération d'images native de Layla lit elle aussi la balise `<stable_diffusion_prompt>` dans la réponse d'un personnage. Si un modèle est encore sélectionné, Layla génère sa propre image à partir de la même balise et vous obtenez une seconde image en plus de celle de l'Agent. Lorsque le modèle est défini sur _None_, la balise est laissée à l'Agent.
+La raison : la génération d'images native de Layla lit elle aussi la balise `<stable_diffusion_prompt>` dans la réponse d'un personnage. Si un modèle est encore sélectionné, Layla génère sa propre image à partir de la même balise et vous obtenez une seconde image en plus de celle de l'Agent. Avec _No Image Generation_ sélectionné, la balise est laissée à l'Agent.
 
 Pour voir où se trouve ce paramètre, consultez [Comment activer la génération d'images dans Layla](/how-to-enable-image-generation-in-layla/), qui présente la section Génération d'images des Paramètres d'inférence.
 
+Le modèle défini dans les Paramètres d'inférence n'est que le modèle par défaut. Un personnage personnalisé peut avoir son propre modèle de génération d'images, qui le remplace. Si le personnage avec lequel vous allez discuter en a un, ouvrez l'éditeur de personnage, allez dans l'onglet **Avancé**, appuyez sur **Génération d'images** et choisissez là aussi **No Image Generation**. [Configurer la génération pour chaque personnage](/fr/how-to-enable-image-generation-in-layla/#configurer-la-génération-pour-chaque-personnage) montre où cela se trouve.
+
 ## Étape 2 : importer l'Agent
 
-Téléchargez le fichier de l'Agent à la fin de cet article, puis ouvrez la mini-application _Agents_ et utilisez le bouton _Add New Agent_ pour l'importer. L'Agent s'appelle _Perchance AI Girl: generate image_.
+Téléchargez le fichier de l'Agent à la fin de cet article, puis ouvrez la mini-application _Agents_ et utilisez le bouton **Import** pour l'importer. L'Agent s'appelle _Perchance AI Girl: generate image_.
 
-Vérifiez que l'interrupteur situé sous l'icône de l'Agent est activé. Par défaut, tout Agent que vous activez dans la mini-application Agents est disponible pour vos personnages. Vous pouvez aussi l'associer à un personnage personnalisé précis depuis l'onglet _Avancé_ du créateur de personnage, comme décrit dans [Comment activer les Agents, les fonctions et l'appel d'outils dans Layla](/how-to-enable-agents-functions-and-tool-calling-in-layla/).
+## Étape 3 : associer l'Agent à votre personnage
 
-## Étape 3 : demander une image
+Dans Layla, les Agents sont associés à chaque personnage séparément :
+
+1. Dans l'éditeur de personnage, allez dans l'onglet **Avancé**.
+2. Appuyez sur **Agents** pour ouvrir **Sélectionner des agents**, et sélectionnez l'Agent Perchance.
+3. Appuyez sur **Enregistrer**.
+
+Le personnage Layla intégré utilise tous les Agents activés, donc pour Layla, activez plutôt l'interrupteur de la carte de l'Agent dans la mini-application _Agents_. Un Agent importé est désactivé au départ.
+
+[Comment activer les Agents, les fonctions et l'appel d'outils dans Layla](/fr/how-to-enable-agents-functions-and-tool-calling-in-layla/) explique comment les Agents sont associés aux personnages.
+
+## Étape 4 : demander une image
 
 Lancez un chat et demandez une image, par exemple « montre-moi à quoi tu ressembles » ou « envoie-moi une image de la plage au coucher du soleil ».
 
@@ -135,10 +156,10 @@ Quelques idées :
 
 - **Garder un personnage cohérent.** Utilisez un autre Agent avec l'outil _Provide Context_ pour donner au modèle une description de l'apparence de votre personnage, et demandez-lui d'inclure cette description dans chaque prompt d'image.
 - **Ajouter un style.** Demandez un style fixe, comme « watercolor, soft lighting », dans les instructions de _Scénario_ du personnage ou dans le contexte d'un Agent, afin que le modèle l'inclue dans chaque prompt.
-- **Générer une image après chaque message.** Ajoutez au _Scénario_ de votre personnage une instruction lui demandant de terminer chaque réponse par une balise `<stable_diffusion_prompt>`, comme décrit dans [Créer un Agent de génération d'images](/creating-an-image-generation-agent/). L'Agent Perchance s'exécutera alors après chaque message, et pas seulement quand vous le demandez.
+- **Générer une image après chaque message.** Ajoutez au _Scénario_ de votre personnage une instruction lui demandant de terminer chaque réponse par une balise `<stable_diffusion_prompt>`, comme décrit dans [Jeu de rôle IA avec génération d'images](/fr/creating-an-image-generation-agent/). L'Agent Perchance s'exécutera alors après chaque message, et pas seulement quand vous le demandez.
 - **Utiliser un autre générateur.** Les outils de l'Agent sont un script Python ordinaire suivi de _Display Image_. Vous pouvez dupliquer l'Agent et modifier le script pour automatiser un autre site, en conservant le même prompt système et le même déclencheur.
 
-Un seul Agent déclenché par la sortie du modèle s'exécute par réponse (le plus pertinent), et aucun ne s'exécute si la réponse contient aussi un appel d'outil. N'activez donc pas en même temps deux Agents qui se déclenchent sur la même balise. Si vous dupliquez cet Agent pour changer de générateur, désactivez l'original.
+Un seul Agent déclenché par la sortie du modèle s'exécute par réponse (le plus pertinent), et aucun ne s'exécute si la réponse contient aussi un appel d'outil. N'associez donc pas au même personnage deux Agents qui se déclenchent sur la même balise. Si vous dupliquez cet Agent pour changer de générateur, dissociez l'original.
 
 ## Questions fréquentes
 
@@ -148,11 +169,11 @@ L'Agent Perchance est une solution : il utilise un générateur en ligne gratuit
 
 ### Dois-je télécharger un modèle Stable Diffusion ?
 
-Non. L'image est générée sur les serveurs de Perchance, aucun téléchargement de modèle n'est donc nécessaire. En revanche, vous devez définir le modèle de génération d'images propre à Layla sur _None_.
+Non. L'image est générée sur les serveurs de Perchance, aucun téléchargement de modèle n'est donc nécessaire. En revanche, vous devez définir le modèle de génération d'images propre à Layla sur _No Image Generation_.
 
 ### Pourquoi ai-je obtenu deux images ?
 
-La génération d'images intégrée de Layla est probablement toujours activée. Définissez le modèle de génération d'images sur _None_ dans les Paramètres d'inférence.
+Soit la génération d'images intégrée de Layla est encore activée, soit un autre Agent qui réagit à `<stable_diffusion_prompt>` est associé au personnage. Sélectionnez _No Image Generation_ dans les Paramètres d'inférence et dans le réglage de génération d'images propre au personnage, et dissociez les autres Agents d'images.
 
 ### Puis-je l'utiliser sans connexion Internet ?
 
@@ -164,6 +185,11 @@ Oui. Ouvrez l'Agent dans la mini-application Agents et modifiez l'outil _Exécut
 
 ## Télécharger l'Agent
 
-[Télécharger perchance-ai-girl-generator-auto.json](/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json)
-
-Utilisez le bouton _Add New Agent_ de la mini-application Agents pour l'importer.
+<div class="file-download">
+  <div class="file-download-info">
+    <span class="file-download-label">Fichier de l&#x27;Agent</span>
+    <span class="file-download-name">perchance-ai-girl-generator-auto.json</span>
+    <span class="file-download-hint">Utilisez le bouton <em>Import</em> de la mini-application Agents pour l'importer, puis associez-le à votre personnage.</span>
+  </div>
+  <a class="file-download-button" href="/assets/articles/how-to-use-the-perchance-image-generation-agent/perchance-ai-girl-generator-auto.json" download="perchance-ai-girl-generator-auto.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Télécharger</a>
+</div>

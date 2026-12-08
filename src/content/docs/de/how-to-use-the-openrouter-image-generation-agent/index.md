@@ -31,7 +31,7 @@ keywords:
   - lokales LLM mit Cloud-Bilderzeugung
   - Layla-Agent für Bilderzeugung
   - Layla-Agenten
-lastUpdated: 2026-11-14
+lastUpdated: 2026-12-08
 translationKey: how-to-use-the-openrouter-image-generation-agent
 ai_translated: true
 ---
@@ -179,13 +179,13 @@ Um das Modell zu wechseln, kopiere die Modell-ID von seiner Seite, füge sie im 
 
 Laylas integrierte Bilderzeugung liest denselben Tag `<stable_diffusion_prompt>` aus der Antwort eines Charakters. Ist noch ein Modell ausgewählt, erzeugt Layla aus dem Tag ein eigenes Bild, und du erhältst zwei Bilder. Ist _No Image Generation_ ausgewählt, bleibt der Tag für den Agenten übrig. [So aktivierst du die Bilderzeugung in Layla](/de/how-to-enable-image-generation-in-layla/) zeigt, wo sich diese Einstellung befindet.
 
+Das Modell in den _Inferenz-Einstellungen_ ist nur der Standard. Ein eigener Charakter kann ein eigenes Bilderzeugungsmodell haben, das an dessen Stelle tritt. Wenn der Charakter, mit dem du chatten wirst, eines hat, öffne den Charakter-Editor, wechsle zum Tab **Erweitert**, tippe auf **Image generation** und wähle auch dort **No Image Generation**. [Bildgenerierung für einzelne Charaktere einstellen](/de/how-to-enable-image-generation-in-layla/#bildgenerierung-für-einzelne-charaktere-einstellen) zeigt, wo sich das befindet.
+
 ### Schritt 2: Den Agenten importieren
 
 Lade die Agent-Datei am Ende dieser Anleitung herunter. Öffne die Mini-App _Agenten_ und importiere die Datei mit der Schaltfläche **Import** oben rechts. Der Agent heißt _OpenRouter: generate image_, und auf seiner Karte stehen die beiden Tools, die er nutzt: _Eval_ und _Display Image_.
 
-Achte darauf, dass der Schalter oben rechts auf der Karte des Agenten eingeschaltet ist.
-
-Wenn du bereits den [Nano-Banana-Agenten](/de/how-to-use-the-google-nano-banana-image-generation-agent/) oder einen anderen Agenten nutzt, der auf `<stable_diffusion_prompt>` reagiert, schalte ihn aus. Sonst laufen bei jeder Bildanfrage beide Agenten, und du bezahlst für zwei Bilder.
+Wenn du bereits den [Nano-Banana-Agenten](/de/how-to-use-the-google-nano-banana-image-generation-agent/) oder einen anderen Agenten nutzt, der auf `<stable_diffusion_prompt>` reagiert, entferne ihn in [Schritt 4](#schritt-4-den-agenten-mit-deinem-charakter-verknüpfen) von deinem Charakter. Sonst laufen bei jeder Bildanfrage beide Agenten, und du bezahlst für zwei Bilder.
 
 ### Schritt 3: Deinen API-Schlüssel eintragen
 
@@ -199,7 +199,17 @@ Ersetze `PUT YOUR API KEY HERE` durch deinen Schlüssel und behalte die Anführu
 
 Dein Schlüssel ist jetzt im Agenten gespeichert. Bevor du die Agent-Datei irgendwo teilst oder hochlädst, setze wieder den Platzhalter ein.
 
-### Schritt 4: Um ein Bild bitten
+### Schritt 4: Den Agenten mit deinem Charakter verknüpfen
+
+Agenten werden in Layla jedem Charakter einzeln zugewiesen:
+
+1. Wechsle im Charakter-Editor zum Tab **Erweitert**.
+2. Tippe auf **Agenten**, um **Agenten auswählen** zu öffnen, und wähle den OpenRouter-Agenten aus.
+3. Tippe auf **Speichern**.
+
+Der integrierte Charakter Layla nutzt jeden aktivierten Agenten. Schalte für Layla daher stattdessen den Schalter auf der Karte des Agenten in der Mini-App _Agenten_ ein. Ein importierter Agent ist zunächst ausgeschaltet.
+
+### Schritt 5: Um ein Bild bitten
 
 Starte einen Chat und bitte um ein Bild, zum Beispiel „Zeig mir einen Leuchtturm auf einer Klippe in der Abenddämmerung“. Der Charakter antwortet mit einer Bildbeschreibung, der Agent läuft, und nach einigen Sekunden erscheint das Bild im Chat.
 
@@ -211,7 +221,7 @@ Ein Agent besteht aus drei Teilen: einem System-Prompt, einem Trigger und einer 
 
 ### 1. Der System-Prompt
 
-Der System-Prompt ist eine Anweisung, die Layla der Unterhaltung hinzufügt, solange der Agent aktiviert ist. Der Prompt des Agenten ist auf Englisch verfasst, und die Datei enthält ihn genau so:
+Der System-Prompt ist eine Anweisung, die Layla der Unterhaltung hinzufügt, solange der Agent mit dem Charakter verknüpft ist, mit dem du chattest. Der Prompt des Agenten ist auf Englisch verfasst, und die Datei enthält ihn genau so:
 
 ```text
 When the user asks you to generate, draw or create an image, write a detailed
@@ -426,14 +436,14 @@ Ein Sprachmodell schreibt jede Bildbeschreibung von Grund auf neu. Ohne Anleitun
 
 - **Den Charakter einmal beschreiben.** Füge im _Szenario_ des Charakters eine Anweisung wie diese hinzu: „Wenn du einen `<stable_diffusion_prompt>` schreibst, beginne mit dieser Beschreibung von dir selbst: eine Frau Ende zwanzig mit kurzen roten Haaren, grünen Augen und Sommersprossen. Beschreibe danach die Szene.“ Das Modell wiederholt das Aussehen in jedem Prompt, was dem Bildmodell hilft, jedes Mal denselben Charakter zu zeichnen.
 - **Den Stil festlegen.** Ergänze in derselben Anweisung einen Stil, zum Beispiel „35-mm-Filmfoto, natürliches Licht“ oder „Aquarellillustration“.
-- **Nach jeder Nachricht ein Bild erzeugen.** Füge dem _Szenario_ eine Anweisung hinzu, jede Antwort mit dem Tag abzuschließen, wie in [Einen Agenten zur Bilderzeugung erstellen](/de/creating-an-image-generation-agent/). Dann kommt zu jeder Antwort ein Bild, was sich für KI-Rollenspiele und Geschichten eignet. Jedes Bild wird bezahlt, das ist also teurer als Bilder nur auf Anfrage. Ein günstiges Modell wie FLUX 3 Image Klein hält die Kosten niedrig.
+- **Nach jeder Nachricht ein Bild erzeugen.** Füge dem _Szenario_ eine Anweisung hinzu, jede Antwort mit dem Tag abzuschließen, wie in [KI-Rollenspiel mit Bilderzeugung: ein Bild zu jeder Szene in Layla](/de/creating-an-image-generation-agent/). Dann kommt zu jeder Antwort ein Bild, was sich für KI-Rollenspiele und Geschichten eignet. Jedes Bild wird bezahlt, das ist also teurer als Bilder nur auf Anfrage. Ein günstiges Modell wie FLUX 3 Image Klein hält die Kosten niedrig.
 - **Referenzbilder verwenden.** Die meisten Bildmodelle bei OpenRouter akzeptieren über die Einstellung `input_references` auch Referenzbilder, was einem Charakter hilft, dasselbe Gesicht zu behalten. OpenRouter nennt in der Beschreibung von FLUX 3 Image Klein eine Bearbeitung mit mehreren Referenzen, die Charaktere über mehrere Bilder hinweg einheitlich hält. Dieser Agent sendet nur Text. Der Anfrage ein Referenzbild hinzuzufügen, ist daher ein gutes nächstes Projekt.
 
 ## Dasselbe Muster für andere Agenten nutzen
 
 System-Prompt, Regex-Trigger und der Schritt _Display Image_ bleiben für jeden Bilddienst gleich. Nur das Skript ändert sich. Deshalb unterscheiden sich dieser Agent und der [Nano-Banana-Agent](/de/how-to-use-the-google-nano-banana-image-generation-agent/) nur in der Verarbeitung von Anfrage und Antwort. Diese Ideen bauen darauf auf:
 
-- **Zwei Versionen behalten.** Dupliziere den Agenten, gib jeder Kopie eine andere `MODEL_ID` und schalte die gewünschte ein. Es sollte immer nur eine aktiviert sein, weil beide auf denselben Tag reagieren.
+- **Zwei Versionen behalten.** Dupliziere den Agenten, gib jeder Kopie eine andere `MODEL_ID` und verknüpfe die gewünschte mit deinem Charakter. Verknüpfe immer nur eine davon, weil beide auf denselben Tag reagieren.
 - **Das Modell um mehr als eine Beschreibung bitten.** Der System-Prompt kann statt Freitext einige Felder anfordern, zum Beispiel ein kurzes JSON-Objekt mit `prompt` und `aspect_ratio`. Das Skript liest die Felder dann aus dem erfassten Text. Behalte den Platzhalter in einem String-Literal, wie der Agent es mit `PROMPT` tut, und werte den Text in deinem eigenen Code aus.
 - **Bestimmen, wohin dein Prompt geht.** OpenRouter kann eine Anfrage auf Anbieter beschränken, die nicht mit deinen Daten trainieren. Füge dem Skript `payload.provider = { data_collection: 'deny' };` hinzu, oder lege dieselbe Präferenz für dein ganzes Konto auf der [Seite mit den Datenschutzeinstellungen](https://openrouter.ai/settings/privacy) von OpenRouter fest. Erfüllt kein Anbieter des Modells diese Bedingung, schlägt die Anfrage mit einem Fehler fehl.
 - **Etwas anderes als Bilder tun.** Wähle einen anderen Tag, lass _Eval_ eine andere API aufrufen und beende den Ablauf mit dem Tool _Provide Context_, damit der Charakter über das Ergebnis sprechen kann. Der [Brave-Suchagent](/de/how-to-create-a-brave-search-agent/) ist ein Beispiel für diesen Ablauf.
@@ -474,7 +484,7 @@ Ja. Layla importiert [TavernPNG-Charakterkarten](/de/how-to-import-tavernpng-cha
 
 ### Warum habe ich zwei Bilder bekommen?
 
-Entweder ist Laylas integrierte Bilderzeugung noch aktiviert, oder ein anderer Agent, der auf `<stable_diffusion_prompt>` reagiert, ist eingeschaltet. Wähle in den Inferenz-Einstellungen _No Image Generation_ und schalte andere Bild-Agenten aus.
+Entweder ist Laylas integrierte Bilderzeugung noch aktiviert, oder ein anderer Agent, der auf `<stable_diffusion_prompt>` reagiert, ist mit dem Charakter verknüpft. Wähle _No Image Generation_ in den Inferenz-Einstellungen und in der eigenen Bilderzeugungs-Einstellung des Charakters, und entferne andere Bild-Agenten vom Charakter.
 
 ### Der Agent meldet „Set API_KEY in this agent first.“
 
@@ -508,7 +518,7 @@ Layla ist als Offline-KI-Assistent für Android gebaut, und seine lokalen Modell
   <div class="file-download-info">
     <span class="file-download-label">Agent-Datei</span>
     <span class="file-download-name">openrouter-generate-image.json</span>
-    <span class="file-download-hint">Importiere die Datei mit der Schaltfläche <em>Import</em> in der Mini-App Agenten und trage dann deinen API-Schlüssel ein.</span>
+    <span class="file-download-hint">Importiere die Datei mit der Schaltfläche <em>Import</em> in der Mini-App Agenten, trage deinen API-Schlüssel ein und verknüpfe den Agenten dann mit deinem Charakter.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-use-the-openrouter-image-generation-agent/openrouter-generate-image.json" download="openrouter-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Herunterladen</a>
 </div>
