@@ -32,7 +32,7 @@ Les auteurs de presets s'en servent pour construire des systèmes d'invites éla
 Deux points méritent d'être connus avant d'en importer un :
 
 - Layla lit les **presets de chat completion** — les fichiers qui contiennent une liste d'invites et une liste d'ordre des invites. Les presets de text completion, qui ne portent que des valeurs d'échantillonnage, constituent un format différent et seront refusés à l'import.
-- Un preset concerne la **construction de l'invite**, pas le modèle. Il ne télécharge pas de modèle et ne change pas celui que vous utilisez. Consultez [comment ajouter un modèle d'IA personnalisé à Layla](/how-to-add-custom-models-to-layla/) si vous souhaitez également changer de modèle.
+- Un preset concerne la **construction de l'invite**, pas le modèle. Il ne télécharge pas de modèle et ne change pas celui que vous utilisez. Consultez [comment ajouter un modèle d'IA personnalisé à Layla](/fr/how-to-add-custom-models-to-layla/) si vous souhaitez également changer de modèle.
 
 ## Installer la mini-application Presets SillyTavern
 
@@ -43,7 +43,7 @@ La gestion des presets est une mini-application Layla optionnelle.
 3. Trouvez **Presets SillyTavern** et ajoutez-la.
 4. Ouvrez **Presets SillyTavern** depuis **Mes applications**.
 
-Il n'y a rien à télécharger pour cette mini-application : elle est donc disponible immédiatement. Pour en savoir plus sur l'ajout et la suppression de fonctionnalités, consultez [comment ajouter des fonctionnalités (mini-applications) dans Layla](/how-to-add-features-mini-apps-in-layla/).
+Il n'y a rien à télécharger pour cette mini-application : elle est donc disponible immédiatement. Pour en savoir plus sur l'ajout et la suppression de fonctionnalités, consultez [comment ajouter des fonctionnalités (mini-applications) dans Layla](/fr/how-to-add-features-mini-apps-in-layla/).
 
 ## Exporter un preset depuis SillyTavern
 
@@ -97,7 +97,7 @@ Un preset ne fait rien tant qu'un personnage ne l'utilise pas. Il existe deux fa
 Deux règles découlent de ce mode de stockage :
 
 - Un personnage peut utiliser **un seul preset à la fois**. Associer un personnage à un second preset le dissocie du premier.
-- Seuls les personnages **que vous avez créés ou importés** peuvent être associés. Les personnages intégrés par défaut de Layla n'apparaissent pas dans le sélecteur. Si vous souhaitez utiliser un preset avec une personnalité intégrée, copiez-la d'abord dans un personnage personnalisé — consultez [comment créer un personnage IA personnalisé dans Layla](/how-do-i-create-custom-characters/) et [comment importer des personnages TavernPNG dans Layla](/how-to-import-tavernpng-characters-in-layla/).
+- Seuls les personnages **que vous avez créés ou importés** peuvent être associés. Les personnages intégrés par défaut de Layla n'apparaissent pas dans le sélecteur. Si vous souhaitez utiliser un preset avec une personnalité intégrée, copiez-la d'abord dans un personnage personnalisé — consultez [comment créer un personnage IA personnalisé dans Layla](/fr/how-do-i-create-custom-characters/) et [comment importer des personnages TavernPNG dans Layla](/fr/how-to-import-tavernpng-characters-in-layla/).
 
 Une fois qu'un personnage est associé à un preset, Layla construit l'invite de ce personnage à partir du preset chaque fois que vous discutez avec lui. Les invites activées sont assemblées dans l'ordre du preset, les invites marqueurs sont remplies avec la description, la personnalité, le scénario, les exemples de dialogue du personnage et la description de votre persona, l'historique de conversation est placé là où le preset le prévoit, et les invites injectées en profondeur sont insérées à la profondeur configurée dans la conversation. Les macros sont évaluées comme dans SillyTavern, notamment `{{char}}`, `{{user}}`, `{{persona}}`, `{{description}}`, `{{personality}}`, `{{scenario}}` et `{{lastmessage}}`, les macros de date et d'heure, les tirages de dés et sélections aléatoires, ainsi que les macros de variables locales et globales. Une macro que Layla ne reconnaît pas est laissée telle quelle plutôt que supprimée silencieusement.
 
@@ -109,10 +109,10 @@ Appuyez sur la barre d'en-tête pendant une discussion pour ouvrir **Infos de di
 
 Les presets sont des fichiers d'invites, et Layla en exécute fidèlement la partie « invites ». Certains éléments du fichier sont enregistrés et affichés, mais pas appliqués :
 
-- **Paramètres d'échantillonnage et de contexte.** La température, la limite de contexte et la limite de jetons de sortie affichées sur la fiche décrivent ce que demande le preset. Ce sont les paramètres d'inférence de Layla qui régissent la génération. Modifiez-les plutôt dans les paramètres de votre moteur d'inférence — consultez [comment fonctionnent les moteurs d'inférence enregistrés dans Layla](/how-saved-inference-engines-work-in-layla/).
+- **Paramètres d'échantillonnage et de contexte.** La température, la limite de contexte et la limite de jetons de sortie affichées sur la fiche décrivent ce que demande le preset. Ce sont les paramètres d'inférence de Layla qui régissent la génération. Modifiez-les plutôt dans les paramètres de votre moteur d'inférence — consultez [comment fonctionnent les moteurs d'inférence enregistrés dans Layla](/fr/how-saved-inference-engines-work-in-layla/).
 - **Scripts regex et données d'extension.** Layla les compte et les conserve dans le fichier, mais ne les exécute pas.
 - **Placement des informations d'univers.** Les marqueurs d'informations d'univers du preset sont reconnus, mais Layla n'y injecte pas encore le texte des lorebooks.
-- **Le modèle d'invite du modèle.** Le preset décide du contenu et de l'ordre des messages ; le modèle de conversation qui les encadre appartient au modèle. Consultez [comment configurer des modèles d'invite personnalisés pour les modèles](/how-to-set-up-custom-prompt-templates-for-models/).
+- **Le modèle d'invite du modèle.** Le preset décide du contenu et de l'ordre des messages ; le modèle de conversation qui les encadre appartient au modèle. Consultez [comment configurer des modèles d'invite personnalisés pour les modèles](/fr/how-to-set-up-custom-prompt-templates-for-models/).
 
 Rien de tout cela n'empêche un preset de fonctionner. Cela signifie en revanche qu'un preset conçu autour des particularités d'un modèle cloud précis peut se comporter différemment sur un modèle local, ce qu'il est utile de garder à l'esprit lorsqu'un preset encensé par d'autres vous semble étrange.
 

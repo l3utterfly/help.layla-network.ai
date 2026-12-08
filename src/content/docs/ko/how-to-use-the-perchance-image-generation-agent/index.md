@@ -40,7 +40,7 @@ ai_translated: true
 
 ## 필요한 것
 
-- 설치된 _Agent_ 미니 앱과 _Python 인터프리터_ 미니 앱. 아직 설정하지 않았다면 [Layla에서 Python 지원을 활성화하는 방법](/how-to-enable-python-support-in-layla/)을 따라 하세요.
+- 설치된 _Agent_ 미니 앱과 _Python 인터프리터_ 미니 앱. 아직 설정하지 않았다면 [Layla에서 Python 지원을 활성화하는 방법](/ko/how-to-enable-python-support-in-layla/)을 따라 하세요.
 - 인터넷 연결. Layla의 로컬 모델과 달리 이 Agent는 온라인 서비스를 사용합니다.
 - 이 문서 끝에 링크된 Agent 파일.
 
@@ -50,7 +50,7 @@ ai_translated: true
 
 이유는 Layla 자체의 이미지 생성도 캐릭터 응답에서 `<stable_diffusion_prompt>` 태그를 읽기 때문입니다. 모델이 여전히 선택되어 있으면 Layla가 같은 태그로 자체 이미지를 생성하여, Agent가 만든 이미지 외에 이미지가 하나 더 생깁니다. *No Image Generation*을 선택하면 태그는 Agent가 처리하도록 남겨집니다.
 
-이 설정의 위치는 [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)에서 추론 설정의 이미지 생성 섹션으로 확인할 수 있습니다.
+이 설정의 위치는 [Layla에서 이미지 생성을 활성화하는 방법](/ko/how-to-enable-image-generation-in-layla/)에서 추론 설정의 이미지 생성 섹션으로 확인할 수 있습니다.
 
 추론 설정의 모델은 기본값일 뿐입니다. 사용자 지정 캐릭터는 자체 이미지 생성 모델을 가질 수 있으며, 그 모델이 기본값 대신 쓰입니다. 채팅할 캐릭터에 자체 모델이 있다면 캐릭터 편집기에서 **고급** 탭으로 이동해 **Image generation**을 누르고, 거기서도 **No Image Generation**을 선택하세요. [캐릭터별 이미지 생성 설정](/ko/how-to-enable-image-generation-in-layla/#캐릭터별-이미지-생성-설정)에서 위치를 확인할 수 있습니다.
 
@@ -114,7 +114,7 @@ Agent는 사용자의 입력이 아니라 모델의 **출력**에 대해 실행�
 /<stable_diffusion_prompt>(.*?)<\/stable_diffusion_prompt>/s
 ```
 
-이 패턴은 태그와 일치하고 여는 태그와 닫는 태그 사이의 모든 내용을 캡처합니다. `s` 플래그 덕분에 프롬프트가 여러 줄에 걸쳐 있어도 일치합니다. [Layla Agent 심층 분석](/deep-dive-into-layla-agents/)에서 설명한 대로, 일치한 텍스트가 Agent의 첫 번째 도구의 입력이 됩니다. 이 Agent에서는 캡처된 프롬프트가 스크립트에서 `{{match$1}}`로 사용됩니다.
+이 패턴은 태그와 일치하고 여는 태그와 닫는 태그 사이의 모든 내용을 캡처합니다. `s` 플래그 덕분에 프롬프트가 여러 줄에 걸쳐 있어도 일치합니다. [Layla Agent 심층 분석](/ko/deep-dive-into-layla-agents/)에서 설명한 대로, 일치한 텍스트가 Agent의 첫 번째 도구의 입력이 됩니다. 이 Agent에서는 캡처된 프롬프트가 스크립트에서 `{{match$1}}`로 사용됩니다.
 
 ### 3. Python 도구가 웹사이트를 조작합니다
 
@@ -165,7 +165,7 @@ Layla에는 Python 스크립트가 조작할 수 있는 내장 브라우저(WebV
 
 ### Layla에서 내 캐릭터의 AI 이미지를 무료로 생성하려면 어떻게 하나요?
 
-Perchance Agent가 한 가지 방법입니다. 무료 온라인 생성기를 사용하므로 구독이나 모델 다운로드가 필요 없습니다. 다른 방법은 기기에서 로컬 Stable Diffusion 모델을 실행하는 것으로, 오프라인으로 작동합니다. [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)을 참고하세요.
+Perchance Agent가 한 가지 방법입니다. 무료 온라인 생성기를 사용하므로 구독이나 모델 다운로드가 필요 없습니다. 다른 방법은 기기에서 로컬 Stable Diffusion 모델을 실행하는 것으로, 오프라인으로 작동합니다. [Layla에서 이미지 생성을 활성화하는 방법](/ko/how-to-enable-image-generation-in-layla/)을 참고하세요.
 
 ### Stable Diffusion 모델을 다운로드해야 하나요?
 
@@ -177,7 +177,7 @@ Layla의 내장 이미지 생성이 아직 켜져 있거나, `<stable_diffusion_
 
 ### 인터넷 연결 없이 사용할 수 있나요?
 
-아니요. Agent는 웹사이트를 불러옵니다. 오프라인 이미지 생성에는 [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)에 설명된 로컬 모델을 사용하세요.
+아니요. Agent는 웹사이트를 불러옵니다. 오프라인 이미지 생성에는 [Layla에서 이미지 생성을 활성화하는 방법](/ko/how-to-enable-image-generation-in-layla/)에 설명된 로컬 모델을 사용하세요.
 
 ### 생성기를 바꾸거나 직접 단계를 추가할 수 있나요?
 

@@ -40,7 +40,7 @@ Mini-app -> Layla SDK -> WebView bridge -> Layla host -> on-device model
 
 ローカルモデルによる生成はスマートフォンでは時間がかかることがあります。対話的な機能ではストリーミングを使い、処理中であることを明確に示し、生成を停止する手段をユーザーに用意してください。
 
-コードを書く前にもう少し背景を知りたい場合は、[Laylaのミニアプリとは？](/post-what-are-layla-mini-apps-codekitty/)をお読みください。
+コードを書く前にもう少し背景を知りたい場合は、[Laylaのミニアプリとは？](/ja/post-what-are-layla-mini-apps-codekitty/)をお読みください。
 
 ## SDKの入手先
 

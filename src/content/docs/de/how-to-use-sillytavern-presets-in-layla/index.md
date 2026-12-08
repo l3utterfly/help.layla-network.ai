@@ -32,7 +32,7 @@ Preset-Autoren bauen damit ausgefeilte Prompt-Systeme: mehrteilige Anweisungssta
 Zwei Dinge sollten Sie vor dem Import wissen:
 
 - Layla liest **Chat-Completion-Presets** — also Dateien mit einer Prompt-Liste und einer Prompt-Reihenfolgeliste. Text-Completion-Presets, die nur Sampler-Werte enthalten, sind ein anderes Dateiformat und werden beim Import abgelehnt.
-- Ein Preset betrifft den **Aufbau des Prompts**, nicht das Modell. Es lädt kein Modell herunter und ändert nicht, welches Modell Sie ausführen. Siehe [wie Sie ein benutzerdefiniertes KI-Modell zu Layla hinzufügen](/how-to-add-custom-models-to-layla/), wenn Sie zusätzlich das Modell wechseln möchten.
+- Ein Preset betrifft den **Aufbau des Prompts**, nicht das Modell. Es lädt kein Modell herunter und ändert nicht, welches Modell Sie ausführen. Siehe [wie Sie ein benutzerdefiniertes KI-Modell zu Layla hinzufügen](/de/how-to-add-custom-models-to-layla/), wenn Sie zusätzlich das Modell wechseln möchten.
 
 ## Die Mini-App SillyTavern-Presets installieren
 
@@ -43,7 +43,7 @@ Die Preset-Verwaltung ist eine optionale Layla-Mini-App.
 3. Suchen Sie **SillyTavern-Presets** und fügen Sie die App hinzu.
 4. Öffnen Sie **SillyTavern-Presets** über **Meine Apps**.
 
-Für diese Mini-App gibt es nichts herunterzuladen, sie ist daher sofort verfügbar. Mehr zum Hinzufügen und Entfernen von Funktionen finden Sie unter [wie Sie Funktionen (Mini-Apps) in Layla hinzufügen](/how-to-add-features-mini-apps-in-layla/).
+Für diese Mini-App gibt es nichts herunterzuladen, sie ist daher sofort verfügbar. Mehr zum Hinzufügen und Entfernen von Funktionen finden Sie unter [wie Sie Funktionen (Mini-Apps) in Layla hinzufügen](/de/how-to-add-features-mini-apps-in-layla/).
 
 ## Ein Preset aus SillyTavern exportieren
 
@@ -97,7 +97,7 @@ Ein Preset bewirkt nichts, solange kein Charakter es verwendet. Es gibt zwei Weg
 Aus der Art der Speicherung folgen zwei Regeln:
 
 - Ein Charakter kann **jeweils ein Preset** verwenden. Weisen Sie ihn einem zweiten Preset zu, wird die Verbindung zum ersten gelöst.
-- Nur Charaktere, die **Sie erstellt oder importiert haben**, lassen sich zuweisen. Laylas eingebaute Standardcharaktere erscheinen nicht in der Auswahl. Wenn Sie ein Preset mit einer eingebauten Persönlichkeit nutzen möchten, kopieren Sie diese zuerst in einen eigenen Charakter — siehe [wie Sie einen eigenen KI-Charakter in Layla erstellen](/how-do-i-create-custom-characters/) und [wie Sie TavernPNG-Charaktere in Layla importieren](/how-to-import-tavernpng-characters-in-layla/).
+- Nur Charaktere, die **Sie erstellt oder importiert haben**, lassen sich zuweisen. Laylas eingebaute Standardcharaktere erscheinen nicht in der Auswahl. Wenn Sie ein Preset mit einer eingebauten Persönlichkeit nutzen möchten, kopieren Sie diese zuerst in einen eigenen Charakter — siehe [wie Sie einen eigenen KI-Charakter in Layla erstellen](/de/how-do-i-create-custom-characters/) und [wie Sie TavernPNG-Charaktere in Layla importieren](/de/how-to-import-tavernpng-characters-in-layla/).
 
 Sobald einem Charakter ein Preset zugewiesen ist, baut Layla den Prompt dieses Charakters bei jedem Chat aus dem Preset auf. Aktivierte Prompts werden in der Reihenfolge des Presets zusammengesetzt, Marker-Prompts mit Beschreibung, Persönlichkeit, Szenario und Dialogbeispielen des Charakters sowie Ihrer Persona-Beschreibung gefüllt, der Chatverlauf wird dort eingesetzt, wo das Preset ihn vorsieht, und tiefeninjizierte Prompts werden an der konfigurierten Tiefe der Unterhaltung eingefügt. Makros werden wie in SillyTavern ausgewertet, darunter `{{char}}`, `{{user}}`, `{{persona}}`, `{{description}}`, `{{personality}}`, `{{scenario}}` und `{{lastmessage}}`, die Datums- und Zeitmakros, die Würfel- und Zufallsauswahlen sowie die Makros für lokale und globale Variablen. Ein Makro, das Layla nicht kennt, bleibt unverändert stehen, statt stillschweigend entfernt zu werden.
 
@@ -109,10 +109,10 @@ Tippen Sie während eines Chats auf die Kopfzeile, um **Chat-Info** zu öffnen. 
 
 Presets sind Prompt-Dateien, und Layla führt deren Prompt-Teil originalgetreu aus. Manches in der Datei wird gespeichert und angezeigt, aber nicht angewendet:
 
-- **Sampler- und Kontexteinstellungen.** Temperatur, Kontextgrenze und Ausgabe-Token-Grenze auf der Karte beschreiben, was das Preset verlangt. Für die Generierung gelten weiterhin Laylas eigene Inferenzeinstellungen. Ändern Sie diese stattdessen in den Einstellungen Ihrer Inferenz-Engine — siehe [wie gespeicherte Inferenz-Engines in Layla funktionieren](/how-saved-inference-engines-work-in-layla/).
+- **Sampler- und Kontexteinstellungen.** Temperatur, Kontextgrenze und Ausgabe-Token-Grenze auf der Karte beschreiben, was das Preset verlangt. Für die Generierung gelten weiterhin Laylas eigene Inferenzeinstellungen. Ändern Sie diese stattdessen in den Einstellungen Ihrer Inferenz-Engine — siehe [wie gespeicherte Inferenz-Engines in Layla funktionieren](/de/how-saved-inference-engines-work-in-layla/).
 - **Regex-Skripte und Erweiterungsdaten.** Layla zählt sie und behält sie in der Datei, führt sie aber nicht aus.
 - **Platzierung von World Info.** Die World-Info-Marker des Presets werden erkannt, aber Layla speist derzeit keinen Lorebook-Text hinein.
-- **Die Prompt-Vorlage des Modells.** Das Preset bestimmt Inhalt und Reihenfolge der Nachrichten; die Chat-Vorlage, die sie umschließt, gehört zum Modell. Siehe [wie Sie benutzerdefinierte Prompt-Vorlagen für Modelle einrichten](/how-to-set-up-custom-prompt-templates-for-models/).
+- **Die Prompt-Vorlage des Modells.** Das Preset bestimmt Inhalt und Reihenfolge der Nachrichten; die Chat-Vorlage, die sie umschließt, gehört zum Modell. Siehe [wie Sie benutzerdefinierte Prompt-Vorlagen für Modelle einrichten](/de/how-to-set-up-custom-prompt-templates-for-models/).
 
 Nichts davon hindert ein Preset daran zu funktionieren. Es bedeutet allerdings, dass ein Preset, das um die Eigenheiten eines bestimmten Cloud-Modells herum gebaut wurde, auf einem lokalen Modell anders wirken kann — daran lohnt es sich zu denken, wenn ein von anderen gelobtes Preset bei Ihnen seltsam liest.
 

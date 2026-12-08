@@ -40,7 +40,7 @@ Das SDK ist daher kein gewöhnlicher Cloud-API-Client:
 
 Die Generierung mit einem lokalen Modell kann auf einem Telefon dauern. Nutzen Sie für interaktive Funktionen Streaming, zeigen Sie einen deutlichen Arbeitszustand und geben Sie Nutzenden eine Möglichkeit, die Generierung abzubrechen.
 
-Wenn Sie vor dem Programmieren mehr Hintergrund möchten, lesen Sie [Was sind Layla-Mini-Apps?](/post-what-are-layla-mini-apps-codekitty/).
+Wenn Sie vor dem Programmieren mehr Hintergrund möchten, lesen Sie [Was sind Layla-Mini-Apps?](/de/post-what-are-layla-mini-apps-codekitty/).
 
 ## Woher Sie das SDK bekommen
 

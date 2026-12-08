@@ -77,7 +77,7 @@ Wenn ein lokales Modell langsam ist oder nicht gut auf dein Gerät passt, kannst
 
 Layla kann wesentlich mehr als einfachen KI-Chat, wodurch die App anfangs umfangreich wirken kann. Du musst nicht sofort alles lernen. Beginne mit Chats oder Charakteren und aktiviere weitere Funktionen und Mini-Apps nach Bedarf einzeln.
 
-Auf der Seite **Apps** kannst du Mini-Apps für Charaktere, die Inferenz-Engine, Agents, Layla Cloud und weitere Funktionen durchsuchen und verwalten. Eine schrittweise Anleitung findest du unter [Mini-Apps in Layla aktivieren oder deaktivieren](/how-to-enable-disable-mini-apps-within-layla/).
+Auf der Seite **Apps** kannst du Mini-Apps für Charaktere, die Inferenz-Engine, Agents, Layla Cloud und weitere Funktionen durchsuchen und verwalten. Eine schrittweise Anleitung findest du unter [Mini-Apps in Layla aktivieren oder deaktivieren](/de/how-to-enable-disable-mini-apps-within-layla/).
 
 ![Laylas Apps-Ansicht mit installierten Funktionen und Mini-Apps.](./mini-apps.jpg)
 

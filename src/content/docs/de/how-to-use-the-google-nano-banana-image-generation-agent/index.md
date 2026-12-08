@@ -89,7 +89,7 @@ Der Tag heißt `<stable_diffusion_prompt>`, weil auch Laylas eigene Bilderzeugun
 
 ## Was du brauchst
 
-- Die installierte Mini-App _Agenten_. Falls du noch nicht mit Agenten gearbeitet hast, lies zuerst [So aktivierst du Agenten, Funktionen und Tool-Aufrufe in Layla](/how-to-enable-agents-functions-and-tool-calling-in-layla/).
+- Die installierte Mini-App _Agenten_. Falls du noch nicht mit Agenten gearbeitet hast, lies zuerst [So aktivierst du Agenten, Funktionen und Tool-Aufrufe in Layla](/de/how-to-enable-agents-functions-and-tool-calling-in-layla/).
 - Ein Google-Konto.
 - Einen Gemini-API-Schlüssel, also den Nano-Banana-API-Schlüssel, mit aktivierter Abrechnung. Der nächste Abschnitt zeigt, wie das geht.
 - Eine Internetverbindung.
@@ -165,7 +165,7 @@ Um das Modell zu wechseln, ändere `MODEL_ID` im Skript und nutze die Schaltflä
 
 ![Der Bildschirm Inferenz-Einstellungen mit geöffneter Liste Select Model und ausgewähltem Eintrag No Image Generation.](./no-img-gen-settings.jpg)
 
-Laylas integrierte Bilderzeugung liest denselben Tag `<stable_diffusion_prompt>` aus der Antwort eines Charakters. Ist noch ein Modell ausgewählt, erzeugt Layla aus dem Tag ein eigenes Bild, und du erhältst zwei Bilder. Ist _No Image Generation_ ausgewählt, bleibt der Tag für den Agenten übrig. [So aktivierst du die Bilderzeugung in Layla](/how-to-enable-image-generation-in-layla/) zeigt, wo sich diese Einstellung befindet.
+Laylas integrierte Bilderzeugung liest denselben Tag `<stable_diffusion_prompt>` aus der Antwort eines Charakters. Ist noch ein Modell ausgewählt, erzeugt Layla aus dem Tag ein eigenes Bild, und du erhältst zwei Bilder. Ist _No Image Generation_ ausgewählt, bleibt der Tag für den Agenten übrig. [So aktivierst du die Bilderzeugung in Layla](/de/how-to-enable-image-generation-in-layla/) zeigt, wo sich diese Einstellung befindet.
 
 Das Modell in den _Inferenz-Einstellungen_ ist nur der Standard. Ein eigener Charakter kann ein eigenes Bilderzeugungsmodell haben, das an dessen Stelle tritt. Wenn der Charakter, mit dem du chatten wirst, eines hat, öffne den Charakter-Editor, wechsle zum Tab **Erweitert**, tippe auf **Image generation** und wähle auch dort **No Image Generation**. [Bildgenerierung für einzelne Charaktere einstellen](/de/how-to-enable-image-generation-in-layla/#bildgenerierung-für-einzelne-charaktere-einstellen) zeigt, wo sich das befindet.
 
@@ -203,11 +203,11 @@ Der integrierte Charakter Layla nutzt jeden aktivierten Agenten. Schalte für La
 
 Starte einen Chat und bitte um ein Bild, zum Beispiel „Zeig mir einen Leuchtturm auf einer Klippe in der Abenddämmerung“. Der Charakter antwortet mit einer Bildbeschreibung, der Agent läuft, und nach einigen Sekunden erscheint das Bild im Chat, wie im Screenshot am Anfang dieser Anleitung.
 
-Wenn etwas schiefgeht, nutze die Schaltfläche **Test** in der Mini-App Agenten. Sie zeigt Eingabe und Ausgabe jedes Schritts, wie in [Layla Agents im Detail](/deep-dive-into-layla-agents/) beschrieben.
+Wenn etwas schiefgeht, nutze die Schaltfläche **Test** in der Mini-App Agenten. Sie zeigt Eingabe und Ausgabe jedes Schritts, wie in [Layla Agents im Detail](/de/deep-dive-into-layla-agents/) beschrieben.
 
 ## So funktioniert der Agent, Schritt für Schritt
 
-Ein Agent besteht aus drei Teilen: einem System-Prompt, einem Trigger und einer Liste von Tools, die nacheinander laufen. Die Ausgabe jedes Tools ist die Eingabe des nächsten. [Layla Agents im Detail](/deep-dive-into-layla-agents/) behandelt diese Bausteine allgemein. Dieser Abschnitt begleitet den Nano-Banana-Agenten durch jeden von ihnen.
+Ein Agent besteht aus drei Teilen: einem System-Prompt, einem Trigger und einer Liste von Tools, die nacheinander laufen. Die Ausgabe jedes Tools ist die Eingabe des nächsten. [Layla Agents im Detail](/de/deep-dive-into-layla-agents/) behandelt diese Bausteine allgemein. Dieser Abschnitt begleitet den Nano-Banana-Agenten durch jeden von ihnen.
 
 ### 1. Der System-Prompt
 
@@ -427,7 +427,7 @@ Das zweite Tool ist _Display Image_, und seine einzige Einstellung lautet:
 Ein Sprachmodell schreibt jede Bildbeschreibung von Grund auf neu. Ohne Anleitung kann ein Charakter daher von Bild zu Bild anders aussehen. Mit diesen Ansätzen bleiben KI-Charakterbilder einheitlich, und du bestimmst, wie oft Bilder erscheinen:
 
 - **Den Charakter einmal beschreiben.** Füge im _Szenario_ des Charakters eine Anweisung wie diese hinzu: „Wenn du einen `<stable_diffusion_prompt>` schreibst, beginne mit dieser Beschreibung von dir selbst: eine Frau Ende zwanzig mit kurzen roten Haaren, grünen Augen und Sommersprossen. Beschreibe danach die Szene.“ Das Modell wiederholt das Aussehen in jedem Prompt, was dem Bildmodell hilft, jedes Mal denselben Charakter zu zeichnen.
-- **Den Stil festlegen.** Ergänze in derselben Anweisung einen Stil, zum Beispiel „35-mm-Filmfoto, natürliches Licht“ oder „Aquarellillustration“. [So erzeugst du KI-Bilder in Layla mit dem Perchance-Agenten](/how-to-use-the-perchance-image-generation-agent/) beschreibt denselben Ansatz, und er funktioniert mit jedem Agenten, der diesen Tag verwendet.
+- **Den Stil festlegen.** Ergänze in derselben Anweisung einen Stil, zum Beispiel „35-mm-Filmfoto, natürliches Licht“ oder „Aquarellillustration“. [So erzeugst du KI-Bilder in Layla mit dem Perchance-Agenten](/de/how-to-use-the-perchance-image-generation-agent/) beschreibt denselben Ansatz, und er funktioniert mit jedem Agenten, der diesen Tag verwendet.
 - **Nach jeder Nachricht ein Bild erzeugen.** Füge dem _Szenario_ eine Anweisung hinzu, jede Antwort mit dem Tag abzuschließen, wie in [KI-Rollenspiel mit Bilderzeugung: ein Bild zu jeder Szene in Layla](/de/creating-an-image-generation-agent/). Dann kommt zu jeder Antwort ein Bild, was sich für KI-Rollenspiele und Geschichten eignet. Jedes Bild wird berechnet, das ist also teurer als Bilder nur auf Anfrage.
 - **Referenzbilder verwenden.** Nano-Banana-Modelle können auch ein Bild als Eingabe annehmen, was einem Charakter hilft, dasselbe Gesicht zu behalten. Dieser Agent sendet nur Text. Der Anfrage ein Referenzbild hinzuzufügen, ist daher ein gutes nächstes Projekt.
 
@@ -438,7 +438,7 @@ Der Nano-Banana-Agent ist eine Vorlage. System-Prompt, Regex-Trigger und der Sch
 - **Das Modell oder die Einstellungen ändern.** Bearbeite im Skript `MODEL_ID` oder `imageSize`, oder füge `aspectRatio` hinzu. Google bietet mehrere Nano-Banana-Modelle zu unterschiedlichen Preisen an, die auf der [Preisseite](https://ai.google.dev/gemini-api/docs/pricing) aufgeführt sind.
 - **Einen anderen Bilddienst verwenden.** Ersetze die Anfrage und die Verarbeitung der Antwort. Liefert der Dienst Base64-Text, bleibt der Speicherschritt gleich. Liefert er eine Webadresse, rufe diese Adresse ab und wandle die Bytes mit `toBase64()` um, bevor du `layla.utils.saveFile` aufrufst.
 - **Das Modell um mehr als eine Beschreibung bitten.** Der System-Prompt kann statt Freitext einige Felder anfordern, zum Beispiel ein kurzes JSON-Objekt mit `prompt` und `aspect_ratio`. Das Skript liest die Felder dann aus dem erfassten Text. Behalte den Platzhalter in einem String-Literal, wie der Agent es mit `PROMPT` tut, und werte den Text in deinem eigenen Code aus.
-- **Etwas anderes als Bilder tun.** Wähle einen anderen Tag, etwa `<weather_request>`, lass _Eval_ eine andere API aufrufen und beende den Ablauf mit dem Tool _Provide Context_, damit der Charakter über das Ergebnis sprechen kann. Der [Brave-Suchagent](/how-to-create-a-brave-search-agent/) ist ein Beispiel für diesen Ablauf.
+- **Etwas anderes als Bilder tun.** Wähle einen anderen Tag, etwa `<weather_request>`, lass _Eval_ eine andere API aufrufen und beende den Ablauf mit dem Tool _Provide Context_, damit der Charakter über das Ergebnis sprechen kann. Der [Brave-Suchagent](/de/how-to-create-a-brave-search-agent/) ist ein Beispiel für diesen Ablauf.
 
 Wenn du einen eigenen Agenten schreibst, lohnt es sich, ein paar Gewohnheiten aus diesem zu übernehmen:
 
@@ -478,7 +478,7 @@ Ja. Bitte im Chat um ein Bild, oder füge dem _Szenario_ des Charakters eine Anw
 
 ### Filtert Nano Banana Bilder?
 
-Ja. Google wendet auf die Gemini-API eigene Sicherheitsrichtlinien an, und eine Anfrage, die es ablehnt, kann ohne Bild zurückkommen. Der Agent meldet dann, dass in der Antwort kein Bild gefunden wurde. Für eine Bilderzeugung, die vollständig auf deinem Gerät stattfindet, nutze die lokalen Stable-Diffusion-Modelle aus [So aktivierst du die Bilderzeugung in Layla](/how-to-enable-image-generation-in-layla/).
+Ja. Google wendet auf die Gemini-API eigene Sicherheitsrichtlinien an, und eine Anfrage, die es ablehnt, kann ohne Bild zurückkommen. Der Agent meldet dann, dass in der Antwort kein Bild gefunden wurde. Für eine Bilderzeugung, die vollständig auf deinem Gerät stattfindet, nutze die lokalen Stable-Diffusion-Modelle aus [So aktivierst du die Bilderzeugung in Layla](/de/how-to-enable-image-generation-in-layla/).
 
 ### Warum habe ich zwei Bilder bekommen?
 
@@ -510,7 +510,7 @@ Google erklärt, dass alle mit seinen Nano-Banana-Modellen erzeugten Bilder ein 
 
 ### Kann ich diesen Agenten ohne Internetverbindung nutzen?
 
-Nein. Der Agent ruft Googles Server auf. Für die Bilderzeugung offline nutze eines der lokalen Modelle aus [So aktivierst du die Bilderzeugung in Layla](/how-to-enable-image-generation-in-layla/).
+Nein. Der Agent ruft Googles Server auf. Für die Bilderzeugung offline nutze eines der lokalen Modelle aus [So aktivierst du die Bilderzeugung in Layla](/de/how-to-enable-image-generation-in-layla/).
 
 ## Fazit
 

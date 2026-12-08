@@ -40,7 +40,7 @@ Voici une démonstration de l'Agent en action :
 
 ## Ce dont vous avez besoin
 
-- Les mini-applications _Agents_ et _Interpréteur Python_ installées. Si vous ne les avez pas encore configurées, suivez [Comment activer la prise en charge de Python dans Layla](/how-to-enable-python-support-in-layla/).
+- Les mini-applications _Agents_ et _Interpréteur Python_ installées. Si vous ne les avez pas encore configurées, suivez [Comment activer la prise en charge de Python dans Layla](/fr/how-to-enable-python-support-in-layla/).
 - Une connexion Internet. Contrairement aux modèles locaux de Layla, cet Agent utilise un service en ligne.
 - Le fichier de l'Agent, dont le lien figure à la fin de cet article.
 
@@ -50,7 +50,7 @@ Cette étape est obligatoire. Ouvrez vos _Paramètres d'inférence_, faites déf
 
 La raison : la génération d'images native de Layla lit elle aussi la balise `<stable_diffusion_prompt>` dans la réponse d'un personnage. Si un modèle est encore sélectionné, Layla génère sa propre image à partir de la même balise et vous obtenez une seconde image en plus de celle de l'Agent. Avec _No Image Generation_ sélectionné, la balise est laissée à l'Agent.
 
-Pour voir où se trouve ce paramètre, consultez [Comment activer la génération d'images dans Layla](/how-to-enable-image-generation-in-layla/), qui présente la section Génération d'images des Paramètres d'inférence.
+Pour voir où se trouve ce paramètre, consultez [Comment activer la génération d'images dans Layla](/fr/how-to-enable-image-generation-in-layla/), qui présente la section Génération d'images des Paramètres d'inférence.
 
 Le modèle défini dans les Paramètres d'inférence n'est que le modèle par défaut. Un personnage personnalisé peut avoir son propre modèle de génération d'images, qui le remplace. Si le personnage avec lequel vous allez discuter en a un, ouvrez l'éditeur de personnage, allez dans l'onglet **Avancé**, appuyez sur **Génération d'images** et choisissez là aussi **No Image Generation**. [Configurer la génération pour chaque personnage](/fr/how-to-enable-image-generation-in-layla/#configurer-la-génération-pour-chaque-personnage) montre où cela se trouve.
 
@@ -114,7 +114,7 @@ L'Agent utilise un _déclencheur regex_ qui s'applique à la **sortie** du modè
 /<stable_diffusion_prompt>(.*?)<\/stable_diffusion_prompt>/s
 ```
 
-Le motif repère la balise et capture tout ce qui se trouve entre la balise ouvrante et la balise fermante. Le drapeau `s` permet au prompt de s'étendre sur plusieurs lignes. Comme expliqué dans [Plongée au cœur des Agents Layla](/deep-dive-into-layla-agents/), le texte capturé devient l'entrée du premier outil de l'Agent. Dans cet Agent, le prompt capturé est inséré dans le script sous la forme `{{match$1}}`.
+Le motif repère la balise et capture tout ce qui se trouve entre la balise ouvrante et la balise fermante. Le drapeau `s` permet au prompt de s'étendre sur plusieurs lignes. Comme expliqué dans [Plongée au cœur des Agents Layla](/fr/deep-dive-into-layla-agents/), le texte capturé devient l'entrée du premier outil de l'Agent. Dans cet Agent, le prompt capturé est inséré dans le script sous la forme `{{match$1}}`.
 
 ### 3. Un outil Python pilote le site
 
@@ -165,7 +165,7 @@ Un seul Agent déclenché par la sortie du modèle s'exécute par réponse (le p
 
 ### Comment générer gratuitement des images IA de mon personnage dans Layla ?
 
-L'Agent Perchance est une solution : il utilise un générateur en ligne gratuit, donc ni abonnement ni téléchargement de modèle. L'autre consiste à exécuter un modèle Stable Diffusion local sur votre appareil, ce qui fonctionne hors ligne. Consultez [Comment activer la génération d'images dans Layla](/how-to-enable-image-generation-in-layla/).
+L'Agent Perchance est une solution : il utilise un générateur en ligne gratuit, donc ni abonnement ni téléchargement de modèle. L'autre consiste à exécuter un modèle Stable Diffusion local sur votre appareil, ce qui fonctionne hors ligne. Consultez [Comment activer la génération d'images dans Layla](/fr/how-to-enable-image-generation-in-layla/).
 
 ### Dois-je télécharger un modèle Stable Diffusion ?
 
@@ -177,7 +177,7 @@ Soit la génération d'images intégrée de Layla est encore activée, soit un a
 
 ### Puis-je l'utiliser sans connexion Internet ?
 
-Non. L'Agent charge un site web. Pour la génération d'images hors ligne, utilisez l'un des modèles locaux décrits dans [Comment activer la génération d'images dans Layla](/how-to-enable-image-generation-in-layla/).
+Non. L'Agent charge un site web. Pour la génération d'images hors ligne, utilisez l'un des modèles locaux décrits dans [Comment activer la génération d'images dans Layla](/fr/how-to-enable-image-generation-in-layla/).
 
 ### Puis-je changer de générateur ou ajouter mes propres étapes ?
 

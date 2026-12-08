@@ -26,7 +26,7 @@ ai_translated: true
 
 **NPU Forge는 Stable Diffusion safetensors 체크포인트를 Snapdragon 휴대폰의 Qualcomm NPU에서 실행되는 형식인 QNN 모델로 변환하는 Layla 미니 앱입니다.** `.safetensors` 파일을 선택하면 Layla가 변환할 수 있는지 확인하고, 변환은 휴대폰에서 실행됩니다. 변환이 끝나면 모델이 Local Dream에 나타나며, 바로 이미지를 생성할 수 있습니다.
 
-Layla는 [Civit.ai의 SD1.5 Safetensor 모델을 Layla로 가져오는 방법](/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/)에서 설명한 것처럼 safetensors 체크포인트를 바로 가져올 수도 있습니다. 이 방법으로 만들어진 모델은 기기의 CPU에서 실행됩니다. NPU Forge는 지원되는 Snapdragon 칩이 있는 휴대폰을 위한 두 번째 방법을 제공합니다. 같은 체크포인트를 변환해 NPU에서 이미지를 생성하도록 하는 것이며, 이쪽이 더 빠릅니다.
+Layla는 [Civit.ai의 SD1.5 Safetensor 모델을 Layla로 가져오는 방법](/ko/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/)에서 설명한 것처럼 safetensors 체크포인트를 바로 가져올 수도 있습니다. 이 방법으로 만들어진 모델은 기기의 CPU에서 실행됩니다. NPU Forge는 지원되는 Snapdragon 칩이 있는 휴대폰을 위한 두 번째 방법을 제공합니다. 같은 체크포인트를 변환해 NPU에서 이미지를 생성하도록 하는 것이며, 이쪽이 더 빠릅니다.
 
 이 문서에서는 필요한 것, 체크포인트를 단계별로 변환하는 방법, 걸리는 시간, 변환된 모델로 이미지를 생성하는 방법을 설명합니다. 변환과 이미지 생성은 모두 기기에서 이루어지므로 아무것도 업로드되지 않습니다.
 
@@ -48,7 +48,7 @@ NPU Forge는 두 종류의 체크포인트를 지원합니다.
 - NPU가 있는 Qualcomm Snapdragon 칩이 탑재된 Android 휴대폰. Layla가 칩을 인식하지 못하면 NPU Forge 화면 상단에 메시지가 표시됩니다.
 - SDXL 체크포인트를 변환하려면 Snapdragon 8 Gen 3 이상. SD 1.5는 더 다양한 Snapdragon 칩에서 작동합니다.
 - Android 13 이상.
-- _NPU Forge_ 미니 앱. 약 216 MB의 변환 도구를 내려받습니다. 미니 앱을 설치해 본 적이 없다면 [Layla에서 미니 앱을 활성화하거나 비활성화하는 방법](/how-to-enable-disable-mini-apps-within-layla/)을 참고하세요.
+- _NPU Forge_ 미니 앱. 약 216 MB의 변환 도구를 내려받습니다. 미니 앱을 설치해 본 적이 없다면 [Layla에서 미니 앱을 활성화하거나 비활성화하는 방법](/ko/how-to-enable-disable-mini-apps-within-layla/)을 참고하세요.
 - _Local Dream_ 미니 앱. 이미지를 생성할 때 사용하는 앱입니다. 변환된 모델에 필요한 NPU 런타임도 함께 내려받습니다. NPU Forge는 Local Dream 없이도 모델을 변환할 수 있지만, Local Dream이 해당 파일을 가져오기 전에는 모델이 실행되지 않습니다.
 - 휴대폰에 저장된 `.safetensors` 체크포인트.
 - 여유 저장 공간과 메모리. 구체적인 수치는 다음 섹션에 있습니다.
@@ -152,7 +152,7 @@ Layla는 각 계열에 시작 설정을 채워 줍니다. SD 1.5는 30단계와 
 
 휴대폰의 칩이 모델이 요구하는 사양과 맞지 않으면 Local Dream이 **생성** 위에 경고를 표시합니다. 그래도 생성을 시도할 수는 있지만 실패할 수 있습니다.
 
-변환된 모델은 캐릭터가 채팅에서 이미지를 생성할 때도 사용할 수 있습니다. 이미지 생성 모델 목록의 일반 항목이기 때문입니다. 캐릭터별로 모델을 선택하는 방법은 [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)을 참고하세요.
+변환된 모델은 캐릭터가 채팅에서 이미지를 생성할 때도 사용할 수 있습니다. 이미지 생성 모델 목록의 일반 항목이기 때문입니다. 캐릭터별로 모델을 선택하는 방법은 [Layla에서 이미지 생성을 활성화하는 방법](/ko/how-to-enable-image-generation-in-layla/)을 참고하세요.
 
 ## 자주 묻는 질문
 

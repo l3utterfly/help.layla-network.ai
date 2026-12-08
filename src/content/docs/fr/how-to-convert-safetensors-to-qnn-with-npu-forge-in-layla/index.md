@@ -26,7 +26,7 @@ ai_translated: true
 
 **NPU Forge est une mini-application de Layla qui convertit un checkpoint safetensors Stable Diffusion en modèle QNN, le format exécuté par le NPU Qualcomm des téléphones Snapdragon.** Vous choisissez un fichier `.safetensors`, Layla vérifie qu'il peut être converti, puis la conversion s'exécute sur votre téléphone. Une fois terminée, le modèle apparaît dans Local Dream, prêt à générer des images.
 
-Layla sait déjà importer directement un checkpoint safetensors, comme l'explique [Comment importer des modèles Safetensor SD1.5 depuis Civit.ai dans Layla](/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/). Cette méthode crée un modèle qui s'exécute sur le processeur (CPU) de votre appareil. NPU Forge ajoute une seconde voie pour les téléphones équipés d'une puce Snapdragon compatible : le même checkpoint, converti pour que l'image soit générée sur le NPU, ce qui est plus rapide.
+Layla sait déjà importer directement un checkpoint safetensors, comme l'explique [Comment importer des modèles Safetensor SD1.5 depuis Civit.ai dans Layla](/fr/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/). Cette méthode crée un modèle qui s'exécute sur le processeur (CPU) de votre appareil. NPU Forge ajoute une seconde voie pour les téléphones équipés d'une puce Snapdragon compatible : le même checkpoint, converti pour que l'image soit générée sur le NPU, ce qui est plus rapide.
 
 Cet article explique ce dont vous avez besoin, comment convertir un checkpoint étape par étape, combien de temps cela prend et comment générer des images avec le résultat. La conversion et la génération d'images se font toutes deux sur votre appareil : rien n'est envoyé en ligne.
 
@@ -48,7 +48,7 @@ Certains checkpoints ne peuvent pas être convertis. Les modèles SD 2.x, les mo
 - Un téléphone Android équipé d'une puce Qualcomm Snapdragon dotée d'un NPU. NPU Forge affiche un message en haut de l'écran si Layla ne reconnaît pas votre puce.
 - Un Snapdragon 8 Gen 3 ou plus récent si vous voulez convertir des checkpoints SDXL. SD 1.5 fonctionne sur un plus grand nombre de puces Snapdragon.
 - Android 13 ou plus récent.
-- La mini-application _NPU Forge_, qui télécharge environ 216 Mo d'outils de conversion. Consultez [Comment activer ou désactiver les mini-applications dans Layla](/how-to-enable-disable-mini-apps-within-layla/) si vous n'avez encore jamais installé de mini-application.
+- La mini-application _NPU Forge_, qui télécharge environ 216 Mo d'outils de conversion. Consultez [Comment activer ou désactiver les mini-applications dans Layla](/fr/how-to-enable-disable-mini-apps-within-layla/) si vous n'avez encore jamais installé de mini-application.
 - La mini-application _Local Dream_, qui sert à générer des images. Elle télécharge aussi l'environnement d'exécution NPU dont les modèles convertis ont besoin. NPU Forge peut convertir un modèle sans elle, mais le modèle ne fonctionnera pas tant que Local Dream n'aura pas récupéré ces fichiers.
 - Un checkpoint `.safetensors` enregistré sur votre téléphone.
 - De l'espace de stockage et de la mémoire disponibles. La section suivante donne les chiffres.
@@ -152,7 +152,7 @@ Layla renseigne des réglages de départ pour chaque famille : 30 étapes et une
 
 Si la puce de votre téléphone ne correspond pas à ce dont le modèle a besoin, Local Dream affiche un avertissement au-dessus de **Générer**. Vous pouvez quand même essayer de générer, mais cela peut échouer.
 
-Les modèles convertis fonctionnent aussi lorsque vos personnages génèrent des images dans le chat, car ce sont des entrées normales de votre liste de modèles de génération d'images. Consultez [Comment activer la génération d'images dans Layla](/how-to-enable-image-generation-in-layla/) pour savoir comment choisir un modèle par personnage.
+Les modèles convertis fonctionnent aussi lorsque vos personnages génèrent des images dans le chat, car ce sont des entrées normales de votre liste de modèles de génération d'images. Consultez [Comment activer la génération d'images dans Layla](/fr/how-to-enable-image-generation-in-layla/) pour savoir comment choisir un modèle par personnage.
 
 ## Foire aux questions
 

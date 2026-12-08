@@ -26,7 +26,7 @@ ai_translated: true
 
 **NPU Forgeは、Stable Diffusionのsafetensorsチェックポイントを、Snapdragonスマートフォンに搭載されたQualcomm NPUで動作する形式であるQNNモデルに変換するLaylaのミニアプリです。** `.safetensors`ファイルを選ぶと、Laylaが変換可能かどうかを確認し、変換がスマートフォン上で実行されます。完了すると、モデルがLocal Dreamに表示され、すぐに画像を生成できます。
 
-Laylaは、[CivitaiのSD1.5 SafetensorモデルをLaylaにインポートする方法](/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/)で説明しているとおり、safetensorsチェックポイントをそのままインポートすることもできます。その方法で作られるモデルは、端末のCPUで動作します。NPU Forgeは、対応するSnapdragonチップを搭載したスマートフォン向けに、もう1つの方法を提供します。同じチェックポイントを変換して、NPUで画像を生成できるようにする方法で、こちらのほうが高速です。
+Laylaは、[CivitaiのSD1.5 SafetensorモデルをLaylaにインポートする方法](/ja/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/)で説明しているとおり、safetensorsチェックポイントをそのままインポートすることもできます。その方法で作られるモデルは、端末のCPUで動作します。NPU Forgeは、対応するSnapdragonチップを搭載したスマートフォン向けに、もう1つの方法を提供します。同じチェックポイントを変換して、NPUで画像を生成できるようにする方法で、こちらのほうが高速です。
 
 この記事では、必要なもの、チェックポイントを変換する手順、所要時間、変換したモデルで画像を生成する方法を説明します。変換も画像生成も端末上で行われるため、データがアップロードされることはありません。
 
@@ -48,7 +48,7 @@ NPU Forgeは、次の2種類のチェックポイントに対応しています�
 - NPUを搭載したQualcomm Snapdragonチップ入りのAndroidスマートフォン。Laylaがチップを認識できない場合、NPU Forgeの画面上部にメッセージが表示されます。
 - SDXLチェックポイントを変換する場合は、Snapdragon 8 Gen 3以降。SD 1.5は、より幅広いSnapdragonチップで動作します。
 - Android 13以降。
-- ミニアプリ*NPU Forge*。約216 MBの変換ツールをダウンロードします。ミニアプリをインストールしたことがない場合は、[Laylaでミニアプリを有効または無効にする方法](/how-to-enable-disable-mini-apps-within-layla/)をご覧ください。
+- ミニアプリ*NPU Forge*。約216 MBの変換ツールをダウンロードします。ミニアプリをインストールしたことがない場合は、[Laylaでミニアプリを有効または無効にする方法](/ja/how-to-enable-disable-mini-apps-within-layla/)をご覧ください。
 - ミニアプリ*Local Dream*。画像を生成するときに使うアプリです。変換したモデルに必要なNPUランタイムもダウンロードします。NPU ForgeはLocal Dreamがなくてもモデルを変換できますが、Local Dreamがそのファイルを取得するまで、モデルは動作しません。
 - スマートフォンに保存した`.safetensors`チェックポイント。
 - 空きストレージとメモリ。具体的な数値は次のセクションにあります。
@@ -152,7 +152,7 @@ Laylaは各ファミリーに初期設定を入れます。SD 1.5はステップ
 
 スマートフォンのチップがモデルの要件に合わない場合、Local Dreamは**生成**の上に警告を表示します。そのまま生成を試すこともできますが、失敗する可能性があります。
 
-変換したモデルは、キャラクターがチャットで画像を生成するときにも使えます。画像生成モデルの一覧にある通常の項目として扱われるためです。キャラクターごとにモデルを選ぶ方法は、[Laylaで画像生成を有効にする方法](/how-to-enable-image-generation-in-layla/)をご覧ください。
+変換したモデルは、キャラクターがチャットで画像を生成するときにも使えます。画像生成モデルの一覧にある通常の項目として扱われるためです。キャラクターごとにモデルを選ぶ方法は、[Laylaで画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)をご覧ください。
 
 ## よくある質問
 

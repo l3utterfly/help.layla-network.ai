@@ -34,7 +34,7 @@ ai_translated: true
 
 開いているキャラクターがすでにデフォルトの場合、**デフォルトに設定**の横にあるメダルアイコンが金色になります。デフォルトキャラクター専用の一覧はなく、一度に設定できるのは1人だけです。変更するには、別のキャラクターとのチャットを開いて同じ手順を繰り返します。
 
-まだキャラクターを作成していない場合は、[LaylaでカスタムAIキャラクターを作成する方法](/how-do-i-create-custom-characters/)を参照するか、[Personalities Hubからキャラクターをダウンロード](/personality-hub-ai-characters/)してください。
+まだキャラクターを作成していない場合は、[LaylaでカスタムAIキャラクターを作成する方法](/ja/how-do-i-create-custom-characters/)を参照するか、[Personalities Hubからキャラクターをダウンロード](/ja/personality-hub-ai-characters/)してください。
 
 ## 設定後に変わること
 
@@ -64,7 +64,7 @@ Laylaをスマートフォンのデフォルトアシスタントとして設定
 
 ![Androidホーム画面の上にスマートフォンのアシスタントとして開いたLaylaと、Ask Annieと表示された入力欄。](./assistant.jpg)
 
-Layla内でキャラクターをデフォルトに設定するだけでは、Google Geminiなどのシステムアシスタントは置き換わりません。これはスマートフォン側の別の設定です。Androidでの設定方法は、[スマートフォンのデフォルトアシスタントをGoogle GeminiからLaylaに変更する方法](/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/)を参照してください。
+Layla内でキャラクターをデフォルトに設定するだけでは、Google Geminiなどのシステムアシスタントは置き換わりません。これはスマートフォン側の別の設定です。Androidでの設定方法は、[スマートフォンのデフォルトアシスタントをGoogle GeminiからLaylaに変更する方法](/ja/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/)を参照してください。
 
 ## クイックアクションと共有テキスト
 

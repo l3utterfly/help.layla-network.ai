@@ -26,7 +26,7 @@ ai_translated: true
 
 Ce tutoriel crée pas à pas une mini-application de chat complète, en s'appuyant sur l'[exemple de chat](https://github.com/l3utterfly/layla-sdk/tree/main/examples/chat) officiel du dépôt du SDK Layla. À la fin, vous saurez diffuser en streaming une réponse du modèle embarqué, arrêter une génération, envoyer une image, parler et écouter, conserver une conversation dans la base de données privée de la mini-application, développer dans un navigateur avec le mock du SDK et empaqueter le résultat pour Layla.
 
-> **Vous utilisez un agent de codage ?** Le SDK Layla publie une compétence d'agent qui apprend aux agents de codage comme Codex, Claude Code et OpenCode à écrire des mini-applications avec le SDK. Vous pouvez fournir cette compétence à votre agent, décrire l'application souhaitée et lui laisser faire une grande partie du travail décrit dans cet article. Consultez [Utiliser la compétence d'agent du SDK Layla](/getting-started-with-the-layla-sdk/#use-the-layla-sdk-agent-skill) pour le téléchargement et la configuration. Cet article est aussi conçu comme une référence qu'un agent peut lire avec la compétence : la [référence rapide](#référence-rapide-pour-les-développeurs-et-les-agents-de-codage) en fin d'article répertorie donc tous les appels utilisés par l'exemple.
+> **Vous utilisez un agent de codage ?** Le SDK Layla publie une compétence d'agent qui apprend aux agents de codage comme Codex, Claude Code et OpenCode à écrire des mini-applications avec le SDK. Vous pouvez fournir cette compétence à votre agent, décrire l'application souhaitée et lui laisser faire une grande partie du travail décrit dans cet article. Consultez [Utiliser la compétence d'agent du SDK Layla](/fr/getting-started-with-the-layla-sdk/#utiliser-la-compétence-dagent-du-sdk-layla) pour le téléchargement et la configuration. Cet article est aussi conçu comme une référence qu'un agent peut lire avec la compétence : la [référence rapide](#référence-rapide-pour-les-développeurs-et-les-agents-de-codage) en fin d'article répertorie donc tous les appels utilisés par l'exemple.
 
 ## Ce que vous allez créer
 
@@ -66,11 +66,11 @@ Votre mini-application -> SDK Layla -> pont WebView -> application Layla -> mod�
 Quelques conséquences façonnent la suite de ce tutoriel :
 
 - **Il n'y a rien à configurer.** Pas de clé d'API, d'URL de base ni de point de terminaison. Le SDK ne fonctionne que là où le pont Layla existe, c'est-à-dire dans Layla. Partout ailleurs, les appels au SDK sont rejetés avec `LaylaBridgeUnavailableError`.
-- **L'utilisateur choisit le modèle.** Votre code demande une complétion de chat et Layla utilise le moteur d'inférence actif. Pour savoir comment les utilisateurs passent de l'un à l'autre, consultez [Comment fonctionnent les moteurs d'inférence enregistrés dans Layla](/how-saved-inference-engines-work-in-layla/).
+- **L'utilisateur choisit le modèle.** Votre code demande une complétion de chat et Layla utilise le moteur d'inférence actif. Pour savoir comment les utilisateurs passent de l'un à l'autre, consultez [Comment fonctionnent les moteurs d'inférence enregistrés dans Layla](/fr/how-saved-inference-engines-work-in-layla/).
 - **Les réponses peuvent être lentes.** Un modèle exécuté sur un téléphone est plus lent qu'une API cloud : diffusez donc la réponse en streaming, affichez un état de travail et laissez l'utilisateur arrêter.
 - **Chaque mini-application dispose d'un stockage privé.** Une base de données SQLite privée et un espace de fichiers privé appartiennent à votre mini-application et ne sont pas partagés avec d'autres mini-applications.
 
-Pour un peu de contexte avant d'écrire du code, lisez [Que sont les mini-applications Layla ?](/post-what-are-layla-mini-apps-codekitty/) et [Bien démarrer avec le SDK Layla](/getting-started-with-the-layla-sdk/), qui crée une application HTML simple plus petite.
+Pour un peu de contexte avant d'écrire du code, lisez [Que sont les mini-applications Layla ?](/fr/post-what-are-layla-mini-apps-codekitty/) et [Bien démarrer avec le SDK Layla](/fr/getting-started-with-the-layla-sdk/), qui crée une application HTML simple plus petite.
 
 ## Étape 1 : Obtenir le projet
 
@@ -401,7 +401,7 @@ Le sélecteur lui-même est un `<input type="file" accept="image/png,image/jpeg,
 Deux conditions à garder à l'esprit :
 
 - **Utilisez une URL de données base64.** Les anciennes versions de Layla ignorent les URL d'images distantes en `https://` ainsi que les images au-delà de la première dans un message ; une URL de données est donc le choix portable.
-- **Le modèle doit pouvoir voir.** Une image envoyée à un modèle uniquement textuel ne peut pas être comprise. Pour utiliser l'entrée d'image dans Layla, un modèle compatible vision doit être actif. Consultez [Comment ajouter des LLM de vision dans Layla](/how-to-add-vision-llms-in-layla-qwen3-vl/).
+- **Le modèle doit pouvoir voir.** Une image envoyée à un modèle uniquement textuel ne peut pas être comprise. Pour utiliser l'entrée d'image dans Layla, un modèle compatible vision doit être actif. Consultez [Comment ajouter des LLM de vision dans Layla](/fr/how-to-add-vision-llms-in-layla-qwen3-vl/).
 
 ## Étape 8 : Enregistrer la conversation dans la base de données privée
 
@@ -569,7 +569,7 @@ const speak = async (text: string) => {
 const stopSpeaking = () => void layla.tts.stopSpeaking();
 ```
 
-Chaque bulle d'assistant terminée reçoit un bouton **Lire** qui appelle `speak(message.content)`. Pour en savoir plus sur les voix dans l'application, consultez [Comment entendre vos personnages parler dans Layla](/how-to-hear-your-characters-speak-in-layla/).
+Chaque bulle d'assistant terminée reçoit un bouton **Lire** qui appelle `speak(message.content)`. Pour en savoir plus sur les voix dans l'application, consultez [Comment entendre vos personnages parler dans Layla](/fr/how-to-hear-your-characters-speak-in-layla/).
 
 Si vous voulez l'audio sans le lire, `layla.tts.generateVoiceToFile(voiceId, text)` renvoie un URI de données audio utilisable dans un élément `<audio>`, ou enregistre un fichier dans le stockage privé de la mini-application.
 
@@ -724,7 +724,7 @@ Une fois le chat de base opérationnel, le même client offre davantage :
 - **Souvenirs et personas.** `layla.memories` et `layla.personas` donnent accès à ce que Layla sait de l'utilisateur et du personnage.
 - **Images et musique.** `layla.images.generateImage(...)` et `layla.acestep.generateMusic(...)` génèrent des médias avec des modèles embarqués.
 - **Appel d'outils.** Passez des `tools` au style OpenAI à une requête de chat et exécutez vous-même la boucle. Cela nécessite un Layla et un SDK récents, indiqués ci-dessous.
-- **Travail en arrière-plan.** Un fichier `task.js` s'exécute périodiquement sans ouvrir la WebView. Consultez [Exécuter des tâches en arrière-plan dans votre mini-application](/running-background-tasks-in-your-mini-app/).
+- **Travail en arrière-plan.** Un fichier `task.js` s'exécute périodiquement sans ouvrir la WebView. Consultez [Exécuter des tâches en arrière-plan dans votre mini-application](/fr/running-background-tasks-in-your-mini-app/).
 
 ## Référence rapide pour les développeurs et les agents de codage
 
@@ -822,7 +822,7 @@ Lancez le serveur de développement Vite et ouvrez-le dans un navigateur de bure
 
 ### Un agent de codage peut-il écrire la mini-application à ma place ?
 
-Oui. Le dépôt du SDK Layla publie une compétence d'agent pour des outils comme Codex, Claude Code et OpenCode. Fournissez la compétence à votre agent, décrivez le comportement souhaité et demandez-lui d'utiliser le mock Layla pour le développement local. Consultez [Bien démarrer avec le SDK Layla](/getting-started-with-the-layla-sdk/#use-the-layla-sdk-agent-skill).
+Oui. Le dépôt du SDK Layla publie une compétence d'agent pour des outils comme Codex, Claude Code et OpenCode. Fournissez la compétence à votre agent, décrivez le comportement souhaité et demandez-lui d'utiliser le mock Layla pour le développement local. Consultez [Bien démarrer avec le SDK Layla](/fr/getting-started-with-the-layla-sdk/#utiliser-la-compétence-dagent-du-sdk-layla).
 
 ### Quelle est la différence entre layla.db et saveChatMessage ?
 

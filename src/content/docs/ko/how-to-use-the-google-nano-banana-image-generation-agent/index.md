@@ -89,7 +89,7 @@ Google의 Gemini 앱도 Android에서 Nano Banana를 제공합니다. 차이점�
 
 ## 준비물
 
-- 설치된 _Agent_ 미니 앱. Agent를 사용해 본 적이 없다면 먼저 [Layla에서 Agent, Function 및 Tool Calling을 활성화하는 방법](/how-to-enable-agents-functions-and-tool-calling-in-layla/)을 읽어 보세요.
+- 설치된 _Agent_ 미니 앱. Agent를 사용해 본 적이 없다면 먼저 [Layla에서 Agent, Function 및 Tool Calling을 활성화하는 방법](/ko/how-to-enable-agents-functions-and-tool-calling-in-layla/)을 읽어 보세요.
 - Google 계정.
 - 결제가 활성화된 Gemini API 키(Nano Banana API 키). 다음 섹션에서 방법을 설명합니다.
 - 인터넷 연결.
@@ -165,7 +165,7 @@ Nano Banana Pro와 Nano Banana 2를 비교하면, Pro는 1K 이미지당 가격�
 
 ![Select Model 목록이 열려 있고 No Image Generation이 선택된 추론 설정 화면.](./no-img-gen-settings.jpg)
 
-Layla에 내장된 이미지 생성도 캐릭터의 응답에서 같은 `<stable_diffusion_prompt>` 태그를 읽습니다. 모델이 여전히 선택되어 있으면 Layla가 그 태그로 자체 이미지를 생성해서 이미지가 두 장 나옵니다. *No Image Generation*을 선택하면 태그는 Agent에게 남겨집니다. [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)에서 이 설정의 위치를 확인할 수 있습니다.
+Layla에 내장된 이미지 생성도 캐릭터의 응답에서 같은 `<stable_diffusion_prompt>` 태그를 읽습니다. 모델이 여전히 선택되어 있으면 Layla가 그 태그로 자체 이미지를 생성해서 이미지가 두 장 나옵니다. *No Image Generation*을 선택하면 태그는 Agent에게 남겨집니다. [Layla에서 이미지 생성을 활성화하는 방법](/ko/how-to-enable-image-generation-in-layla/)에서 이 설정의 위치를 확인할 수 있습니다.
 
 추론 설정의 모델은 기본값일 뿐입니다. 사용자 지정 캐릭터는 자체 이미지 생성 모델을 가질 수 있으며, 그 모델이 기본값 대신 쓰입니다. 채팅할 캐릭터에 자체 모델이 있다면 캐릭터 편집기에서 **고급** 탭으로 이동해 **Image generation**을 누르고, 거기서도 **No Image Generation**을 선택하세요. [캐릭터별 이미지 생성 설정](/ko/how-to-enable-image-generation-in-layla/#캐릭터별-이미지-생성-설정)에서 위치를 확인할 수 있습니다.
 
@@ -203,11 +203,11 @@ Layla에서 Agent는 캐릭터마다 따로 연결합니다.
 
 채팅을 시작하고 이미지를 요청합니다. 예를 들어 "해 질 녘 절벽 위의 등대를 보여 줘"라고 보내 보세요. 캐릭터가 이미지 묘사로 응답하고 Agent가 실행되며, 몇 초 후 이 글 맨 위의 스크린샷처럼 이미지가 채팅에 나타납니다.
 
-문제가 생기면 Agent 미니 앱의 **Test** 버튼을 사용하세요. [Layla Agents 심층 분석](/deep-dive-into-layla-agents/)에서 설명하듯, 각 단계의 입력과 출력을 보여 줍니다.
+문제가 생기면 Agent 미니 앱의 **Test** 버튼을 사용하세요. [Layla Agents 심층 분석](/ko/deep-dive-into-layla-agents/)에서 설명하듯, 각 단계의 입력과 출력을 보여 줍니다.
 
 ## Agent 작동 방식, 단계별 설명
 
-Agent는 세 부분으로 이루어집니다. 시스템 프롬프트, 트리거, 그리고 차례로 실행되는 도구 목록입니다. 각 도구의 출력은 다음 도구의 입력이 됩니다. 이러한 구성 요소는 [Layla Agents 심층 분석](/deep-dive-into-layla-agents/)에서 전반적으로 다룹니다. 이 섹션에서는 Nano Banana Agent를 각 부분별로 따라가 봅니다.
+Agent는 세 부분으로 이루어집니다. 시스템 프롬프트, 트리거, 그리고 차례로 실행되는 도구 목록입니다. 각 도구의 출력은 다음 도구의 입력이 됩니다. 이러한 구성 요소는 [Layla Agents 심층 분석](/ko/deep-dive-into-layla-agents/)에서 전반적으로 다룹니다. 이 섹션에서는 Nano Banana Agent를 각 부분별로 따라가 봅니다.
 
 ### 1. 시스템 프롬프트
 
@@ -427,7 +427,7 @@ throw new Error(
 언어 모델은 이미지 묘사를 매번 처음부터 씁니다. 그래서 별다른 안내가 없으면 캐릭터가 이미지마다 다르게 보일 수 있습니다. 다음 방법으로 AI 캐릭터 이미지를 일관되게 유지하고, 이미지가 나타나는 빈도도 정할 수 있습니다.
 
 - **캐릭터를 한 번만 묘사하기.** 캐릭터의 *시나리오*에 다음과 같은 지시문을 추가하세요. "`<stable_diffusion_prompt>`를 쓸 때는 자신에 대한 다음 묘사로 시작할 것: 20대 후반의 여성, 짧은 붉은 머리, 초록색 눈, 주근깨. 그다음 장면을 묘사할 것." 모델이 모든 프롬프트에서 외모를 반복하므로, 이미지 모델이 매번 같은 캐릭터를 그리는 데 도움이 됩니다.
-- **화풍 고정하기.** 같은 지시문에 화풍을 추가하세요. 예를 들어 "35mm 필름 사진, 자연광"이나 "수채화 일러스트" 등입니다. [Perchance Agent로 Layla에서 AI 이미지를 생성하는 방법](/how-to-use-the-perchance-image-generation-agent/)에서도 같은 방식을 설명하며, 이 태그를 사용하는 모든 Agent에서 작동합니다.
+- **화풍 고정하기.** 같은 지시문에 화풍을 추가하세요. 예를 들어 "35mm 필름 사진, 자연광"이나 "수채화 일러스트" 등입니다. [Perchance Agent로 Layla에서 AI 이미지를 생성하는 방법](/ko/how-to-use-the-perchance-image-generation-agent/)에서도 같은 방식을 설명하며, 이 태그를 사용하는 모든 Agent에서 작동합니다.
 - **메시지마다 이미지 생성하기.** [이미지 생성 AI 롤플레이: Layla에서 장면마다 그림 받기](/ko/creating-an-image-generation-agent/)처럼, *시나리오*에 모든 응답을 태그로 끝내라는 지시문을 추가합니다. 그러면 모든 응답에 이미지가 붙으며, AI 롤플레이와 스토리텔링에 잘 맞습니다. 이미지마다 요금이 부과되므로, 요청할 때만 이미지를 받는 것보다 비용이 더 듭니다.
 - **참조 이미지 사용하기.** Nano Banana 모델은 이미지를 입력으로 받을 수도 있어서, 캐릭터가 같은 얼굴을 유지하는 데 도움이 됩니다. 이 Agent는 텍스트만 보내므로, 요청에 참조 이미지를 추가하는 것이 다음에 해 볼 만한 좋은 프로젝트입니다.
 
@@ -438,7 +438,7 @@ Nano Banana Agent는 템플릿입니다. 시스템 프롬프트, 정규식 트�
 - **모델이나 설정 바꾸기.** 스크립트에서 `MODEL_ID`나 `imageSize`를 수정하거나 `aspectRatio`를 추가하세요. Google은 가격이 다른 여러 Nano Banana 모델을 제공하며, [가격 페이지](https://ai.google.dev/gemini-api/docs/pricing)에 나와 있습니다.
 - **다른 이미지 서비스 사용하기.** 요청과 응답 처리를 교체하세요. 서비스가 base64 텍스트를 반환한다면 저장 단계는 그대로입니다. 웹 주소를 반환한다면 그 주소를 가져와 `layla.utils.saveFile`을 호출하기 전에 `toBase64()`로 바이트를 변환하세요.
 - **묘사 외의 정보도 모델에게 요청하기.** 시스템 프롬프트에서 자유 텍스트 대신 `prompt`와 `aspect_ratio`가 담긴 짧은 JSON 객체처럼 몇 가지 필드를 요청할 수 있습니다. 그러면 스크립트가 캡처한 텍스트에서 필드를 읽습니다. Agent가 `PROMPT`로 하는 것처럼 자리표시자는 문자열 리터럴 안에 두고, 텍스트 분석은 자신의 코드에서 하세요.
-- **이미지가 아닌 다른 일 하기.** `<weather_request>` 같은 다른 태그를 고르고, *Eval*이 다른 API를 호출하게 한 뒤, _Provide Context_ 도구로 마무리하면 캐릭터가 결과에 대해 이야기할 수 있습니다. [Brave Search Agent를 만드는 방법](/how-to-create-a-brave-search-agent/)이 이 흐름의 예시입니다.
+- **이미지가 아닌 다른 일 하기.** `<weather_request>` 같은 다른 태그를 고르고, *Eval*이 다른 API를 호출하게 한 뒤, _Provide Context_ 도구로 마무리하면 캐릭터가 결과에 대해 이야기할 수 있습니다. [Brave Search Agent를 만드는 방법](/ko/how-to-create-a-brave-search-agent/)이 이 흐름의 예시입니다.
 
 직접 Agent를 만들 때 이 Agent에서 가져가면 좋은 습관이 몇 가지 있습니다.
 
@@ -478,7 +478,7 @@ Nano Banana Pro는 복잡한 장면을 위한 Google의 프리미엄 이미지 �
 
 ### Nano Banana는 이미지를 필터링하나요?
 
-네. Google은 Gemini API에 자체 안전 정책을 적용하며, 거부된 요청은 이미지를 반환하지 않을 수 있습니다. 그러면 Agent는 응답에서 이미지를 찾지 못했다고 보고합니다. 이미지 생성을 전적으로 기기에서 처리하고 싶다면 [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)에 설명된 로컬 Stable Diffusion 모델을 사용하세요.
+네. Google은 Gemini API에 자체 안전 정책을 적용하며, 거부된 요청은 이미지를 반환하지 않을 수 있습니다. 그러면 Agent는 응답에서 이미지를 찾지 못했다고 보고합니다. 이미지 생성을 전적으로 기기에서 처리하고 싶다면 [Layla에서 이미지 생성을 활성화하는 방법](/ko/how-to-enable-image-generation-in-layla/)에 설명된 로컬 Stable Diffusion 모델을 사용하세요.
 
 ### 이미지가 두 장 나온 이유는 무엇인가요?
 
@@ -510,7 +510,7 @@ Google은 Nano Banana 모델로 생성한 모든 이미지에 SynthID 워터마�
 
 ### 인터넷 연결 없이 이 Agent를 사용할 수 있나요?
 
-아니요. Agent는 Google 서버를 호출합니다. 오프라인 이미지 생성에는 [Layla에서 이미지 생성을 활성화하는 방법](/how-to-enable-image-generation-in-layla/)에 설명된 로컬 모델 중 하나를 사용하세요.
+아니요. Agent는 Google 서버를 호출합니다. 오프라인 이미지 생성에는 [Layla에서 이미지 생성을 활성화하는 방법](/ko/how-to-enable-image-generation-in-layla/)에 설명된 로컬 모델 중 하나를 사용하세요.
 
 ## 마치며
 

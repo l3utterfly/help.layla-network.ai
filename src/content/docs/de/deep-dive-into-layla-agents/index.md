@@ -14,7 +14,7 @@ translationKey: deep-dive-into-layla-agents
 ai_translated: true
 ---
 
-_Falls noch nicht geschehen, lies zuerst [die kurze Einführung in die Funktionsweise von Agents in Layla](/how-to-enable-agents-functions-and-tool-calling-in-layla/)._
+_Falls noch nicht geschehen, lies zuerst [die kurze Einführung in die Funktionsweise von Agents in Layla](/de/how-to-enable-agents-functions-and-tool-calling-in-layla/)._
 
 Dieser Artikel untersucht Laylas Agent-Funktionen im Detail.
 
@@ -36,7 +36,7 @@ Layla bietet viele Arten von Triggern. Die folgende Abbildung zeigt einige davon
 - **Regex** — Der Agent wird ausgelöst, wenn der reguläre Ausdruck in der Chatnachricht übereinstimmt. Der gefundene Text ist die Eingabe des ersten Tools.
 - **Phrase** — Der Agent wird ausgelöst, wenn die angegebene Phrase unabhängig von Groß- und Kleinschreibung in der Nachricht erkannt wird. Sie ist die Eingabe des ersten Tools.
 - **Date/Time Detected** — Der Agent wird ausgelöst, wenn eine Datums- oder Zeitangabe erkannt wird. Der erkannte Wert ist die Eingabe des ersten Tools.
-- **MCP/Layla Tool Trigger** — Diese fortgeschrittene Funktion wird im Artikel über [vollständige MCP-Unterstützung in Layla](/full-mcp-support-in-layla/) behandelt.
+- **MCP/Layla Tool Trigger** — Diese fortgeschrittene Funktion wird im Artikel über [vollständige MCP-Unterstützung in Layla](/de/full-mcp-support-in-layla/) behandelt.
 - **Is Voice Mode** — Ein einfacher Trigger, der bei aktiviertem Voice Mode auslöst.
 
 Diese Trigger werden für jede Ein- und Ausgabenachricht im Chat geprüft. Bei einer Aktivierung startet der Agent, und die Triggerbedingung wird zur Eingabe des ersten Tools.

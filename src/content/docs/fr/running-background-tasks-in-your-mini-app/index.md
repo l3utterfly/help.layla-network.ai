@@ -23,7 +23,7 @@ Le Gestionnaire de tâches distingue les tâches actives et désactivées des mi
 
 ![Gestionnaire de tâches de Layla affichant Dream comme tâche de mini-application active, une tâche de diagnostic désactivée et des mini-applications installées sans tâche en arrière-plan.](./task-manager.jpg)
 
-Si vous débutez dans le développement de mini-applications, commencez par [Bien démarrer avec le SDK Layla](/getting-started-with-the-layla-sdk/).
+Si vous débutez dans le développement de mini-applications, commencez par [Bien démarrer avec le SDK Layla](/fr/getting-started-with-the-layla-sdk/).
 
 ## Qu'est-ce que `task.js` ?
 

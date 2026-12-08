@@ -14,7 +14,7 @@ translationKey: deep-dive-into-layla-agents
 ai_translated: true
 ---
 
-_Si ce n’est pas déjà fait, commencez par lire [la présentation rapide du fonctionnement des Agents dans Layla](/how-to-enable-agents-functions-and-tool-calling-in-layla/)._
+_Si ce n’est pas déjà fait, commencez par lire [la présentation rapide du fonctionnement des Agents dans Layla](/fr/how-to-enable-agents-functions-and-tool-calling-in-layla/)._
 
 Cet article examine plus en détail les fonctions agentiques de Layla.
 
@@ -36,7 +36,7 @@ Layla propose de nombreux types de déclencheurs. L’image suivante en montre q
 - **Regex** — L’Agent est déclenché lorsqu’une correspondance avec l’expression régulière est trouvée dans le message. Le texte correspondant devient l’entrée du premier outil.
 - **Phrase** — L’Agent est déclenché lorsque la phrase saisie est détectée dans le message, sans distinction de casse. La phrase correspondante devient l’entrée du premier outil.
 - **Date/Time Detected** — L’Agent est déclenché si une date ou une heure est détectée dans le message. Cette valeur devient l’entrée du premier outil.
-- **MCP/Layla Tool Trigger** — Cette fonction avancée est présentée dans l’article sur [la prise en charge complète de MCP dans Layla](/full-mcp-support-in-layla/).
+- **MCP/Layla Tool Trigger** — Cette fonction avancée est présentée dans l’article sur [la prise en charge complète de MCP dans Layla](/fr/full-mcp-support-in-layla/).
 - **Is Voice Mode** — Un déclencheur simple qui s’active lorsque Voice Mode est actif.
 
 Ces déclencheurs sont évalués sur chaque message d’entrée et de sortie de vos chats. Lorsqu’un déclencheur s’active, l’Agent démarre et sa condition devient l’entrée du premier outil.

@@ -23,7 +23,7 @@ ai_translated: true
 
 ![Laylaのタスクマネージャー。Dreamが有効なミニアプリタスクとして表示され、無効化された診断タスクと、バックグラウンドタスクを持たないインストール済みミニアプリが並んでいる。](./task-manager.jpg)
 
-ミニアプリ開発が初めての場合は、[Layla SDKを使い始める](/getting-started-with-the-layla-sdk/)から始めてください。
+ミニアプリ開発が初めての場合は、[Layla SDKを使い始める](/ja/getting-started-with-the-layla-sdk/)から始めてください。
 
 ## `task.js`とは
 

@@ -26,7 +26,7 @@ ai_translated: true
 
 **NPU Forge è una mini-app di Layla che converte un checkpoint safetensors di Stable Diffusion in un modello QNN, il formato eseguito dalla NPU Qualcomm degli smartphone Snapdragon.** Scegli un file `.safetensors`, Layla verifica che possa essere convertito e la conversione viene eseguita sul tuo telefono. Al termine, il modello compare in Local Dream, pronto per generare immagini.
 
-Layla può già importare direttamente un checkpoint safetensors, come descritto in [Come importare i modelli Safetensor SD1.5 da Civit.ai in Layla](/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/). Quel percorso crea un modello che gira sulla CPU del dispositivo. NPU Forge aggiunge un secondo percorso per i telefoni con un chip Snapdragon compatibile: lo stesso checkpoint, convertito in modo che l'immagine venga generata sulla NPU, che è più veloce.
+Layla può già importare direttamente un checkpoint safetensors, come descritto in [Come importare i modelli Safetensor SD1.5 da Civit.ai in Layla](/it/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/). Quel percorso crea un modello che gira sulla CPU del dispositivo. NPU Forge aggiunge un secondo percorso per i telefoni con un chip Snapdragon compatibile: lo stesso checkpoint, convertito in modo che l'immagine venga generata sulla NPU, che è più veloce.
 
 Questo articolo spiega che cosa serve, come convertire un checkpoint passo dopo passo, quanto tempo richiede e come generare immagini con il risultato. Sia la conversione sia la generazione delle immagini avvengono sul tuo dispositivo, quindi non viene caricato nulla.
 
@@ -48,7 +48,7 @@ Alcuni checkpoint non possono essere convertiti. I modelli SD 2.x, i modelli di 
 - Un telefono Android con un chip Qualcomm Snapdragon dotato di NPU. NPU Forge mostra un messaggio in cima alla schermata se Layla non riconosce il tuo chip.
 - Uno Snapdragon 8 Gen 3 o più recente se vuoi convertire checkpoint SDXL. SD 1.5 funziona su una gamma più ampia di chip Snapdragon.
 - Android 13 o successivo.
-- La mini-app _NPU Forge_, che scarica circa 216 MB di strumenti di conversione. Se non hai mai installato una mini-app, consulta [Come attivare o disattivare le mini-app in Layla](/how-to-enable-disable-mini-apps-within-layla/).
+- La mini-app _NPU Forge_, che scarica circa 216 MB di strumenti di conversione. Se non hai mai installato una mini-app, consulta [Come attivare o disattivare le mini-app in Layla](/it/how-to-enable-disable-mini-apps-within-layla/).
 - La mini-app _Local Dream_, cioè l'app che usi per generare le immagini. Scarica anche il runtime NPU di cui hanno bisogno i modelli convertiti. NPU Forge può convertire un modello anche senza, ma il modello non verrà eseguito finché Local Dream non avrà scaricato quei file.
 - Un checkpoint `.safetensors` salvato sul telefono.
 - Spazio di archiviazione e memoria liberi. La sezione successiva riporta i valori.
@@ -152,7 +152,7 @@ Layla imposta valori iniziali per ciascuna famiglia: 30 passi e una scala CFG di
 
 Se il chip del tuo telefono non corrisponde a ciò che serve al modello, Local Dream mostra un avviso sopra **Genera**. Puoi comunque provare a generare, ma potrebbe non riuscire.
 
-I modelli convertiti funzionano anche quando i tuoi personaggi generano immagini in chat, perché sono normali voci dell'elenco dei modelli di generazione di immagini. Consulta [Come attivare la generazione di immagini in Layla](/how-to-enable-image-generation-in-layla/) per scegliere un modello per ogni personaggio.
+I modelli convertiti funzionano anche quando i tuoi personaggi generano immagini in chat, perché sono normali voci dell'elenco dei modelli di generazione di immagini. Consulta [Come attivare la generazione di immagini in Layla](/it/how-to-enable-image-generation-in-layla/) per scegliere un modello per ogni personaggio.
 
 ## Domande frequenti
 

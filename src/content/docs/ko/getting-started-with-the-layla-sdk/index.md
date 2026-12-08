@@ -40,7 +40,7 @@ Mini-app -> Layla SDK -> WebView bridge -> Layla host -> on-device model
 
 로컬 모델 생성은 휴대전화에서 시간이 걸릴 수 있습니다. 대화형 기능에는 스트리밍을 사용하고, 작업 중 상태를 분명히 보여주며, 사용자가 생성을 중단할 수 있는 방법을 제공하세요.
 
-코드를 작성하기 전에 배경 지식을 더 얻고 싶다면 [Layla 미니 앱이란?](/post-what-are-layla-mini-apps-codekitty/)을 읽어보세요.
+코드를 작성하기 전에 배경 지식을 더 얻고 싶다면 [Layla 미니 앱이란?](/ko/post-what-are-layla-mini-apps-codekitty/)을 읽어보세요.
 
 ## SDK를 받는 곳
 

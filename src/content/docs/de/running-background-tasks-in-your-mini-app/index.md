@@ -23,7 +23,7 @@ Der Aufgabenmanager trennt aktive und deaktivierte Aufgaben von installierten Mi
 
 ![Laylas Aufgabenmanager mit Dream als aktiver Mini-App-Aufgabe, einer deaktivierten Diagnoseaufgabe und installierten Mini-Apps ohne Hintergrundaufgaben.](./task-manager.jpg)
 
-Wenn Sie neu in der Mini-App-Entwicklung sind, beginnen Sie mit [Erste Schritte mit dem Layla SDK](/getting-started-with-the-layla-sdk/).
+Wenn Sie neu in der Mini-App-Entwicklung sind, beginnen Sie mit [Erste Schritte mit dem Layla SDK](/de/getting-started-with-the-layla-sdk/).
 
 ## Was ist `task.js`?
 

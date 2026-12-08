@@ -14,7 +14,7 @@ translationKey: deep-dive-into-layla-agents
 ai_translated: true
 ---
 
-_아직 읽지 않았다면 먼저 [Layla에서 Agents가 작동하는 방식에 대한 간단한 개요](/how-to-enable-agents-functions-and-tool-calling-in-layla/)를 확인하세요._
+_아직 읽지 않았다면 먼저 [Layla에서 Agents가 작동하는 방식에 대한 간단한 개요](/ko/how-to-enable-agents-functions-and-tool-calling-in-layla/)를 확인하세요._
 
 이 문서에서는 Layla의 Agent 기능을 더 자세히 살펴봅니다.
 
@@ -36,7 +36,7 @@ Layla에는 여러 종류의 트리거가 있습니다. 다음 이미지는 그�
 - **Regex** — 입력한 정규식이 채팅 메시지에서 일치하면 Agent가 실행됩니다. 일치한 문자열이 첫 번째 도구의 입력이 됩니다.
 - **Phrase** — 입력한 문구가 대소문자 구분 없이 메시지에서 감지되면 Agent가 실행됩니다. 일치한 문구가 첫 번째 도구의 입력이 됩니다.
 - **Date/Time Detected** — 메시지에서 날짜 또는 시간이 감지되면 Agent가 실행됩니다. 감지된 값이 첫 번째 도구의 입력이 됩니다.
-- **MCP/Layla Tool Trigger** — 이 고급 기능은 [Layla의 완전한 MCP 지원](/full-mcp-support-in-layla/) 문서에서 설명합니다.
+- **MCP/Layla Tool Trigger** — 이 고급 기능은 [Layla의 완전한 MCP 지원](/ko/full-mcp-support-in-layla/) 문서에서 설명합니다.
 - **Is Voice Mode** — Voice Mode가 켜졌을 때 활성화되는 간단한 트리거입니다.
 
 이 트리거들은 채팅의 모든 입력 및 출력 메시지에서 실행됩니다. 트리거가 활성화되면 Agent가 시작되고 트리거 조건이 첫 번째 도구의 입력으로 사용됩니다.

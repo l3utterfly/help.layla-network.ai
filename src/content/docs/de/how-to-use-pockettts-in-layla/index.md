@@ -47,7 +47,7 @@ PocketTTS ist optional und standardmäßig nicht aktiviert.
 
 Die Installation lädt Dateien für lokale Sprachausgabe herunter und benötigt Internet. Danach können Klonen und Spracherzeugung auf dem Gerät laufen.
 
-Weitere Informationen: [Mini-Apps in Layla aktivieren oder deaktivieren](/how-to-enable-disable-mini-apps-within-layla/).
+Weitere Informationen: [Mini-Apps in Layla aktivieren oder deaktivieren](/de/how-to-enable-disable-mini-apps-within-layla/).
 
 ## Schritt 1: Ein Stimmbeispiel bereitstellen
 
@@ -120,9 +120,9 @@ Die Stimme erscheint unter **Existing Voices** und in Laylas Stimmenauswahl. Lay
 
 ### Einem KI-Charakter zuweisen
 
-Öffne den Charaktereditor, tippe auf **Voice** und wähle die Stimme nach Name oder Tags. Sie ersetzt für diesen Charakter den globalen Standard. Siehe [einen eigenen KI-Charakter erstellen](/how-do-i-create-custom-characters/).
+Öffne den Charaktereditor, tippe auf **Voice** und wähle die Stimme nach Name oder Tags. Sie ersetzt für diesen Charakter den globalen Standard. Siehe [einen eigenen KI-Charakter erstellen](/de/how-do-i-create-custom-characters/).
 
-Die Stimme kann Nachrichten vorlesen und in gesprochenen Unterhaltungen verwendet werden. Siehe [Sprachchat mit Charakteren starten](/how-to-hear-your-characters-speak-in-layla/).
+Die Stimme kann Nachrichten vorlesen und in gesprochenen Unterhaltungen verwendet werden. Siehe [Sprachchat mit Charakteren starten](/de/how-to-hear-your-characters-speak-in-layla/).
 
 ## Stimmen verwalten oder löschen
 

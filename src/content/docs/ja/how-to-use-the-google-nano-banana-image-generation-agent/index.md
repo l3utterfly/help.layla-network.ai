@@ -89,7 +89,7 @@ GoogleのGeminiアプリでも、AndroidでNano Bananaを使えます。ここ�
 
 ## 必要なもの
 
-- インストール済みの*Agent*ミニアプリ。Agentを使ったことがない場合は、先に[LaylaでAgent、Function、Tool Callingを有効にする方法](/how-to-enable-agents-functions-and-tool-calling-in-layla/)をお読みください。
+- インストール済みの*Agent*ミニアプリ。Agentを使ったことがない場合は、先に[LaylaでAgent、Function、Tool Callingを有効にする方法](/ja/how-to-enable-agents-functions-and-tool-calling-in-layla/)をお読みください。
 - Googleアカウント。
 - 課金を有効にしたGemini APIキー（Nano Banana APIキー）。次のセクションで取得方法を説明します。
 - インターネット接続。
@@ -165,7 +165,7 @@ Nano Banana ProとNano Banana 2を比べると、Proは1K画像あたりの価�
 
 ![Select Modelの一覧が開き、No Image Generationが選択された推論設定の画面。](./no-img-gen-settings.jpg)
 
-Layla内蔵の画像生成も、キャラクターの返信から同じ`<stable_diffusion_prompt>`タグを読み取ります。モデルが選択されたままだと、Laylaがそのタグから独自の画像を生成し、画像が2枚届きます。*No Image Generation*を選んでおけば、タグはAgentに任されます。[Laylaで画像生成を有効にする方法](/how-to-enable-image-generation-in-layla/)で、この設定の場所を確認できます。
+Layla内蔵の画像生成も、キャラクターの返信から同じ`<stable_diffusion_prompt>`タグを読み取ります。モデルが選択されたままだと、Laylaがそのタグから独自の画像を生成し、画像が2枚届きます。*No Image Generation*を選んでおけば、タグはAgentに任されます。[Laylaで画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)で、この設定の場所を確認できます。
 
 推論設定のモデルはデフォルトにすぎません。カスタムキャラクターには独自の画像生成モデルを設定でき、その場合はそちらが使われます。チャットするキャラクターに独自のモデルが設定されている場合は、キャラクターエディターで**詳細**タブに移動し、**画像生成**をタップして、そこでも**No Image Generation**（画像生成なし）を選んでください。[キャラクターごとに画像生成を設定する](/ja/how-to-enable-image-generation-in-layla/#キャラクターごとに画像生成を設定する)で、この設定の場所を確認できます。
 
@@ -203,11 +203,11 @@ LaylaのAgentは、キャラクターごとに個別に関連付けます。
 
 チャットを開始し、画像をリクエストします。たとえば「夕暮れの崖の上の灯台を見せて」と送ります。キャラクターが画像の描写を返信し、Agentが実行され、数秒後にこの記事の冒頭のスクリーンショットのように画像がチャットに表示されます。
 
-うまくいかない場合は、Agentミニアプリの**Test**ボタンを使ってください。[Layla Agentsの詳しい仕組み](/deep-dive-into-layla-agents/)で説明しているとおり、各ステップの入力と出力が表示されます。
+うまくいかない場合は、Agentミニアプリの**Test**ボタンを使ってください。[Layla Agentsの詳しい仕組み](/ja/deep-dive-into-layla-agents/)で説明しているとおり、各ステップの入力と出力が表示されます。
 
 ## Agentの仕組みをステップごとに解説
 
-Agentは3つの部分でできています。システムプロンプト、トリガー、そして順番に実行されるツールのリストです。各ツールの出力が次のツールの入力になります。これらの構成要素の全般的な説明は[Layla Agentsの詳しい仕組み](/deep-dive-into-layla-agents/)にあります。このセクションでは、Nano Banana Agentをそれぞれの部分に沿って見ていきます。
+Agentは3つの部分でできています。システムプロンプト、トリガー、そして順番に実行されるツールのリストです。各ツールの出力が次のツールの入力になります。これらの構成要素の全般的な説明は[Layla Agentsの詳しい仕組み](/ja/deep-dive-into-layla-agents/)にあります。このセクションでは、Nano Banana Agentをそれぞれの部分に沿って見ていきます。
 
 ### 1. システムプロンプト
 
@@ -427,7 +427,7 @@ throw new Error(
 言語モデルは、画像の描写を毎回ゼロから書きます。そのため、何も指示がないと、キャラクターの見た目が画像ごとに変わることがあります。次の方法で、AIキャラクターの画像を一貫させ、画像が表示される頻度も決められます。
 
 - **キャラクターを一度だけ描写する。** キャラクターの*シナリオ*に、次のような指示を追加します。「`<stable_diffusion_prompt>`を書くときは、自分自身についての次の描写から始めること：20代後半の女性、短い赤い髪、緑の瞳、そばかす。そのあとでシーンを描写すること。」モデルがすべてのプロンプトで外見を繰り返すため、画像モデルが毎回同じキャラクターを描きやすくなります。
-- **画風を固定する。** 同じ指示に画風を加えます。たとえば「35mmフィルム写真、自然光」や「水彩イラスト」などです。[PerchanceのAgentでLaylaにAI画像を生成させる方法](/how-to-use-the-perchance-image-generation-agent/)でも同じ方法を説明しており、このタグを使うどのAgentでも使えます。
+- **画風を固定する。** 同じ指示に画風を加えます。たとえば「35mmフィルム写真、自然光」や「水彩イラスト」などです。[PerchanceのAgentでLaylaにAI画像を生成させる方法](/ja/how-to-use-the-perchance-image-generation-agent/)でも同じ方法を説明しており、このタグを使うどのAgentでも使えます。
 - **メッセージごとに画像を生成する。** [画像生成付きAIロールプレイ](/ja/creating-an-image-generation-agent/)のように、*シナリオ*に各返信の最後にタグを付ける指示を追加します。すると、すべての返信に画像が付きます。AIロールプレイやストーリーに向いています。画像1枚ごとに課金されるため、リクエストしたときだけ画像を出す場合より費用がかかります。
 - **参照画像を使う。** Nano Bananaモデルは画像を入力として受け取ることもでき、キャラクターの顔を保つのに役立ちます。このAgentが送るのはテキストだけなので、リクエストに参照画像を追加するのは、次に取り組むのに良いプロジェクトです。
 
@@ -438,7 +438,7 @@ Nano Banana Agentはテンプレートです。システムプロンプト、正
 - **モデルや設定を変更する。** スクリプトで`MODEL_ID`や`imageSize`を編集するか、`aspectRatio`を追加します。Googleは価格の異なる複数のNano Bananaモデルを提供しており、[料金ページ](https://ai.google.dev/gemini-api/docs/pricing)に掲載されています。
 - **別の画像サービスを使う。** リクエストとレスポンスの処理を置き換えます。サービスがbase64テキストを返す場合、保存のステップはそのままです。Webアドレスを返す場合は、そのアドレスを取得し、`layla.utils.saveFile`を呼ぶ前に`toBase64()`でバイト列を変換します。
 - **描写以外の情報もモデルに求める。** システムプロンプトで、自由なテキストではなく、`prompt`と`aspect_ratio`を持つ短いJSONオブジェクトなど、いくつかのフィールドを求めることができます。スクリプトは取り出したテキストからフィールドを読み取ります。Agentが`PROMPT`で行っているように、プレースホルダーは文字列リテラルの中に置き、テキストの解析は自分のコードで行ってください。
-- **画像以外のことをする。** `<weather_request>`のような別のタグを選び、*Eval*に別のAPIを呼び出させ、最後に*Provide Context*ツールを使って、キャラクターが結果について話せるようにします。[Brave Search Agentを作成する方法](/how-to-create-a-brave-search-agent/)が、この流れの例です。
+- **画像以外のことをする。** `<weather_request>`のような別のタグを選び、*Eval*に別のAPIを呼び出させ、最後に*Provide Context*ツールを使って、キャラクターが結果について話せるようにします。[Brave Search Agentを作成する方法](/ja/how-to-create-a-brave-search-agent/)が、この流れの例です。
 
 自分のAgentを書くときに、このAgentから取り入れる価値のある習慣がいくつかあります。
 
@@ -478,7 +478,7 @@ Nano Banana Proは複雑なシーン向けのGoogleのプレミアム画像モ�
 
 ### Nano Bananaは画像をフィルタリングしますか？
 
-はい。GoogleはGemini APIに独自の安全ポリシーを適用しており、拒否されたリクエストは画像を返さないことがあります。その場合、Agentはレスポンスに画像が見つからなかったと報告します。画像生成を完全に端末上で行いたい場合は、[Laylaで画像生成を有効にする方法](/how-to-enable-image-generation-in-layla/)で説明しているローカルのStable Diffusionモデルを使ってください。
+はい。GoogleはGemini APIに独自の安全ポリシーを適用しており、拒否されたリクエストは画像を返さないことがあります。その場合、Agentはレスポンスに画像が見つからなかったと報告します。画像生成を完全に端末上で行いたい場合は、[Laylaで画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)で説明しているローカルのStable Diffusionモデルを使ってください。
 
 ### 画像が2枚届いたのはなぜですか？
 
@@ -510,7 +510,7 @@ Googleは、Nano Bananaモデルで生成されたすべての画像にSynthID�
 
 ### インターネット接続なしでこのAgentを使えますか？
 
-いいえ。AgentはGoogleのサーバーを呼び出します。オフラインで画像を生成するには、[Laylaで画像生成を有効にする方法](/how-to-enable-image-generation-in-layla/)で説明しているローカルモデルのいずれかを使ってください。
+いいえ。AgentはGoogleのサーバーを呼び出します。オフラインで画像を生成するには、[Laylaで画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)で説明しているローカルモデルのいずれかを使ってください。
 
 ## まとめ
 

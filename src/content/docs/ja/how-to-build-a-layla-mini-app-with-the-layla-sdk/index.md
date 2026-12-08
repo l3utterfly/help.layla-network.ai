@@ -26,7 +26,7 @@ ai_translated: true
 
 このチュートリアルでは、Layla SDKリポジトリにある公式の[チャットサンプル](https://github.com/l3utterfly/layla-sdk/tree/main/examples/chat)を参考に、完成度の高いチャットミニアプリを一歩ずつ作ります。最後まで進めると、端末上のモデルからの応答をストリーミングする方法、生成の停止、画像の送信、音声の入出力、ミニアプリのプライベートデータベースへの履歴保存、SDKのモックを使ったブラウザーでの開発、Layla向けのパッケージ化がわかります。
 
-> **コーディングエージェントを使っていますか？** Layla SDKは、Codex、Claude Code、OpenCodeなどのコーディングエージェントにSDKでのミニアプリの書き方を教えるエージェントスキルを公開しています。スキルをエージェントに渡し、作りたいアプリを説明すれば、この記事の作業の大部分をエージェントに任せられます。ダウンロードとセットアップの手順は[Layla SDKのエージェントスキルを使う](/getting-started-with-the-layla-sdk/#use-the-layla-sdk-agent-skill)をご覧ください。この記事は、エージェントがスキルと併せて読めるリファレンスとしても書かれているため、終盤の[開発者とコーディングエージェント向けクイックリファレンス](#開発者とコーディングエージェント向けクイックリファレンス)に、サンプルが使うすべての呼び出しをまとめています。
+> **コーディングエージェントを使っていますか？** Layla SDKは、Codex、Claude Code、OpenCodeなどのコーディングエージェントにSDKでのミニアプリの書き方を教えるエージェントスキルを公開しています。スキルをエージェントに渡し、作りたいアプリを説明すれば、この記事の作業の大部分をエージェントに任せられます。ダウンロードとセットアップの手順は[Layla SDKのエージェントスキルを使う](/ja/getting-started-with-the-layla-sdk/#layla-sdkのエージェントスキルを使う)をご覧ください。この記事は、エージェントがスキルと併せて読めるリファレンスとしても書かれているため、終盤の[開発者とコーディングエージェント向けクイックリファレンス](#開発者とコーディングエージェント向けクイックリファレンス)に、サンプルが使うすべての呼び出しをまとめています。
 
 ## 作るもの
 
@@ -66,11 +66,11 @@ ai_translated: true
 このチュートリアルの以降の内容は、次の点を前提にしています。
 
 - **設定するものはありません。** APIキー、ベースURL、エンドポイントは不要です。SDKはLaylaのブリッジが存在する場所、つまりLayla内でのみ動作します。それ以外の場所では、SDKの呼び出しは`LaylaBridgeUnavailableError`で拒否されます。
-- **モデルはユーザーが選びます。** コードはチャット補完を要求するだけで、Laylaがアクティブな推論エンジンを使用します。ユーザーがエンジンを切り替える方法は[Laylaで保存済み推論エンジンを使う仕組み](/how-saved-inference-engines-work-in-layla/)をご覧ください。
+- **モデルはユーザーが選びます。** コードはチャット補完を要求するだけで、Laylaがアクティブな推論エンジンを使用します。ユーザーがエンジンを切り替える方法は[Laylaで保存済み推論エンジンを使う仕組み](/ja/how-saved-inference-engines-work-in-layla/)をご覧ください。
 - **応答は遅いことがあります。** スマートフォン上のモデルはクラウドAPIより遅いため、応答をストリーミングし、処理中の状態を表示し、ユーザーが停止できるようにしましょう。
 - **各ミニアプリには専用のストレージがあります。** プライベートなSQLiteデータベースとプライベートなファイル領域はミニアプリごとのもので、他のミニアプリとは共有されません。
 
-コードを書く前に背景を知りたい場合は、[Laylaミニアプリとは？](/post-what-are-layla-mini-apps-codekitty/)と、より小さな素のHTMLアプリを作る[Layla SDKを使い始める](/getting-started-with-the-layla-sdk/)をお読みください。
+コードを書く前に背景を知りたい場合は、[Laylaミニアプリとは？](/ja/post-what-are-layla-mini-apps-codekitty/)と、より小さな素のHTMLアプリを作る[Layla SDKを使い始める](/ja/getting-started-with-the-layla-sdk/)をお読みください。
 
 ## ステップ1: プロジェクトを用意する
 
@@ -401,7 +401,7 @@ const supportedImageTypes = new Set([
 覚えておくべき要件が2つあります。
 
 - **base64のデータURLを使います。** 古いLaylaは、リモートの`https://`画像URLと、1つのメッセージ内で2枚目以降の画像を無視します。そのため、データURLが移植性のある選択です。
-- **モデルが画像を扱える必要があります。** テキスト専用のモデルに画像を送っても理解されません。Laylaで画像入力を使うには、ビジョン対応のモデルを有効にする必要があります。[LaylaにビジョンLLMを追加する方法](/how-to-add-vision-llms-in-layla-qwen3-vl/)をご覧ください。
+- **モデルが画像を扱える必要があります。** テキスト専用のモデルに画像を送っても理解されません。Laylaで画像入力を使うには、ビジョン対応のモデルを有効にする必要があります。[LaylaにビジョンLLMを追加する方法](/ja/how-to-add-vision-llms-in-layla-qwen3-vl/)をご覧ください。
 
 ## ステップ8: プライベートデータベースに履歴を保存する
 
@@ -569,7 +569,7 @@ const speak = async (text: string) => {
 const stopSpeaking = () => void layla.tts.stopSpeaking();
 ```
 
-完了したアシスタントの吹き出しごとに、`speak(message.content)`を呼び出す**再生**ボタンが付きます。アプリの音声について詳しくは、[Laylaでキャラクターの声を聞く方法](/how-to-hear-your-characters-speak-in-layla/)をご覧ください。
+完了したアシスタントの吹き出しごとに、`speak(message.content)`を呼び出す**再生**ボタンが付きます。アプリの音声について詳しくは、[Laylaでキャラクターの声を聞く方法](/ja/how-to-hear-your-characters-speak-in-layla/)をご覧ください。
 
 再生せずに音声だけが欲しい場合は、`layla.tts.generateVoiceToFile(voiceId, text)`が、`<audio>`要素で使えるオーディオのデータURIを返すか、ミニアプリのプライベートストレージにファイルとして保存します。
 
@@ -724,7 +724,7 @@ SDKの呼び出しが`LaylaBridgeUnavailableError`で失敗する場合、その
 - **メモリとペルソナ。** `layla.memories`と`layla.personas`で、Laylaがユーザーとキャラクターについて把握している内容にアクセスできます。
 - **画像と音楽。** `layla.images.generateImage(...)`と`layla.acestep.generateMusic(...)`は、端末上のモデルでメディアを生成します。
 - **ツール呼び出し。** OpenAI形式の`tools`をチャットリクエストに渡し、ループは自分で実行します。最新のLaylaとSDKが必要です（下記参照）。
-- **バックグラウンド処理。** `task.js`ファイルは、WebViewを開かずに定期的に実行されます。[ミニアプリでバックグラウンドタスクを実行する](/running-background-tasks-in-your-mini-app/)をご覧ください。
+- **バックグラウンド処理。** `task.js`ファイルは、WebViewを開かずに定期的に実行されます。[ミニアプリでバックグラウンドタスクを実行する](/ja/running-background-tasks-in-your-mini-app/)をご覧ください。
 
 ## 開発者とコーディングエージェント向けクイックリファレンス
 
@@ -822,7 +822,7 @@ Viteの開発サーバーを起動し、デスクトップのブラウザーで�
 
 ### コーディングエージェントにミニアプリを書いてもらえますか？
 
-はい。Layla SDKリポジトリは、Codex、Claude Code、OpenCodeなどのツール向けにエージェントスキルを公開しています。スキルをエージェントに渡し、望む動作を説明して、ローカル開発にはLaylaのモックを使うよう依頼してください。[Layla SDKを使い始める](/getting-started-with-the-layla-sdk/#use-the-layla-sdk-agent-skill)をご覧ください。
+はい。Layla SDKリポジトリは、Codex、Claude Code、OpenCodeなどのツール向けにエージェントスキルを公開しています。スキルをエージェントに渡し、望む動作を説明して、ローカル開発にはLaylaのモックを使うよう依頼してください。[Layla SDKを使い始める](/ja/getting-started-with-the-layla-sdk/#layla-sdkのエージェントスキルを使う)をご覧ください。
 
 ### layla.dbとsaveChatMessageの違いは何ですか？
 

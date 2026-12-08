@@ -15,7 +15,7 @@ translationKey: how-do-i-create-custom-characters
 ai_translated: true
 ---
 
-다른 사람이 만든 캐릭터로 시작하려면 [Personalities Hub에서 캐릭터 가져오기](/personality-hub-ai-characters/)를 참조하세요.
+다른 사람이 만든 캐릭터로 시작하려면 [Personalities Hub에서 캐릭터 가져오기](/ko/personality-hub-ai-characters/)를 참조하세요.
 
 Layla의 캐릭터 제작기에서는 기기 내 비공개 대화를 위한 사용자 지정 AI 캐릭터를 만들 수 있습니다. 캐릭터의 정체성, 말투, 대화 주제, 외모 및 선택 기능을 정의할 수 있습니다.
 
@@ -88,7 +88,7 @@ Layla는 답변의 감정에 따라 다른 이미지를 표시할 수 있습니�
 
 ### TavernPNG 캐릭터 가져오기
 
-TavernPNG는 캐릭터 카드 데이터가 포함된 이미지 파일입니다. 가져오면 호환 필드와 이미지가 자동으로 채워집니다. [TavernPNG 캐릭터 가져오기](/how-to-import-tavernpng-characters-in-layla/)를 참조하세요.
+TavernPNG는 캐릭터 카드 데이터가 포함된 이미지 파일입니다. 가져오면 호환 필드와 이미지가 자동으로 채워집니다. [TavernPNG 캐릭터 가져오기](/ko/how-to-import-tavernpng-characters-in-layla/)를 참조하세요.
 
 ### 고유한 음성 지정하기
 
@@ -96,7 +96,7 @@ TavernPNG는 캐릭터 카드 데이터가 포함된 이미지 파일입니다. 
 
 ![검색, 필터, 샘플 텍스트 및 음성 미리 듣기가 있는 선택기.](./choose-voice.jpg)
 
-선택 후 음성 채팅에서 해당 목소리를 들을 수 있습니다. [다국어 TTS 음성 추가](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/) 또는 [캐릭터와 음성 채팅 시작](/how-to-hear-your-characters-speak-in-layla/)을 참조하세요.
+선택 후 음성 채팅에서 해당 목소리를 들을 수 있습니다. [다국어 TTS 음성 추가](/ko/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/) 또는 [캐릭터와 음성 채팅 시작](/ko/how-to-hear-your-characters-speak-in-layla/)을 참조하세요.
 
 ### 캐릭터가 이미지를 생성하도록 하기
 
@@ -104,7 +104,7 @@ TavernPNG는 캐릭터 카드 데이터가 포함된 이미지 파일입니다. 
 
 ![사용자 지정 캐릭터의 이미지 생성 모델 선택기.](./select-image-gen.jpg)
 
-필요하지 않으면 **No Image Generation**을 유지하세요. 설정 방법은 [Layla에서 이미지 생성 활성화](/how-to-enable-image-generation-in-layla/)를 참조하세요.
+필요하지 않으면 **No Image Generation**을 유지하세요. 설정 방법은 [Layla에서 이미지 생성 활성화](/ko/how-to-enable-image-generation-in-layla/)를 참조하세요.
 
 ### 참조 자료 및 Agents
 
@@ -116,7 +116,7 @@ TavernPNG는 캐릭터 카드 데이터가 포함된 이미지 파일입니다. 
 
 ![선택적 도구와 워크플로를 연결하는 Agent 선택기.](./select-agents.jpg)
 
-나중에 [Agents, Functions 및 도구 호출 활성화](/how-to-enable-agents-functions-and-tool-calling-in-layla/)부터 살펴보세요.
+나중에 [Agents, Functions 및 도구 호출 활성화](/ko/how-to-enable-agents-functions-and-tool-calling-in-layla/)부터 살펴보세요.
 
 ## 캐릭터 공유 또는 내보내기
 

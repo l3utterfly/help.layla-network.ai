@@ -15,7 +15,7 @@ translationKey: how-do-i-create-custom-characters
 ai_translated: true
 ---
 
-Per iniziare con personaggi creati da altri, consulta [l’importazione dal Personalities Hub](/personality-hub-ai-characters/).
+Per iniziare con personaggi creati da altri, consulta [l’importazione dal Personalities Hub](/it/personality-hub-ai-characters/).
 
 L’editor di Layla permette di creare un personaggio IA personalizzato per conversazioni private sul dispositivo. Puoi definirne identità, modo di parlare, argomenti, aspetto e funzioni opzionali.
 
@@ -88,7 +88,7 @@ La scheda **Advanced** contiene integrazioni opzionali e l’importazione Tavern
 
 ### Importa un personaggio TavernPNG
 
-Un TavernPNG è un’immagine con dati della scheda personaggio. L’importazione compila automaticamente campi e immagine compatibili. Consulta [come importare personaggi TavernPNG](/how-to-import-tavernpng-characters-in-layla/).
+Un TavernPNG è un’immagine con dati della scheda personaggio. L’importazione compila automaticamente campi e immagine compatibili. Consulta [come importare personaggi TavernPNG](/it/how-to-import-tavernpng-characters-in-layla/).
 
 ### Assegna una voce unica
 
@@ -96,7 +96,7 @@ Tocca **Voice** per esplorare le voci del telefono e delle mini-app TTS installa
 
 ![Selettore di voce con ricerca, filtri, testo di esempio e anteprime.](./choose-voice.jpg)
 
-Dopo la selezione puoi avviare una chat vocale. Consulta [come aggiungere voci TTS multilingue](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/) o [come avviare una chat vocale](/how-to-hear-your-characters-speak-in-layla/).
+Dopo la selezione puoi avviare una chat vocale. Consulta [come aggiungere voci TTS multilingue](/it/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/) o [come avviare una chat vocale](/it/how-to-hear-your-characters-speak-in-layla/).
 
 ### Consenti al personaggio di generare immagini
 
@@ -104,7 +104,7 @@ Scegli un modello se vuoi che il personaggio invii immagini generate su richiest
 
 ![Selettore del modello di generazione di immagini.](./select-image-gen.jpg)
 
-La funzione è opzionale. Lascia **No Image Generation** se non serve. Per configurarla, leggi [come abilitare la generazione di immagini](/how-to-enable-image-generation-in-layla/).
+La funzione è opzionale. Lascia **No Image Generation** se non serve. Per configurarla, leggi [come abilitare la generazione di immagini](/it/how-to-enable-image-generation-in-layla/).
 
 ### Riferimenti e Agenti
 
@@ -116,7 +116,7 @@ I documenti di riferimento forniscono materiale di contesto. Gli Agenti permetto
 
 ![Selettore di Agenti per strumenti e flussi opzionali.](./select-agents.jpg)
 
-Per approfondire, leggi [come abilitare Agenti, Functions e chiamate di strumenti](/how-to-enable-agents-functions-and-tool-calling-in-layla/).
+Per approfondire, leggi [come abilitare Agenti, Functions e chiamate di strumenti](/it/how-to-enable-agents-functions-and-tool-calling-in-layla/).
 
 ## Condividi o esporta il personaggio
 

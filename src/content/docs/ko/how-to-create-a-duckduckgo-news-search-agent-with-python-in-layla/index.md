@@ -14,7 +14,7 @@ translationKey: how-to-create-a-duckduckgo-news-search-agent-with-python-in-layl
 ai_translated: true
 ---
 
-이 글에서는 Layla의 Agent 미니 앱을 사용하여 Python으로 실행되는 DuckDuckGo 뉴스 검색 Agent를 만듭니다. [Layla에서 Python을 활성화](/how-to-enable-python-support-in-layla/)했는지 확인하세요.
+이 글에서는 Layla의 Agent 미니 앱을 사용하여 Python으로 실행되는 DuckDuckGo 뉴스 검색 Agent를 만듭니다. [Layla에서 Python을 활성화](/ko/how-to-enable-python-support-in-layla/)했는지 확인하세요.
 
 **1단계: 기존 Agent 복제**
 
@@ -44,7 +44,7 @@ ai_translated: true
 
 ![requests, re 및 html을 위한 Python import.](./python-imports.png)
 
-Python 미니 앱으로 이동하여 `requests` 패키지를 추가합니다. 설치 단계는 [Layla에서 Python 지원을 활성화하는 방법](/how-to-enable-python-support-in-layla/)을 참고하세요.
+Python 미니 앱으로 이동하여 `requests` 패키지를 추가합니다. 설치 단계는 [Layla에서 Python 지원을 활성화하는 방법](/ko/how-to-enable-python-support-in-layla/)을 참고하세요.
 
 다음 부분은 `QUERY`입니다.
 

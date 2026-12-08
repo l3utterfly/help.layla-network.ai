@@ -16,7 +16,7 @@ ai_translated: true
 
 Dall'aggiornamento v6.7.0, gli Agenti Layla possono eseguire Python: [Layla v6.7.0 è stata pubblicata](https://www.layla-network.ai/post/layla-v6-7-0-has-been-published).
 
-Per attivare l'esecuzione di codice Python, dobbiamo installare alcune mini-app. Se necessario, leggi [Come aggiungere funzionalità (mini-app) in Layla](/how-to-add-features-mini-apps-in-layla/).
+Per attivare l'esecuzione di codice Python, dobbiamo installare alcune mini-app. Se necessario, leggi [Come aggiungere funzionalità (mini-app) in Layla](/it/how-to-add-features-mini-apps-in-layla/).
 
 **Passaggio 1: installa le mini-app _Agenti_ e _Interprete Python_**
 

@@ -40,7 +40,7 @@ Hier ist eine Demo des Agenten in Aktion:
 
 ## Was du brauchst
 
-- Die installierten Mini-Apps _Agenten_ und _Python-Interpreter_. Falls du sie noch nicht eingerichtet hast, folge der Anleitung [So aktivierst du Python-Unterstützung in Layla](/how-to-enable-python-support-in-layla/).
+- Die installierten Mini-Apps _Agenten_ und _Python-Interpreter_. Falls du sie noch nicht eingerichtet hast, folge der Anleitung [So aktivierst du Python-Unterstützung in Layla](/de/how-to-enable-python-support-in-layla/).
 - Eine Internetverbindung. Anders als Laylas lokale Modelle nutzt dieser Agent einen Online-Dienst.
 - Die Agent-Datei, die am Ende dieser Anleitung verlinkt ist.
 
@@ -50,7 +50,7 @@ Dieser Schritt ist erforderlich. Öffne deine _Inferenz-Einstellungen_, scrolle 
 
 Der Grund: Laylas eigene Bilderzeugung liest ebenfalls das Tag `<stable_diffusion_prompt>` aus der Antwort eines Charakters. Ist noch ein Modell ausgewählt, erzeugt Layla aus demselben Tag ein eigenes Bild, und du erhältst neben dem Bild des Agenten ein zweites. Ist _No Image Generation_ ausgewählt, bleibt das Tag dem Agenten überlassen.
 
-Wo sich diese Einstellung befindet, zeigt [So aktivierst du die Bilderzeugung in Layla](/how-to-enable-image-generation-in-layla/) im Abschnitt „Bilderzeugung“ der Inferenz-Einstellungen.
+Wo sich diese Einstellung befindet, zeigt [So aktivierst du die Bilderzeugung in Layla](/de/how-to-enable-image-generation-in-layla/) im Abschnitt „Bilderzeugung“ der Inferenz-Einstellungen.
 
 Das Modell in den _Inferenz-Einstellungen_ ist nur der Standard. Ein eigener Charakter kann ein eigenes Bilderzeugungsmodell haben, das an dessen Stelle tritt. Wenn der Charakter, mit dem du chatten wirst, eines hat, öffne den Charakter-Editor, wechsle zum Tab **Erweitert**, tippe auf **Image generation** und wähle auch dort **No Image Generation**. [Bildgenerierung für einzelne Charaktere einstellen](/de/how-to-enable-image-generation-in-layla/#bildgenerierung-für-einzelne-charaktere-einstellen) zeigt, wo sich das befindet.
 
@@ -114,7 +114,7 @@ Der Agent verwendet einen _Regex-Auslöser_, der nicht auf deine Eingabe, sonder
 /<stable_diffusion_prompt>(.*?)<\/stable_diffusion_prompt>/s
 ```
 
-Das Muster erkennt das Tag und erfasst alles zwischen dem öffnenden und dem schließenden Tag. Das Flag `s` erlaubt, dass sich der Prompt über mehrere Zeilen erstreckt. Wie in [Ein genauerer Blick auf Layla-Agenten](/deep-dive-into-layla-agents/) erklärt, wird der erkannte Text zur Eingabe des ersten Tools des Agenten. In diesem Agenten steht der erfasste Prompt im Skript als `{{match$1}}`.
+Das Muster erkennt das Tag und erfasst alles zwischen dem öffnenden und dem schließenden Tag. Das Flag `s` erlaubt, dass sich der Prompt über mehrere Zeilen erstreckt. Wie in [Ein genauerer Blick auf Layla-Agenten](/de/deep-dive-into-layla-agents/) erklärt, wird der erkannte Text zur Eingabe des ersten Tools des Agenten. In diesem Agenten steht der erfasste Prompt im Skript als `{{match$1}}`.
 
 ### 3. Ein Python-Tool bedient die Website
 
@@ -165,7 +165,7 @@ Pro Antwort läuft nur ein Agent, der auf die Ausgabe des Modells reagiert (der 
 
 ### Wie erzeuge ich in Layla kostenlose KI-Bilder von meinem Charakter?
 
-Der Perchance-Agent ist eine Möglichkeit: Er nutzt einen kostenlosen Online-Generator, sodass du weder ein Abonnement noch einen Modell-Download brauchst. Die andere Möglichkeit ist, ein lokales Stable-Diffusion-Modell auf deinem Gerät auszuführen, was offline funktioniert. Siehe [So aktivierst du die Bilderzeugung in Layla](/how-to-enable-image-generation-in-layla/).
+Der Perchance-Agent ist eine Möglichkeit: Er nutzt einen kostenlosen Online-Generator, sodass du weder ein Abonnement noch einen Modell-Download brauchst. Die andere Möglichkeit ist, ein lokales Stable-Diffusion-Modell auf deinem Gerät auszuführen, was offline funktioniert. Siehe [So aktivierst du die Bilderzeugung in Layla](/de/how-to-enable-image-generation-in-layla/).
 
 ### Muss ich ein Stable-Diffusion-Modell herunterladen?
 
@@ -177,7 +177,7 @@ Entweder ist Laylas integrierte Bilderzeugung noch aktiviert, oder ein anderer A
 
 ### Kann ich ihn ohne Internetverbindung nutzen?
 
-Nein. Der Agent lädt eine Website. Für die Bilderzeugung offline nutze eines der lokalen Modelle, die in [So aktivierst du die Bilderzeugung in Layla](/how-to-enable-image-generation-in-layla/) beschrieben sind.
+Nein. Der Agent lädt eine Website. Für die Bilderzeugung offline nutze eines der lokalen Modelle, die in [So aktivierst du die Bilderzeugung in Layla](/de/how-to-enable-image-generation-in-layla/) beschrieben sind.
 
 ### Kann ich den Generator ändern oder eigene Schritte hinzufügen?
 

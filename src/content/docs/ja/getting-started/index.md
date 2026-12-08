@@ -77,7 +77,7 @@ Laylaが応答を生成する方法は、**Inference Settings**からいつで�
 
 Laylaには基本的なAIチャット以外にも多くの機能があるため、最初は複雑に感じるかもしれません。すべてをすぐに学ぶ必要はありません。まずチャットやキャラクターから始め、必要に応じて機能とミニアプリを1つずつ有効にしてください。
 
-**Apps**画面では、キャラクター、推論エンジン、Agents、Layla Cloudなどのミニアプリを確認して管理できます。手順については、[Layla内でミニアプリを有効または無効にする方法](/how-to-enable-disable-mini-apps-within-layla/)をご覧ください。
+**Apps**画面では、キャラクター、推論エンジン、Agents、Layla Cloudなどのミニアプリを確認して管理できます。手順については、[Layla内でミニアプリを有効または無効にする方法](/ja/how-to-enable-disable-mini-apps-within-layla/)をご覧ください。
 
 ![インストール済みの機能とミニアプリが表示されたLaylaのApps画面。](./mini-apps.jpg)
 

@@ -15,7 +15,7 @@ translationKey: how-do-i-create-custom-characters
 ai_translated: true
 ---
 
-Pour commencer avec des personnages créés par d’autres personnes, consultez [l’importation depuis le Personalities Hub](/personality-hub-ai-characters/).
+Pour commencer avec des personnages créés par d’autres personnes, consultez [l’importation depuis le Personalities Hub](/fr/personality-hub-ai-characters/).
 
 Le créateur de personnages de Layla permet de construire un personnage IA personnalisé pour des conversations privées sur votre appareil. Vous pouvez définir son identité, sa manière de parler, le sujet de vos échanges, son apparence et les fonctions facultatives qu’il peut utiliser.
 
@@ -97,7 +97,7 @@ L’onglet **Advanced** contient les intégrations facultatives et la commande d
 
 ### Importer un personnage TavernPNG
 
-Un TavernPNG est un fichier image qui contient également des données de fiche de personnage. Son importation remplit automatiquement les champs et l’image compatibles. Consultez [comment importer des personnages TavernPNG dans Layla](/how-to-import-tavernpng-characters-in-layla/) pour la procédure complète.
+Un TavernPNG est un fichier image qui contient également des données de fiche de personnage. Son importation remplit automatiquement les champs et l’image compatibles. Consultez [comment importer des personnages TavernPNG dans Layla](/fr/how-to-import-tavernpng-characters-in-layla/) pour la procédure complète.
 
 ### Donner une voix unique au personnage
 
@@ -105,7 +105,7 @@ Touchez **Voice** pour parcourir les voix du téléphone et des mini-application
 
 ![Sélecteur de voix avec recherche, filtres, exemple de texte et aperçus.](./choose-voice.jpg)
 
-Après la sélection, vous pouvez démarrer un chat vocal et entendre le personnage répondre avec cette voix. Consultez [comment ajouter des voix de synthèse vocale multilingues](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/) ou [comment démarrer un chat vocal](/how-to-hear-your-characters-speak-in-layla/).
+Après la sélection, vous pouvez démarrer un chat vocal et entendre le personnage répondre avec cette voix. Consultez [comment ajouter des voix de synthèse vocale multilingues](/fr/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/) ou [comment démarrer un chat vocal](/fr/how-to-hear-your-characters-speak-in-layla/).
 
 ### Permettre au personnage de générer des images
 
@@ -113,7 +113,7 @@ Choisissez un modèle de génération d’images si vous voulez que le personnag
 
 ![Sélecteur de modèle de génération d’images pour un personnage personnalisé.](./select-image-gen.jpg)
 
-Cette fonction est facultative. Laissez **No Image Generation** sélectionné si vous n’en avez pas besoin. Pour configurer d’abord un modèle, lisez [comment activer la génération d’images dans Layla](/how-to-enable-image-generation-in-layla/).
+Cette fonction est facultative. Laissez **No Image Generation** sélectionné si vous n’en avez pas besoin. Pour configurer d’abord un modèle, lisez [comment activer la génération d’images dans Layla](/fr/how-to-enable-image-generation-in-layla/).
 
 ### Références et Agents
 
@@ -125,7 +125,7 @@ Les documents de référence donnent accès à des informations sélectionnées.
 
 ![Sélecteur d’Agents pour associer des outils et flux de travail facultatifs.](./select-agents.jpg)
 
-Pour découvrir les Agents, commencez par [comment activer les Agents, Functions et l’appel d’outils dans Layla](/how-to-enable-agents-functions-and-tool-calling-in-layla/).
+Pour découvrir les Agents, commencez par [comment activer les Agents, Functions et l’appel d’outils dans Layla](/fr/how-to-enable-agents-functions-and-tool-calling-in-layla/).
 
 ## Partager ou exporter le personnage
 

@@ -16,7 +16,7 @@ ai_translated: true
 
 アップデートv6.7.0以降、Layla AgentでPythonを実行できます。[Layla v6.7.0が公開されました](https://www.layla-network.ai/post/layla-v6-7-0-has-been-published)。
 
-Pythonコードの実行を有効にするには、複数のミニアプリをインストールします。必要に応じて、[Laylaに機能（ミニアプリ）を追加する方法](/how-to-add-features-mini-apps-in-layla/)をご覧ください。
+Pythonコードの実行を有効にするには、複数のミニアプリをインストールします。必要に応じて、[Laylaに機能（ミニアプリ）を追加する方法](/ja/how-to-add-features-mini-apps-in-layla/)をご覧ください。
 
 **手順1：*Agent*と*Pythonインタープリター*ミニアプリをインストールする**
 

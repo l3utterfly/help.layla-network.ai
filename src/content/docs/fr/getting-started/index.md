@@ -77,7 +77,7 @@ Si un modèle local est lent ou ne fonctionne pas correctement sur votre apparei
 
 Layla peut faire bien plus qu'assurer un simple chat IA, ce qui peut rendre l'application intimidante lors de la première ouverture. Vous n'avez pas besoin de tout apprendre immédiatement. Commencez par les conversations ou les personnages, puis activez progressivement les fonctions et les mini-apps dont vous avez besoin.
 
-L'écran **Apps** permet de parcourir et de gérer les mini-apps consacrées aux personnages, au moteur d'inférence, aux Agents, à Layla Cloud et à d'autres fonctions. Pour obtenir des instructions détaillées, consultez [Comment activer ou désactiver les mini-apps dans Layla](/how-to-enable-disable-mini-apps-within-layla/).
+L'écran **Apps** permet de parcourir et de gérer les mini-apps consacrées aux personnages, au moteur d'inférence, aux Agents, à Layla Cloud et à d'autres fonctions. Pour obtenir des instructions détaillées, consultez [Comment activer ou désactiver les mini-apps dans Layla](/fr/how-to-enable-disable-mini-apps-within-layla/).
 
 ![Écran Apps de Layla affichant les fonctions et mini-apps installées.](./mini-apps.jpg)
 

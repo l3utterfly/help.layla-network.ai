@@ -18,7 +18,7 @@ Laylaでは、自分のAgentを作成してカスタマイズし、独自の機�
 
 この記事では、まず基本的なAgentの作成方法とLaylaでの仕組みを説明し、次に少し複雑なAgentを作成します。
 
-最初に概要を知りたい場合は、[LaylaでAgents、Functions、ツール呼び出しを有効にする方法](/how-to-enable-agents-functions-and-tool-calling-in-layla/)をご覧ください。
+最初に概要を知りたい場合は、[LaylaでAgents、Functions、ツール呼び出しを有効にする方法](/ja/how-to-enable-agents-functions-and-tool-calling-in-layla/)をご覧ください。
 
 **Agentを作成する**
 
@@ -118,5 +118,5 @@ _Provide Context_ はこの処理で非常に重要です。通常はAgentの最
 
 次の記事では、**実際に役立つ**Agentの作り方を学べます。
 
-- [ロールプレイAgentを作成する](/how-to-create-a-roleplay-agent/)
-- [画像生成Agentを作成する](/creating-an-image-generation-agent/)
+- [ロールプレイAgentを作成する](/ja/how-to-create-a-roleplay-agent/)
+- [画像生成Agentを作成する](/ja/creating-an-image-generation-agent/)

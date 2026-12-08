@@ -19,7 +19,7 @@ ai_translated: true
 
 Layla kann die Antworten Ihres Charakters laut vorlesen. Dafür gibt es drei Wege, und jeder eignet sich für eine andere Situation: eine freihändige gesprochene Unterhaltung, das automatische Vorlesen jeder Antwort, während Sie weiter tippen, oder das Vorlesen einer bestimmten Nachricht auf Wunsch.
 
-Bevor eine dieser Möglichkeiten Ton erzeugt, benötigt Ihr Charakter eine Stimme. Falls Sie noch keine eingerichtet haben, lesen Sie [So verwenden Sie PocketTTS in Layla](/how-to-use-pockettts-in-layla/) oder [So fügen Sie Ihren Charakteren in Layla mehrsprachige Sprachausgabe hinzu](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/).
+Bevor eine dieser Möglichkeiten Ton erzeugt, benötigt Ihr Charakter eine Stimme. Falls Sie noch keine eingerichtet haben, lesen Sie [So verwenden Sie PocketTTS in Layla](/de/how-to-use-pockettts-in-layla/) oder [So fügen Sie Ihren Charakteren in Layla mehrsprachige Sprachausgabe hinzu](/de/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/).
 
 ## Einen Sprachchat starten
 

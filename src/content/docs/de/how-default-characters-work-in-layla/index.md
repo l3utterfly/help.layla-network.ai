@@ -34,7 +34,7 @@ Im folgenden Beispiel ist Annie im Chat geöffnet und als Standardcharakter fest
 
 Das Medaillensymbol neben **Als Standard festlegen** wird golden angezeigt, wenn der geöffnete Charakter bereits dein Standard ist. Es gibt keine separate Liste mit Standardcharakteren: Es kann immer nur ein Charakter als Standard festgelegt sein. Um ihn zu ändern, öffne einen Chat mit einem anderen Charakter und wiederhole die Schritte.
 
-Wenn du noch keinen Charakter erstellt hast, lies [So erstellst du einen eigenen KI-Charakter in Layla](/how-do-i-create-custom-characters/) oder [lade einen Charakter aus dem Personalities Hub herunter](/personality-hub-ai-characters/).
+Wenn du noch keinen Charakter erstellt hast, lies [So erstellst du einen eigenen KI-Charakter in Layla](/de/how-do-i-create-custom-characters/) oder [lade einen Charakter aus dem Personalities Hub herunter](/de/personality-hub-ai-characters/).
 
 ## Was sich durch den Standardcharakter ändert
 
@@ -64,7 +64,7 @@ Wenn Layla als Standardassistent deines Smartphones eingerichtet ist, verwendet 
 
 ![Layla als Smartphone-Assistent über dem Android-Startbildschirm mit dem Eingabefeld Ask Annie.](./assistant.jpg)
 
-Einen Charakter in Layla als Standard festzulegen, ersetzt nicht automatisch Google Gemini oder einen anderen Systemassistenten. Dafür gibt es eine separate Einstellung auf deinem Smartphone. Die Android-Einrichtung wird unter [So ersetzt du Google Gemini durch Layla als Standardassistent deines Smartphones](/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/) beschrieben.
+Einen Charakter in Layla als Standard festzulegen, ersetzt nicht automatisch Google Gemini oder einen anderen Systemassistenten. Dafür gibt es eine separate Einstellung auf deinem Smartphone. Die Android-Einrichtung wird unter [So ersetzt du Google Gemini durch Layla als Standardassistent deines Smartphones](/de/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/) beschrieben.
 
 ## Schnellaktionen und geteilte Texte
 

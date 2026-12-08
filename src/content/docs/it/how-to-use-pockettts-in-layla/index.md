@@ -35,7 +35,7 @@ PocketTTS è una funzione TTS: genera audio dal testo, ma non cambia il modello 
 3. Trova **Pocket TTS (Voice Cloning)** e installala.
 4. Apri **Pocket TTS** da **My Apps**.
 
-L’installazione richiede Internet per scaricare i file necessari; in seguito clonazione e generazione possono funzionare sul dispositivo. Consulta [come abilitare o disabilitare le mini-app](/how-to-enable-disable-mini-apps-within-layla/).
+L’installazione richiede Internet per scaricare i file necessari; in seguito clonazione e generazione possono funzionare sul dispositivo. Consulta [come abilitare o disabilitare le mini-app](/it/how-to-enable-disable-mini-apps-within-layla/).
 
 ## Passaggio 1: fornisci un campione vocale
 
@@ -102,7 +102,7 @@ Apri **Settings** → **Text-to-speech Settings** → **Default Voice** e scegli
 
 ### Assegnala a un personaggio
 
-Apri l’editor, tocca **Voice** e selezionala per nome o tag. Consulta [come creare un personaggio IA personalizzato](/how-do-i-create-custom-characters/) e [come avviare una chat vocale](/how-to-hear-your-characters-speak-in-layla/).
+Apri l’editor, tocca **Voice** e selezionala per nome o tag. Consulta [come creare un personaggio IA personalizzato](/it/how-do-i-create-custom-characters/) e [come avviare una chat vocale](/it/how-to-hear-your-characters-speak-in-layla/).
 
 ## Gestisci o elimina le voci
 

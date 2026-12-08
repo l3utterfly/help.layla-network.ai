@@ -40,7 +40,7 @@ L'SDK non è quindi un normale client di API cloud:
 
 La generazione con un modello locale può richiedere tempo su un telefono. Per le funzionalità interattive usa lo streaming, mostra chiaramente uno stato di elaborazione e offri all'utente un modo per interrompere la generazione.
 
-Se vuoi più contesto prima di scrivere codice, leggi [Che cosa sono le mini-app Layla?](/post-what-are-layla-mini-apps-codekitty/).
+Se vuoi più contesto prima di scrivere codice, leggi [Che cosa sono le mini-app Layla?](/it/post-what-are-layla-mini-apps-codekitty/).
 
 ## Dove ottenere l'SDK
 

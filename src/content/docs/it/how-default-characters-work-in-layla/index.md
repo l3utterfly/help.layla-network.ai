@@ -34,7 +34,7 @@ Nell’esempio seguente, Annie è aperta nella chat ed è stata impostata come p
 
 La medaglia accanto a **Imposta come predefinito** diventa dorata quando il personaggio aperto è già quello predefinito. Non esiste un elenco separato di personaggi predefiniti: può essercene solo uno alla volta. Per cambiarlo, apri una chat con un personaggio diverso e ripeti i passaggi.
 
-Se non hai ancora creato un personaggio, consulta [come creare un personaggio IA personalizzato in Layla](/how-do-i-create-custom-characters/) oppure [scaricane uno dal Personalities Hub](/personality-hub-ai-characters/).
+Se non hai ancora creato un personaggio, consulta [come creare un personaggio IA personalizzato in Layla](/it/how-do-i-create-custom-characters/) oppure [scaricane uno dal Personalities Hub](/it/personality-hub-ai-characters/).
 
 ## Cosa cambia dopo l’impostazione
 
@@ -64,7 +64,7 @@ Se Layla è configurata come assistente predefinito del telefono, quando la apri
 
 ![Layla aperta come assistente sopra la schermata iniziale di Android, con il campo Ask Annie.](./assistant.jpg)
 
-Impostare un personaggio come predefinito dentro Layla non sostituisce automaticamente Google Gemini o un altro assistente di sistema. Questa è un’impostazione separata del telefono. Consulta [come sostituire Google Gemini con Layla come assistente predefinito del telefono](/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/) per la configurazione su Android.
+Impostare un personaggio come predefinito dentro Layla non sostituisce automaticamente Google Gemini o un altro assistente di sistema. Questa è un’impostazione separata del telefono. Consulta [come sostituire Google Gemini con Layla come assistente predefinito del telefono](/it/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/) per la configurazione su Android.
 
 ## Azioni rapide e testo condiviso
 

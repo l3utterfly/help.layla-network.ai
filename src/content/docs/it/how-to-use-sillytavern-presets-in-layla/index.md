@@ -32,7 +32,7 @@ Gli autori di preset lo usano per costruire sistemi di prompt elaborati: pile di
 Due cose vale la pena sapere prima di importarne uno:
 
 - Layla legge i **preset di chat completion**, cioè i file che contengono un elenco di prompt e un elenco dell'ordine dei prompt. I preset di text completion, che contengono solo valori di campionamento, sono un formato diverso e vengono rifiutati all'importazione.
-- Un preset riguarda la **costruzione del prompt**, non il modello. Non scarica un modello e non cambia quello che stai usando. Consulta [come aggiungere un modello IA personalizzato a Layla](/how-to-add-custom-models-to-layla/) se vuoi anche cambiare modello.
+- Un preset riguarda la **costruzione del prompt**, non il modello. Non scarica un modello e non cambia quello che stai usando. Consulta [come aggiungere un modello IA personalizzato a Layla](/it/how-to-add-custom-models-to-layla/) se vuoi anche cambiare modello.
 
 ## Installare la mini-app Preset SillyTavern
 
@@ -43,7 +43,7 @@ La gestione dei preset è una mini-app Layla opzionale.
 3. Trova **Preset SillyTavern** e aggiungila.
 4. Apri **Preset SillyTavern** da **Le mie app**.
 
-Non c'è nulla da scaricare per questa mini-app, quindi è disponibile subito. Per saperne di più su come aggiungere e rimuovere funzionalità, consulta [come aggiungere funzionalità (mini-app) in Layla](/how-to-add-features-mini-apps-in-layla/).
+Non c'è nulla da scaricare per questa mini-app, quindi è disponibile subito. Per saperne di più su come aggiungere e rimuovere funzionalità, consulta [come aggiungere funzionalità (mini-app) in Layla](/it/how-to-add-features-mini-apps-in-layla/).
 
 ## Esportare un preset da SillyTavern
 
@@ -97,7 +97,7 @@ Un preset non fa nulla finché un personaggio non lo usa. Ci sono due modi per c
 Da come questo viene memorizzato derivano due regole:
 
 - Un personaggio può usare **un solo preset alla volta**. Collegare un personaggio a un secondo preset lo scollega dal primo.
-- Si possono collegare solo i personaggi **che hai creato o importato**. I personaggi predefiniti integrati in Layla non compaiono nel selettore. Se vuoi usare un preset con una personalità integrata, copiala prima in un personaggio personalizzato — consulta [come creare un personaggio IA personalizzato in Layla](/how-do-i-create-custom-characters/) e [come importare personaggi TavernPNG in Layla](/how-to-import-tavernpng-characters-in-layla/).
+- Si possono collegare solo i personaggi **che hai creato o importato**. I personaggi predefiniti integrati in Layla non compaiono nel selettore. Se vuoi usare un preset con una personalità integrata, copiala prima in un personaggio personalizzato — consulta [come creare un personaggio IA personalizzato in Layla](/it/how-do-i-create-custom-characters/) e [come importare personaggi TavernPNG in Layla](/it/how-to-import-tavernpng-characters-in-layla/).
 
 Una volta che un personaggio ha un preset collegato, Layla costruisce il prompt di quel personaggio a partire dal preset ogni volta che ci chatti. I prompt attivi vengono assemblati nell'ordine del preset, i prompt marcatori vengono riempiti con la descrizione, la personalità, lo scenario e gli esempi di dialogo del personaggio e con la descrizione del tuo persona, la cronologia della chat viene collocata dove la mette il preset e i prompt a iniezione in profondità vengono inseriti alla profondità configurata nella conversazione. Le macro vengono valutate come in SillyTavern, incluse `{{char}}`, `{{user}}`, `{{persona}}`, `{{description}}`, `{{personality}}`, `{{scenario}}` e `{{lastmessage}}`, le macro di data e ora, i tiri di dado e le scelte casuali, e le macro delle variabili locali e globali. Una macro che Layla non riconosce viene lasciata invariata anziché eliminata in silenzio.
 
@@ -109,10 +109,10 @@ Tocca la barra dell'intestazione durante una chat per aprire **Info chat**, che 
 
 I preset sono file di prompt, e Layla ne esegue fedelmente la parte relativa ai prompt. Alcuni elementi del file vengono salvati e mostrati, ma non applicati:
 
-- **Impostazioni di campionamento e di contesto.** La temperatura, il limite di contesto e il limite di token di output mostrati sulla scheda descrivono ciò che il preset richiede. La generazione resta governata dalle impostazioni di inferenza di Layla. Modificale invece nelle impostazioni del tuo motore di inferenza — consulta [come funzionano i motori di inferenza salvati in Layla](/how-saved-inference-engines-work-in-layla/).
+- **Impostazioni di campionamento e di contesto.** La temperatura, il limite di contesto e il limite di token di output mostrati sulla scheda descrivono ciò che il preset richiede. La generazione resta governata dalle impostazioni di inferenza di Layla. Modificale invece nelle impostazioni del tuo motore di inferenza — consulta [come funzionano i motori di inferenza salvati in Layla](/it/how-saved-inference-engines-work-in-layla/).
 - **Script regex e dati delle estensioni.** Layla li conta e li mantiene nel file, ma non li esegue.
 - **Posizionamento delle informazioni sul mondo.** I marcatori di world info del preset vengono riconosciuti, ma al momento Layla non vi inserisce il testo dei lorebook.
-- **Il template di prompt del modello.** Il preset decide contenuto e ordine dei messaggi; il template di chat che li racchiude appartiene al modello. Consulta [come configurare template di prompt personalizzati per i modelli](/how-to-set-up-custom-prompt-templates-for-models/).
+- **Il template di prompt del modello.** Il preset decide contenuto e ordine dei messaggi; il template di chat che li racchiude appartiene al modello. Consulta [come configurare template di prompt personalizzati per i modelli](/it/how-to-set-up-custom-prompt-templates-for-models/).
 
 Nulla di tutto questo impedisce a un preset di funzionare. Significa però che un preset costruito attorno alle particolarità di uno specifico modello cloud può comportarsi diversamente su un modello locale: vale la pena ricordarlo quando un preset lodato da altri a te sembra strano.
 

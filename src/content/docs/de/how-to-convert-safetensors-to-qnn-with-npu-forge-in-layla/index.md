@@ -26,7 +26,7 @@ ai_translated: true
 
 **NPU Forge ist eine Layla-Mini-App, die einen Stable-Diffusion-Safetensors-Checkpoint in ein QNN-Modell umwandelt, also in das Format, das auf der Qualcomm-NPU von Snapdragon-Smartphones läuft.** Du wählst eine `.safetensors`-Datei aus, Layla prüft, ob sie umgewandelt werden kann, und die Umwandlung läuft auf deinem Smartphone. Wenn sie fertig ist, erscheint das Modell in Local Dream und ist bereit für die Bilderzeugung.
 
-Layla kann einen Safetensors-Checkpoint bereits direkt importieren, wie in [So importierst du SD1.5-Safetensor-Modelle von Civit.ai in Layla](/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/) beschrieben. Dieser Weg erzeugt ein Modell, das auf dem Prozessor (CPU) deines Geräts läuft. NPU Forge bietet für Smartphones mit einem unterstützten Snapdragon-Chip einen zweiten Weg: denselben Checkpoint, so umgewandelt, dass das Bild auf der NPU erzeugt wird. Das ist schneller.
+Layla kann einen Safetensors-Checkpoint bereits direkt importieren, wie in [So importierst du SD1.5-Safetensor-Modelle von Civit.ai in Layla](/de/how-to-import-sd1-5-safetensor-models-from-civit-ai-into-layla/) beschrieben. Dieser Weg erzeugt ein Modell, das auf dem Prozessor (CPU) deines Geräts läuft. NPU Forge bietet für Smartphones mit einem unterstützten Snapdragon-Chip einen zweiten Weg: denselben Checkpoint, so umgewandelt, dass das Bild auf der NPU erzeugt wird. Das ist schneller.
 
 Diese Anleitung erklärt, was du brauchst, wie du einen Checkpoint Schritt für Schritt umwandelst, wie lange das dauert und wie du mit dem Ergebnis Bilder erzeugst. Umwandlung und Bilderzeugung finden beide auf deinem Gerät statt, es wird also nichts hochgeladen.
 
@@ -48,7 +48,7 @@ Manche Checkpoints lassen sich nicht umwandeln. SD-2.x-Modelle, Inpainting-Model
 - Ein Android-Smartphone mit einem Qualcomm-Snapdragon-Chip, der eine NPU hat. NPU Forge zeigt oben auf dem Bildschirm eine Meldung an, wenn Layla deinen Chip nicht erkennt.
 - Einen Snapdragon 8 Gen 3 oder neuer, wenn du SDXL-Checkpoints umwandeln möchtest. SD 1.5 funktioniert mit einer größeren Auswahl an Snapdragon-Chips.
 - Android 13 oder neuer.
-- Die Mini-App _NPU Forge_, die etwa 216 MB an Umwandlungswerkzeugen herunterlädt. Lies [So aktivierst oder deaktivierst du Mini-Apps in Layla](/how-to-enable-disable-mini-apps-within-layla/), wenn du noch nie eine Mini-App installiert hast.
+- Die Mini-App _NPU Forge_, die etwa 216 MB an Umwandlungswerkzeugen herunterlädt. Lies [So aktivierst oder deaktivierst du Mini-Apps in Layla](/de/how-to-enable-disable-mini-apps-within-layla/), wenn du noch nie eine Mini-App installiert hast.
 - Die Mini-App _Local Dream_, mit der du Bilder erzeugst. Sie lädt außerdem die NPU-Laufzeitumgebung herunter, die umgewandelte Modelle brauchen. NPU Forge kann ein Modell auch ohne sie umwandeln, aber das Modell läuft erst, wenn Local Dream diese Dateien geholt hat.
 - Einen `.safetensors`-Checkpoint, der auf deinem Smartphone gespeichert ist.
 - Freien Speicherplatz und Arbeitsspeicher. Die Zahlen findest du im nächsten Abschnitt.
@@ -152,7 +152,7 @@ Layla trägt für jede Familie Startwerte ein: 30 Schritte und eine CFG-Skala vo
 
 Passt der Chip deines Smartphones nicht zu dem, was das Modell braucht, zeigt Local Dream über **Generieren** eine Warnung an. Du kannst die Erzeugung trotzdem versuchen, sie kann aber fehlschlagen.
 
-Umgewandelte Modelle funktionieren auch, wenn deine Charaktere im Chat Bilder erzeugen, denn sie sind normale Einträge in deiner Liste der Bilderzeugungsmodelle. Wie du pro Charakter ein Modell auswählst, steht in [So aktivierst du die Bilderzeugung in Layla](/how-to-enable-image-generation-in-layla/).
+Umgewandelte Modelle funktionieren auch, wenn deine Charaktere im Chat Bilder erzeugen, denn sie sind normale Einträge in deiner Liste der Bilderzeugungsmodelle. Wie du pro Charakter ein Modell auswählst, steht in [So aktivierst du die Bilderzeugung in Layla](/de/how-to-enable-image-generation-in-layla/).
 
 ## Häufig gestellte Fragen
 

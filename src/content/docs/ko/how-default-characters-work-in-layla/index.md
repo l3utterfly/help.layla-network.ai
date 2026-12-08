@@ -34,7 +34,7 @@ Layla는 처음에 내장 캐릭터 Layla를 기본으로 사용합니다. 언�
 
 열려 있는 캐릭터가 이미 기본 캐릭터라면 **기본값으로 설정** 옆의 메달 아이콘이 금색으로 표시됩니다. 기본 캐릭터 목록은 따로 없으며 한 번에 한 캐릭터만 기본값으로 지정할 수 있습니다. 변경하려면 다른 캐릭터와의 채팅을 열고 같은 단계를 반복하세요.
 
-아직 캐릭터를 만들지 않았다면 [Layla에서 사용자 지정 AI 캐릭터를 만드는 방법](/how-do-i-create-custom-characters/)을 읽거나 [Personalities Hub에서 캐릭터를 다운로드](/personality-hub-ai-characters/)하세요.
+아직 캐릭터를 만들지 않았다면 [Layla에서 사용자 지정 AI 캐릭터를 만드는 방법](/ko/how-do-i-create-custom-characters/)을 읽거나 [Personalities Hub에서 캐릭터를 다운로드](/ko/personality-hub-ai-characters/)하세요.
 
 ## 기본값 설정 후 달라지는 점
 
@@ -64,7 +64,7 @@ Layla를 휴대전화의 기본 어시스턴트로 구성했다면 어시스턴�
 
 ![Android 홈 화면 위에 휴대전화 어시스턴트로 열린 Layla와 Ask Annie 입력란.](./assistant.jpg)
 
-Layla 안에서 캐릭터를 기본값으로 설정하는 것만으로 Google Gemini나 다른 시스템 어시스턴트가 대체되지는 않습니다. 이는 휴대전화의 별도 설정입니다. Android 설정 방법은 [Google Gemini를 Layla로 바꾸어 휴대전화의 기본 어시스턴트로 사용하는 방법](/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/)을 참조하세요.
+Layla 안에서 캐릭터를 기본값으로 설정하는 것만으로 Google Gemini나 다른 시스템 어시스턴트가 대체되지는 않습니다. 이는 휴대전화의 별도 설정입니다. Android 설정 방법은 [Google Gemini를 Layla로 바꾸어 휴대전화의 기본 어시스턴트로 사용하는 방법](/ko/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/)을 참조하세요.
 
 ## 빠른 작업과 공유한 텍스트
 

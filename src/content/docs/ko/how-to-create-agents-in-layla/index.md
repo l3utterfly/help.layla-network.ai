@@ -18,7 +18,7 @@ Layla에서는 나만의 Agent를 만들고 사용자 지정하여 원하는 기
 
 이 문서에서는 먼저 기본 Agent를 만드는 방법과 Layla에서 Agent가 작동하는 방식을 설명한 다음, 조금 더 복잡한 Agent를 만듭니다.
 
-먼저 일반적인 소개를 읽으려면 [Layla에서 Agents, Functions 및 도구 호출을 활성화하는 방법](/how-to-enable-agents-functions-and-tool-calling-in-layla/)을 참조하세요.
+먼저 일반적인 소개를 읽으려면 [Layla에서 Agents, Functions 및 도구 호출을 활성화하는 방법](/ko/how-to-enable-agents-functions-and-tool-calling-in-layla/)을 참조하세요.
 
 **Agent 만들기**
 
@@ -118,5 +118,5 @@ LLM의 “두뇌”를 사용하는 조금 더 복잡한 Agent의 예를 살펴�
 
 이제 다음 문서에서 **실제로 유용한** Agent를 만드는 방법을 배울 수 있습니다.
 
-- [롤플레이 Agent 만들기](/how-to-create-a-roleplay-agent/)
-- [이미지 생성 Agent 만들기](/creating-an-image-generation-agent/)
+- [롤플레이 Agent 만들기](/ko/how-to-create-a-roleplay-agent/)
+- [이미지 생성 Agent 만들기](/ko/creating-an-image-generation-agent/)

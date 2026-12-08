@@ -19,7 +19,7 @@ ai_translated: true
 
 Layla는 캐릭터의 답변을 소리 내어 읽어줄 수 있습니다. 방법은 세 가지이며 각각 어울리는 상황이 다릅니다. 손을 쓰지 않는 음성 대화, 계속 입력하면서 모든 답변을 자동으로 읽어주는 방식, 그리고 특정 메시지 하나만 원할 때 읽어주는 방식입니다.
 
-어떤 방법이든 소리가 나오려면 캐릭터에 목소리가 설정되어 있어야 합니다. 아직 설정하지 않았다면 [Layla에서 PocketTTS를 사용하는 방법](/how-to-use-pockettts-in-layla/) 또는 [Layla에서 캐릭터에 다국어 음성 합성을 추가하는 방법](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/)을 참고하세요.
+어떤 방법이든 소리가 나오려면 캐릭터에 목소리가 설정되어 있어야 합니다. 아직 설정하지 않았다면 [Layla에서 PocketTTS를 사용하는 방법](/ko/how-to-use-pockettts-in-layla/) 또는 [Layla에서 캐릭터에 다국어 음성 합성을 추가하는 방법](/ko/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/)을 참고하세요.
 
 ## 음성 채팅 시작하기
 

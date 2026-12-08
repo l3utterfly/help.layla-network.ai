@@ -14,7 +14,7 @@ translationKey: deep-dive-into-layla-agents
 ai_translated: true
 ---
 
-_まだ読んでいない場合は、まず[LaylaでAgentsが動作する仕組みの概要](/how-to-enable-agents-functions-and-tool-calling-in-layla/)をご覧ください。_
+_まだ読んでいない場合は、まず[LaylaでAgentsが動作する仕組みの概要](/ja/how-to-enable-agents-functions-and-tool-calling-in-layla/)をご覧ください。_
 
 この記事では、LaylaのAgent機能をさらに詳しく説明します。
 
@@ -36,7 +36,7 @@ Laylaには多くのトリガーがあります。次の画像はその一部で
 - **Regex** — 入力した正規表現がチャットメッセージ内で一致するとAgentが起動します。一致した文字列が最初のツールへの入力になります。
 - **Phrase** — 入力した語句が大文字と小文字を区別せずメッセージ内で検出されると起動します。一致した語句が最初のツールへの入力になります。
 - **Date/Time Detected** — メッセージ内で日付または時刻が検出されると起動します。検出した値が最初のツールへの入力になります。
-- **MCP/Layla Tool Trigger** — この高度な機能は、[Laylaの完全なMCP対応](/full-mcp-support-in-layla/)の記事で説明しています。
+- **MCP/Layla Tool Trigger** — この高度な機能は、[Laylaの完全なMCP対応](/ja/full-mcp-support-in-layla/)の記事で説明しています。
 - **Is Voice Mode** — Voice Modeがオンのときに起動する単純なトリガーです。
 
 これらのトリガーは、チャット内の入出力メッセージごとに実行されます。トリガーが起動するとAgentが開始され、トリガー条件が最初のツールへの入力になります。

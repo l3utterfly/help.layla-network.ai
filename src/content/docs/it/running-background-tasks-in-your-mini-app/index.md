@@ -23,7 +23,7 @@ Il Gestore attività distingue le attività attive e disattivate dalle mini-app 
 
 ![Gestore attività di Layla con Dream come attività attiva di una mini-app, un'attività di diagnostica disattivata e mini-app installate senza attività in background.](./task-manager.jpg)
 
-Se sei alle prime armi con lo sviluppo di mini-app, comincia da [Iniziare con l'SDK Layla](/getting-started-with-the-layla-sdk/).
+Se sei alle prime armi con lo sviluppo di mini-app, comincia da [Iniziare con l'SDK Layla](/it/getting-started-with-the-layla-sdk/).
 
 ## Che cos'è `task.js`?
 

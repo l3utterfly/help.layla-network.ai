@@ -26,7 +26,7 @@ ai_translated: true
 
 이 튜토리얼은 Layla SDK 저장소의 공식 [채팅 예제](https://github.com/l3utterfly/layla-sdk/tree/main/examples/chat)를 참고하여 완전한 채팅 미니 앱을 단계별로 만듭니다. 끝까지 따라 하면 기기 내 모델의 응답을 스트리밍하는 방법, 생성을 중지하는 방법, 이미지를 보내는 방법, 말하고 듣는 방법, 미니 앱의 비공개 데이터베이스에 대화 기록을 보관하는 방법, SDK 목(mock)으로 브라우저에서 개발하는 방법, 그리고 결과물을 Layla용으로 패키징하는 방법을 알게 됩니다.
 
-> **코딩 에이전트를 사용하시나요?** Layla SDK는 Codex, Claude Code, OpenCode 같은 코딩 에이전트에게 SDK로 미니 앱을 작성하는 방법을 알려 주는 에이전트 스킬을 공개합니다. 스킬을 에이전트에 제공하고 원하는 앱을 설명하면, 이 문서의 작업 대부분을 에이전트가 대신 처리하도록 할 수 있습니다. 다운로드와 설정 방법은 [Layla SDK 에이전트 스킬 사용하기](/getting-started-with-the-layla-sdk/#use-the-layla-sdk-agent-skill)를 참고하세요. 이 문서는 에이전트가 스킬과 함께 읽을 수 있는 참조 자료로도 쓰였으므로, 끝부분의 [개발자와 코딩 에이전트를 위한 빠른 참조](#개발자와-코딩-에이전트를-위한-빠른-참조)에 예제가 사용하는 모든 호출을 정리해 두었습니다.
+> **코딩 에이전트를 사용하시나요?** Layla SDK는 Codex, Claude Code, OpenCode 같은 코딩 에이전트에게 SDK로 미니 앱을 작성하는 방법을 알려 주는 에이전트 스킬을 공개합니다. 스킬을 에이전트에 제공하고 원하는 앱을 설명하면, 이 문서의 작업 대부분을 에이전트가 대신 처리하도록 할 수 있습니다. 다운로드와 설정 방법은 [Layla SDK 에이전트 스킬 사용하기](/ko/getting-started-with-the-layla-sdk/#layla-sdk-에이전트-스킬-사용하기)를 참고하세요. 이 문서는 에이전트가 스킬과 함께 읽을 수 있는 참조 자료로도 쓰였으므로, 끝부분의 [개발자와 코딩 에이전트를 위한 빠른 참조](#개발자와-코딩-에이전트를-위한-빠른-참조)에 예제가 사용하는 모든 호출을 정리해 두었습니다.
 
 ## 만들 앱
 
@@ -66,11 +66,11 @@ ai_translated: true
 이 튜토리얼의 나머지 부분은 다음 사실들을 바탕으로 합니다.
 
 - **설정할 것이 없습니다.** API 키, 기본 URL, 엔드포인트가 필요 없습니다. SDK는 Layla 브리지가 있는 곳, 즉 Layla 안에서만 작동합니다. 그 밖의 곳에서는 SDK 호출이 `LaylaBridgeUnavailableError`로 거부됩니다.
-- **모델은 사용자가 고릅니다.** 코드는 채팅 완성을 요청하고, Layla는 활성 추론 엔진을 사용합니다. 사용자가 엔진을 전환하는 방법은 [Layla에서 저장된 추론 엔진이 작동하는 방식](/how-saved-inference-engines-work-in-layla/)을 참고하세요.
+- **모델은 사용자가 고릅니다.** 코드는 채팅 완성을 요청하고, Layla는 활성 추론 엔진을 사용합니다. 사용자가 엔진을 전환하는 방법은 [Layla에서 저장된 추론 엔진이 작동하는 방식](/ko/how-saved-inference-engines-work-in-layla/)을 참고하세요.
 - **응답이 느릴 수 있습니다.** 휴대폰에서 실행되는 모델은 클라우드 API보다 느리므로, 응답을 스트리밍하고 작업 중 상태를 표시하며 사용자가 중지할 수 있게 하세요.
 - **각 미니 앱에는 비공개 저장소가 있습니다.** 비공개 SQLite 데이터베이스와 비공개 파일 영역은 미니 앱에 속하며 다른 미니 앱과 공유되지 않습니다.
 
-코드를 작성하기 전에 배경 지식이 필요하다면 [Layla 미니 앱이란?](/post-what-are-layla-mini-apps-codekitty/)과, 더 작은 순수 HTML 앱을 만드는 [Layla SDK 시작하기](/getting-started-with-the-layla-sdk/)를 읽어 보세요.
+코드를 작성하기 전에 배경 지식이 필요하다면 [Layla 미니 앱이란?](/ko/post-what-are-layla-mini-apps-codekitty/)과, 더 작은 순수 HTML 앱을 만드는 [Layla SDK 시작하기](/ko/getting-started-with-the-layla-sdk/)를 읽어 보세요.
 
 ## 1단계: 프로젝트 준비하기
 
@@ -401,7 +401,7 @@ const supportedImageTypes = new Set([
 기억해 둘 요구 사항이 두 가지 있습니다.
 
 - **base64 데이터 URL을 사용하세요.** 이전 버전의 Layla는 원격 `https://` 이미지 URL과, 한 메시지에서 첫 번째 이후의 이미지를 무시하므로, 데이터 URL이 이식성 있는 선택입니다.
-- **모델이 이미지를 볼 수 있어야 합니다.** 텍스트 전용 모델에 보낸 이미지는 이해되지 않습니다. Layla에서 이미지 입력을 사용하려면 비전을 지원하는 모델이 활성화되어 있어야 합니다. [Layla에 비전 LLM을 추가하는 방법](/how-to-add-vision-llms-in-layla-qwen3-vl/)을 참고하세요.
+- **모델이 이미지를 볼 수 있어야 합니다.** 텍스트 전용 모델에 보낸 이미지는 이해되지 않습니다. Layla에서 이미지 입력을 사용하려면 비전을 지원하는 모델이 활성화되어 있어야 합니다. [Layla에 비전 LLM을 추가하는 방법](/ko/how-to-add-vision-llms-in-layla-qwen3-vl/)을 참고하세요.
 
 ## 8단계: 비공개 데이터베이스에 대화 기록 저장하기
 
@@ -569,7 +569,7 @@ const speak = async (text: string) => {
 const stopSpeaking = () => void layla.tts.stopSpeaking();
 ```
 
-완성된 어시스턴트 말풍선마다 `speak(message.content)`를 호출하는 **재생** 버튼이 붙습니다. 앱의 음성에 대한 배경 지식은 [Layla에서 캐릭터의 목소리를 듣는 방법](/how-to-hear-your-characters-speak-in-layla/)을 참고하세요.
+완성된 어시스턴트 말풍선마다 `speak(message.content)`를 호출하는 **재생** 버튼이 붙습니다. 앱의 음성에 대한 배경 지식은 [Layla에서 캐릭터의 목소리를 듣는 방법](/ko/how-to-hear-your-characters-speak-in-layla/)을 참고하세요.
 
 재생하지 않고 오디오만 얻고 싶다면, `layla.tts.generateVoiceToFile(voiceId, text)`가 `<audio>` 요소에 쓸 수 있는 오디오 데이터 URI를 반환하거나, 미니 앱의 비공개 저장소에 파일로 저장합니다.
 
@@ -724,7 +724,7 @@ SDK 호출이 `LaylaBridgeUnavailableError`로 실패한다면 페이지가 Layl
 - **메모리와 페르소나.** `layla.memories`와 `layla.personas`로 Layla가 사용자와 캐릭터에 대해 알고 있는 내용에 접근할 수 있습니다.
 - **이미지와 음악.** `layla.images.generateImage(...)`와 `layla.acestep.generateMusic(...)`은 기기 내 모델로 미디어를 생성합니다.
 - **도구 호출.** OpenAI 방식의 `tools`를 채팅 요청에 전달하고 루프는 직접 실행합니다. 아래에 나온 최신 Layla와 SDK가 필요합니다.
-- **백그라운드 작업.** `task.js` 파일은 WebView를 열지 않고 주기적으로 실행됩니다. [미니 앱에서 백그라운드 작업 실행하기](/running-background-tasks-in-your-mini-app/)를 참고하세요.
+- **백그라운드 작업.** `task.js` 파일은 WebView를 열지 않고 주기적으로 실행됩니다. [미니 앱에서 백그라운드 작업 실행하기](/ko/running-background-tasks-in-your-mini-app/)를 참고하세요.
 
 ## 개발자와 코딩 에이전트를 위한 빠른 참조
 
@@ -822,7 +822,7 @@ Vite 개발 서버를 실행하고 데스크톱 브라우저에서 엽니다. La
 
 ### 코딩 에이전트가 미니 앱을 대신 작성해 줄 수 있나요?
 
-네. Layla SDK 저장소는 Codex, Claude Code, OpenCode 같은 도구용 에이전트 스킬을 공개합니다. 에이전트에 스킬을 제공하고, 원하는 동작을 설명하고, 로컬 개발에는 Layla 목을 사용하도록 요청하세요. [Layla SDK 시작하기](/getting-started-with-the-layla-sdk/#use-the-layla-sdk-agent-skill)를 참고하세요.
+네. Layla SDK 저장소는 Codex, Claude Code, OpenCode 같은 도구용 에이전트 스킬을 공개합니다. 에이전트에 스킬을 제공하고, 원하는 동작을 설명하고, 로컬 개발에는 Layla 목을 사용하도록 요청하세요. [Layla SDK 시작하기](/ko/getting-started-with-the-layla-sdk/#layla-sdk-에이전트-스킬-사용하기)를 참고하세요.
 
 ### layla.db와 saveChatMessage의 차이는 무엇인가요?
 

@@ -19,7 +19,7 @@ ai_translated: true
 
 Laylaはキャラクターの返信を声に出して読み上げることができます。方法は3つあり、それぞれ適した場面が異なります。ハンズフリーの音声会話、入力を続けながらすべての返信を自動で読み上げる方法、そして特定のメッセージだけをその場で読み上げる方法です。
 
-いずれの方法でも音声を出すには、キャラクターに声を設定しておく必要があります。まだ設定していない場合は、[LaylaでPocketTTSを使う方法](/how-to-use-pockettts-in-layla/)または[Laylaでキャラクターに多言語音声合成を追加する方法](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/)をご覧ください。
+いずれの方法でも音声を出すには、キャラクターに声を設定しておく必要があります。まだ設定していない場合は、[LaylaでPocketTTSを使う方法](/ja/how-to-use-pockettts-in-layla/)または[Laylaでキャラクターに多言語音声合成を追加する方法](/ja/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/)をご覧ください。
 
 ## 音声チャットを始める
 

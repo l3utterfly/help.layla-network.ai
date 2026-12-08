@@ -14,7 +14,7 @@ translationKey: full-mcp-support-in-layla
 ai_translated: true
 ---
 
-_In den beiden vorherigen Artikeln haben wir [Agents in Layla vorgestellt](/how-to-enable-agents-functions-and-tool-calling-in-layla/) und anschließend [ihre Funktionsweise ausführlich untersucht](/deep-dive-into-layla-agents/)._
+_In den beiden vorherigen Artikeln haben wir [Agents in Layla vorgestellt](/de/how-to-enable-agents-functions-and-tool-calling-in-layla/) und anschließend [ihre Funktionsweise ausführlich untersucht](/de/deep-dive-into-layla-agents/)._
 
 In diesem Artikel geht es um die letzte Ebene der Layla Agents: die vollständige MCP-Unterstützung.
 

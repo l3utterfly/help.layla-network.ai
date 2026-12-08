@@ -15,7 +15,7 @@ translationKey: how-do-i-create-custom-characters
 ai_translated: true
 ---
 
-他の人が作ったキャラクターから始める場合は、[Personalities Hubからキャラクターをインポートする方法](/personality-hub-ai-characters/)をご覧ください。
+他の人が作ったキャラクターから始める場合は、[Personalities Hubからキャラクターをインポートする方法](/ja/personality-hub-ai-characters/)をご覧ください。
 
 Laylaのキャラクター作成機能では、端末上のプライベートな会話に使うカスタムAIキャラクターを作れます。人物像、話し方、会話の内容、外見、利用できる追加機能を設定できます。
 
@@ -88,7 +88,7 @@ Laylaは返信の感情に応じて画像を切り替えられます。表情設
 
 ### TavernPNGキャラクターをインポートする
 
-TavernPNGはキャラクターカードのデータを含む画像です。インポートすると対応する項目と画像が自動入力されます。[TavernPNGのインポート方法](/how-to-import-tavernpng-characters-in-layla/)をご覧ください。
+TavernPNGはキャラクターカードのデータを含む画像です。インポートすると対応する項目と画像が自動入力されます。[TavernPNGのインポート方法](/ja/how-to-import-tavernpng-characters-in-layla/)をご覧ください。
 
 ### 固有の音声を設定する
 
@@ -96,7 +96,7 @@ TavernPNGはキャラクターカードのデータを含む画像です。イ�
 
 ![検索、フィルター、サンプル文、プレビューがある音声選択画面。](./choose-voice.jpg)
 
-選択後は音声チャットでその声を聞けます。[多言語TTS音声の追加](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/)または[キャラクターとの音声チャット](/how-to-hear-your-characters-speak-in-layla/)も参照してください。
+選択後は音声チャットでその声を聞けます。[多言語TTS音声の追加](/ja/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/)または[キャラクターとの音声チャット](/ja/how-to-hear-your-characters-speak-in-layla/)も参照してください。
 
 ### キャラクターに画像を生成させる
 
@@ -104,7 +104,7 @@ TavernPNGはキャラクターカードのデータを含む画像です。イ�
 
 ![カスタムキャラクター用の画像生成モデル選択画面。](./select-image-gen.jpg)
 
-不要なら **No Image Generation** のままにします。設定方法は[Laylaで画像生成を有効にする方法](/how-to-enable-image-generation-in-layla/)をご覧ください。
+不要なら **No Image Generation** のままにします。設定方法は[Laylaで画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)をご覧ください。
 
 ### 参照資料とAgents
 
@@ -116,7 +116,7 @@ TavernPNGはキャラクターカードのデータを含む画像です。イ�
 
 ![ツールやワークフローを関連付けるAgent選択画面。](./select-agents.jpg)
 
-Agentsについては、[Agents、Functions、ツール呼び出しを有効にする方法](/how-to-enable-agents-functions-and-tool-calling-in-layla/)から始めてください。
+Agentsについては、[Agents、Functions、ツール呼び出しを有効にする方法](/ja/how-to-enable-agents-functions-and-tool-calling-in-layla/)から始めてください。
 
 ## キャラクターを共有またはエクスポートする
 

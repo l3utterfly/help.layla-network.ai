@@ -19,7 +19,7 @@ ai_translated: true
 
 Layla peut lire à voix haute les réponses de votre personnage. Il existe trois façons de le faire, et chacune convient à une situation différente : une conversation vocale mains libres, la lecture automatique de chaque réponse pendant que vous continuez à écrire, ou la lecture d'un message précis à la demande.
 
-Avant que l'une de ces méthodes ne produise du son, votre personnage doit disposer d'une voix. Si vous n'en avez pas encore configuré, consultez [Comment utiliser PocketTTS dans Layla](/how-to-use-pockettts-in-layla/) ou [Comment ajouter une synthèse vocale multilingue à vos personnages dans Layla](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/).
+Avant que l'une de ces méthodes ne produise du son, votre personnage doit disposer d'une voix. Si vous n'en avez pas encore configuré, consultez [Comment utiliser PocketTTS dans Layla](/fr/how-to-use-pockettts-in-layla/) ou [Comment ajouter une synthèse vocale multilingue à vos personnages dans Layla](/fr/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/).
 
 ## Démarrer un chat vocal
 

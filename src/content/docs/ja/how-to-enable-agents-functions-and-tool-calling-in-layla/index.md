@@ -56,6 +56,6 @@ Laylaでは独自のツールやAgentを作成できます。ニーズに合わ�
 
 Agentやツールの作成方法と内部の仕組みについて詳しくは、次の記事をご覧ください。
 
-- [最初のAgentをすばやく作成する](/how-to-create-agents-in-layla/)
-- [Agentの仕組みを詳しく見る](/deep-dive-into-layla-agents/)
-- [LaylaのMCP対応](/full-mcp-support-in-layla/)
+- [最初のAgentをすばやく作成する](/ja/how-to-create-agents-in-layla/)
+- [Agentの仕組みを詳しく見る](/ja/deep-dive-into-layla-agents/)
+- [LaylaのMCP対応](/ja/full-mcp-support-in-layla/)

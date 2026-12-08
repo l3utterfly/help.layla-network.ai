@@ -47,7 +47,7 @@ PocketTTS est une mini-application facultative, désactivée par défaut.
 
 L’installation télécharge les fichiers nécessaires à la synthèse locale et exige Internet. Une fois terminée, le clonage et la génération peuvent fonctionner sur l’appareil.
 
-Pour gérer les fonctions facultatives, consultez [comment activer ou désactiver les mini-applications dans Layla](/how-to-enable-disable-mini-apps-within-layla/).
+Pour gérer les fonctions facultatives, consultez [comment activer ou désactiver les mini-applications dans Layla](/fr/how-to-enable-disable-mini-apps-within-layla/).
 
 ## Étape 1 : fournir un échantillon vocal
 
@@ -120,9 +120,9 @@ Ouvrez **Settings** → **Text-to-speech Settings** → **Default Voice**, puis 
 
 ### L’attribuer à un personnage IA
 
-Ouvrez l’éditeur du personnage, touchez **Voice** et choisissez la voix par son nom ou ses étiquettes. Pour la configuration complète, consultez [comment créer un personnage IA personnalisé](/how-do-i-create-custom-characters/).
+Ouvrez l’éditeur du personnage, touchez **Voice** et choisissez la voix par son nom ou ses étiquettes. Pour la configuration complète, consultez [comment créer un personnage IA personnalisé](/fr/how-do-i-create-custom-characters/).
 
-La voix peut lire les messages et servir dans une conversation parlée. Consultez [comment démarrer un chat vocal avec vos personnages](/how-to-hear-your-characters-speak-in-layla/).
+La voix peut lire les messages et servir dans une conversation parlée. Consultez [comment démarrer un chat vocal avec vos personnages](/fr/how-to-hear-your-characters-speak-in-layla/).
 
 ## Gérer ou supprimer les voix
 

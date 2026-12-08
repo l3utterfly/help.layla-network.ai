@@ -18,7 +18,7 @@ Mit Layla kannst du eigene Agents erstellen und anpassen und damit eigene Funkti
 
 Dieser Artikel führt zuerst durch die Erstellung eines einfachen Agents, erklärt die Funktionsweise und erstellt danach einen etwas komplexeren Agent.
 
-Eine allgemeine Einführung findest du unter [Agents, Functions und Tool-Aufrufe in Layla aktivieren](/how-to-enable-agents-functions-and-tool-calling-in-layla/).
+Eine allgemeine Einführung findest du unter [Agents, Functions und Tool-Aufrufe in Layla aktivieren](/de/how-to-enable-agents-functions-and-tool-calling-in-layla/).
 
 **Einen Agent erstellen**
 
@@ -118,5 +118,5 @@ Das Beispiel zeigt, welche Funktionen sich mit Layla Agents umsetzen lassen.
 
 In den nächsten Artikeln erfährst du, wie du **tatsächlich nützliche** Agents erstellst:
 
-- [Einen Roleplay-Agent erstellen](/how-to-create-a-roleplay-agent/)
-- [Einen Agent zur Bilderzeugung erstellen](/creating-an-image-generation-agent/)
+- [Einen Roleplay-Agent erstellen](/de/how-to-create-a-roleplay-agent/)
+- [Einen Agent zur Bilderzeugung erstellen](/de/creating-an-image-generation-agent/)

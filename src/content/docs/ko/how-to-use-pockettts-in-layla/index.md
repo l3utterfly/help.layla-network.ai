@@ -35,7 +35,7 @@ PocketTTS는 TTS 기능으로, 텍스트에서 음성을 만들지만 캐릭터 
 3. <strong>Pocket TTS (Voice Cloning)</strong>을 찾아 설치하세요.
 4. **My Apps**에서 **Pocket TTS**를 여세요.
 
-설치에는 로컬 TTS 파일 다운로드를 위한 인터넷 연결이 필요합니다. 이후 복제와 생성은 기기에서 실행할 수 있습니다. 자세한 내용은 [미니 앱 활성화 또는 비활성화 방법](/how-to-enable-disable-mini-apps-within-layla/)을 참조하세요.
+설치에는 로컬 TTS 파일 다운로드를 위한 인터넷 연결이 필요합니다. 이후 복제와 생성은 기기에서 실행할 수 있습니다. 자세한 내용은 [미니 앱 활성화 또는 비활성화 방법](/ko/how-to-enable-disable-mini-apps-within-layla/)을 참조하세요.
 
 ## 1단계: 음성 샘플 제공하기
 
@@ -102,7 +102,7 @@ PocketTTS에는 **16비트 PCM WAV**가 필요합니다. MP3, AAC 등은 먼저 
 
 ### 한 AI 캐릭터에 지정하기
 
-캐릭터 편집기에서 **Voice**를 누르고 이름 또는 태그로 선택하세요. [사용자 지정 AI 캐릭터 만들기](/how-do-i-create-custom-characters/)와 [캐릭터와 음성 채팅 시작하기](/how-to-hear-your-characters-speak-in-layla/)를 참조하세요.
+캐릭터 편집기에서 **Voice**를 누르고 이름 또는 태그로 선택하세요. [사용자 지정 AI 캐릭터 만들기](/ko/how-do-i-create-custom-characters/)와 [캐릭터와 음성 채팅 시작하기](/ko/how-to-hear-your-characters-speak-in-layla/)를 참조하세요.
 
 ## 음성 관리 또는 삭제하기
 

@@ -23,7 +23,7 @@ ai_translated: true
 
 ![Layla 작업 관리자. Dream이 활성 미니 앱 작업으로 표시되고, 비활성화된 진단 작업과 백그라운드 작업이 없는 설치된 미니 앱들이 함께 보인다.](./task-manager.jpg)
 
-미니 앱 개발이 처음이라면 [Layla SDK 시작하기](/getting-started-with-the-layla-sdk/)부터 읽어보세요.
+미니 앱 개발이 처음이라면 [Layla SDK 시작하기](/ko/getting-started-with-the-layla-sdk/)부터 읽어보세요.
 
 ## `task.js`란?
 

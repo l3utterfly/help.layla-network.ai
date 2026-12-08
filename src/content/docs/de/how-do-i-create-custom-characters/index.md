@@ -15,7 +15,7 @@ translationKey: how-do-i-create-custom-characters
 ai_translated: true
 ---
 
-Wenn du zunächst Charaktere anderer Personen verwenden möchtest, lies [Charaktere aus dem Personalities Hub importieren](/personality-hub-ai-characters/).
+Wenn du zunächst Charaktere anderer Personen verwenden möchtest, lies [Charaktere aus dem Personalities Hub importieren](/de/personality-hub-ai-characters/).
 
 Mit Laylas Charaktereditor erstellst du einen eigenen KI-Charakter für private Unterhaltungen auf deinem Gerät. Du legst fest, wer der Charakter ist, wie er spricht, worum es in euren Gesprächen geht, wie er aussieht und welche optionalen Funktionen er nutzen kann.
 
@@ -97,7 +97,7 @@ Der Tab **Advanced** enthält optionale Integrationen und die Funktion zum Impor
 
 ### Einen TavernPNG-Charakter importieren
 
-Eine TavernPNG ist eine Bilddatei mit eingebetteten Charakterkartendaten. Beim Import werden kompatible Felder und das Bild automatisch ausgefüllt. Die vollständige Anleitung findest du unter [TavernPNG-Charaktere in Layla importieren](/how-to-import-tavernpng-characters-in-layla/).
+Eine TavernPNG ist eine Bilddatei mit eingebetteten Charakterkartendaten. Beim Import werden kompatible Felder und das Bild automatisch ausgefüllt. Die vollständige Anleitung findest du unter [TavernPNG-Charaktere in Layla importieren](/de/how-to-import-tavernpng-characters-in-layla/).
 
 ### Dem Charakter eine eigene Stimme geben
 
@@ -105,7 +105,7 @@ Tippe auf **Voice**, um die Stimmen deines Smartphones und installierter Text-zu
 
 ![Stimmenauswahl mit Suche, Filtern, Beispieltext und Vorschauen.](./choose-voice.jpg)
 
-Nach der Auswahl kannst du einen Sprachchat beginnen und den Charakter mit dieser Stimme hören. Weitere Hilfe: [Mehrsprachige Text-zu-Sprache-Stimmen hinzufügen](/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/) und [einen Sprachchat mit Charakteren beginnen](/how-to-hear-your-characters-speak-in-layla/).
+Nach der Auswahl kannst du einen Sprachchat beginnen und den Charakter mit dieser Stimme hören. Weitere Hilfe: [Mehrsprachige Text-zu-Sprache-Stimmen hinzufügen](/de/how-to-add-multilingual-text-to-speech-for-your-characters-in-layla/) und [einen Sprachchat mit Charakteren beginnen](/de/how-to-hear-your-characters-speak-in-layla/).
 
 ### Den Charakter Bilder erzeugen lassen
 
@@ -113,7 +113,7 @@ Wähle ein Bilderzeugungsmodell, wenn der Charakter auf Anfrage im Chat erzeugte
 
 ![Auswahl des Bilderzeugungsmodells für einen eigenen Charakter.](./select-image-gen.jpg)
 
-Bilderzeugung ist optional. Lass **No Image Generation** ausgewählt, wenn du sie nicht benötigst. Zur Einrichtung eines Modells siehe [Bilderzeugung in Layla aktivieren](/how-to-enable-image-generation-in-layla/).
+Bilderzeugung ist optional. Lass **No Image Generation** ausgewählt, wenn du sie nicht benötigst. Zur Einrichtung eines Modells siehe [Bilderzeugung in Layla aktivieren](/de/how-to-enable-image-generation-in-layla/).
 
 ### Referenzen und Agents
 
@@ -125,7 +125,7 @@ Referenzdokumente geben dem Charakter Zugriff auf ausgewählte Hintergrundinform
 
 ![Agent-Auswahl zum Zuweisen optionaler Tools und Arbeitsabläufe.](./select-agents.jpg)
 
-Beginne später mit [Agents, Functions und Tool-Aufrufe in Layla aktivieren](/how-to-enable-agents-functions-and-tool-calling-in-layla/).
+Beginne später mit [Agents, Functions und Tool-Aufrufe in Layla aktivieren](/de/how-to-enable-agents-functions-and-tool-calling-in-layla/).
 
 ## Den Charakter teilen oder exportieren
 

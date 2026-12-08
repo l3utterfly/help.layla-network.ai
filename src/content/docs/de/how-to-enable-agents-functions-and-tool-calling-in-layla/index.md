@@ -56,6 +56,6 @@ In Layla kannst du eigene Tools und Agenten erstellen. Du kannst sie an deine An
 
 Weitere Informationen zur Erstellung eigener Agenten und Tools sowie zu ihrer internen Funktionsweise findest du in diesen Artikeln:
 
-- [Schnell den ersten Agenten erstellen](/how-to-create-agents-in-layla/)
-- [Detaillierte Funktionsweise der Agenten](/deep-dive-into-layla-agents/)
-- [MCP-Unterstützung in Layla](/full-mcp-support-in-layla/)
+- [Schnell den ersten Agenten erstellen](/de/how-to-create-agents-in-layla/)
+- [Detaillierte Funktionsweise der Agenten](/de/deep-dive-into-layla-agents/)
+- [MCP-Unterstützung in Layla](/de/full-mcp-support-in-layla/)

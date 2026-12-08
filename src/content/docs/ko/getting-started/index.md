@@ -77,7 +77,7 @@ Layla가 응답을 생성하는 방식은 언제든 **Inference Settings**에서
 
 Layla는 기본 AI 채팅보다 훨씬 많은 기능을 제공하므로 처음 열었을 때 복잡하게 느껴질 수 있습니다. 모든 것을 즉시 배울 필요는 없습니다. 채팅이나 캐릭터로 시작한 다음 필요할 때 기능과 미니 앱을 하나씩 활성화하세요.
 
-**Apps** 화면에서 캐릭터, 추론 엔진, Agents, Layla Cloud 등의 기능을 위한 미니 앱을 찾아보고 관리할 수 있습니다. 단계별 설명은 [Layla에서 미니 앱을 활성화하거나 비활성화하는 방법](/how-to-enable-disable-mini-apps-within-layla/)을 참조하세요.
+**Apps** 화면에서 캐릭터, 추론 엔진, Agents, Layla Cloud 등의 기능을 위한 미니 앱을 찾아보고 관리할 수 있습니다. 단계별 설명은 [Layla에서 미니 앱을 활성화하거나 비활성화하는 방법](/ko/how-to-enable-disable-mini-apps-within-layla/)을 참조하세요.
 
 ![설치된 기능과 미니 앱이 표시된 Layla Apps 화면.](./mini-apps.jpg)
 

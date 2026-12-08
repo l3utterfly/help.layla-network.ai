@@ -34,7 +34,7 @@ Dans l’exemple ci-dessous, Annie est ouverte dans la conversation et définie 
 
 La médaille à côté de **Définir par défaut** devient dorée lorsque le personnage ouvert est déjà votre personnage par défaut. Il n’existe pas de liste distincte de personnages par défaut : un seul personnage peut occuper ce rôle à la fois. Pour le modifier, ouvrez une conversation avec un autre personnage et répétez ces étapes.
 
-Si vous n’avez pas encore créé de personnage, consultez [comment créer un personnage IA personnalisé dans Layla](/how-do-i-create-custom-characters/) ou [téléchargez-en un depuis le Personalities Hub](/personality-hub-ai-characters/).
+Si vous n’avez pas encore créé de personnage, consultez [comment créer un personnage IA personnalisé dans Layla](/fr/how-do-i-create-custom-characters/) ou [téléchargez-en un depuis le Personalities Hub](/fr/personality-hub-ai-characters/).
 
 ## Ce qui change après la sélection
 
@@ -64,7 +64,7 @@ Si Layla est configuré comme assistant par défaut de votre téléphone, son ou
 
 ![Layla ouvert comme assistant par-dessus l’écran d’accueil Android, avec un champ Ask Annie.](./assistant.jpg)
 
-Définir un personnage par défaut dans Layla ne remplace pas à lui seul Google Gemini ou un autre assistant système. Il s’agit d’un réglage distinct du téléphone. Consultez [comment remplacer Google Gemini par Layla comme assistant par défaut du téléphone](/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/) pour la configuration sous Android.
+Définir un personnage par défaut dans Layla ne remplace pas à lui seul Google Gemini ou un autre assistant système. Il s’agit d’un réglage distinct du téléphone. Consultez [comment remplacer Google Gemini par Layla comme assistant par défaut du téléphone](/fr/how-to-replace-google-gemini-with-layla-as-your-phone-s-default-assistant/) pour la configuration sous Android.
 
 ## Actions rapides et texte partagé
 

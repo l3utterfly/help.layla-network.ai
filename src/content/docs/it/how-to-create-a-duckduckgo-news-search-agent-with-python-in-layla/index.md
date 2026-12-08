@@ -14,7 +14,7 @@ translationKey: how-to-create-a-duckduckgo-news-search-agent-with-python-in-layl
 ai_translated: true
 ---
 
-In questo articolo creeremo con la mini-app Agenti di Layla un Agente di ricerca notizie DuckDuckGo eseguito in Python. Assicurati di avere [Python attivo in Layla](/how-to-enable-python-support-in-layla/).
+In questo articolo creeremo con la mini-app Agenti di Layla un Agente di ricerca notizie DuckDuckGo eseguito in Python. Assicurati di avere [Python attivo in Layla](/it/how-to-enable-python-support-in-layla/).
 
 **Passaggio 1: duplica un Agente esistente**
 
@@ -44,7 +44,7 @@ All'inizio del file, nota che è necessaria la libreria _requests_ (`re` e `html
 
 ![Import Python per requests, re e html.](./python-imports.png)
 
-Apri la mini-app Python e aggiungi il pacchetto `requests`. Consulta [Come attivare il supporto Python in Layla](/how-to-enable-python-support-in-layla/) per la procedura di installazione.
+Apri la mini-app Python e aggiungi il pacchetto `requests`. Consulta [Come attivare il supporto Python in Layla](/it/how-to-enable-python-support-in-layla/) per la procedura di installazione.
 
 La parte successiva riguarda `QUERY`:
 
