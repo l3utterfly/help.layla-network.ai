@@ -5,6 +5,7 @@ category: Image generation
 order: 60
 keywords:
   - NanoGPT image generation
+  - Nano GPT image generation
   - NanoGPT image generation API
   - NanoGPT image models
   - NanoGPT image generation pricing
@@ -16,6 +17,7 @@ keywords:
   - NanoGPT SillyTavern image generation
   - NanoGPT uncensored image models
   - NanoGPT HiDream
+  - NanoGPT FLUX
   - HiDream API
   - FLUX API
   - SDXL API
@@ -26,18 +28,16 @@ keywords:
   - images/generations endpoint
   - AI chat with image generation
   - AI chatbot that can send pictures
-  - AI roleplay with image generation
   - AI character image generator
   - AI image generator for Android
   - bring your own API key AI chat
   - local LLM with cloud image generation
-  - how to build an AI agent
   - JavaScript AI agent
   - Layla Eval tool
   - Layla JavaScript Agent
   - Layla image generation Agent
   - Layla Agents
-lastUpdated: 2026-11-22
+lastUpdated: 2026-12-08
 ---
 
 **NanoGPT image generation gives one pay-as-you-go API key access to over 200 image models, including HiDream, FLUX, Seedream, Qwen Image, Stable Diffusion XL and GPT Image, with no subscription.** This guide connects the NanoGPT image generation API to Layla, an AI chat app for Android, so your AI characters can send pictures in chat. When your character describes a picture in its reply, a Layla Agent sends that description to NanoGPT, saves the image it gets back, and shows it in the conversation.
@@ -155,7 +155,9 @@ Open your _Inference Settings_, scroll to the _Image Generation_ section, and se
 
 Layla's built-in image generation reads the same `<stable_diffusion_prompt>` tag from a character's reply. If a model is still selected, Layla generates its own image from the tag and you receive two pictures. With _No Image Generation_ selected, the tag is left for the Agent. [How to enable image generation in Layla](/how-to-enable-image-generation-in-layla/) shows where this setting is.
 
-If you already use the [OpenRouter Agent](/how-to-use-the-openrouter-image-generation-agent/), the [Nano Banana Agent](/how-to-use-the-google-nano-banana-image-generation-agent/) or another Agent that reacts to `<stable_diffusion_prompt>`, turn it off for the same reason.
+The model in Inference Settings is only the default. A custom character can have its own image generation model, which takes its place. If the character you will chat with has one, open the character editor, go to the **Advanced** tab, tap **Image generation** and choose **No Image Generation** there too. [Configure image generation for each character](/how-to-enable-image-generation-in-layla/#configure-image-generation-for-each-character) shows where this is.
+
+If you already use the [OpenRouter Agent](/how-to-use-the-openrouter-image-generation-agent/), the [Nano Banana Agent](/how-to-use-the-google-nano-banana-image-generation-agent/) or another Agent that reacts to `<stable_diffusion_prompt>`, detach it from your character for the same reason, as described in [Step 9](#step-9-attach-the-agent-to-your-character).
 
 ## Step 2: Create a new Agent
 
@@ -165,7 +167,7 @@ Open the _Agents_ mini-app. The quickest way to start a new Agent is to copy an 
 2. On the copy, select **Edit**. The _Edit Agent_ screen opens with the Agent's details, its triggers and its tool flow.
 3. Remove the copy's existing triggers with the trash icon on each one, and remove each of its tools with **Remove tool**, so you start with an empty Agent.
 
-If you would rather skip the building steps, download the Agent file from this article and use the **Import** button at the top of the _Agents_ mini-app instead. Then continue at [Step 7](#step-7-add-your-api-key). An imported Agent starts switched off, so turn on the switch on its card.
+If you would rather skip the building steps, download the Agent file from this article and use the **Import** button at the top of the _Agents_ mini-app instead. Then continue at [Step 7](#step-7-add-your-api-key).
 
 ## Step 3: Name the Agent and add the system prompt
 
@@ -288,7 +290,7 @@ Select **Add tool** again and choose **Display Image**. It appears below _Eval_ 
 {{input}}
 ```
 
-Select **Save changes**. Back in the Agent list, make sure the switch on the Agent's card is on.
+Select **Save changes**.
 
 ## Step 7: Add your API key
 
@@ -319,7 +321,17 @@ The _Activity_ list shows each tool's status as it runs. A successful test sends
 
 The test does not put the picture in a chat. Once the test passes, try the Agent in a real conversation.
 
-## Step 9: Ask for an image in chat
+## Step 9: Attach the Agent to your character
+
+Agents in Layla are attached to each character separately:
+
+1. In the character editor, go to the **Advanced** tab.
+2. Tap **Agents** to open **Select Agents**, and select the NanoGPT Agent.
+3. Tap **Save**.
+
+The built-in Layla character uses every enabled Agent, so for Layla, turn on the switch on the Agent's card in the _Agents_ mini-app instead. An imported Agent starts switched off.
+
+## Step 10: Ask for an image in chat
 
 Start a chat and ask for a picture, for example "show me a lighthouse on a cliff at dusk". The character replies with an image prompt at the end of its message, the Agent runs, and the picture appears in the chat after a few seconds.
 
@@ -329,7 +341,7 @@ This section follows the Agent through each part you built and explains why it i
 
 ### 1. The system prompt
 
-An Agent's system prompt is added to your character's system prompt on every turn while the Agent is enabled, whether or not the Agent runs. Before the prompt reaches the model, Layla replaces `{{char}}` with your character's name and `{{user}}` with yours.
+An Agent's system prompt is added to your character's system prompt on every turn while the Agent is attached to that character, whether or not the Agent runs. Before the prompt reaches the model, Layla replaces `{{char}}` with your character's name and `{{user}}` with yours.
 
 Each part of the prompt has a job:
 
@@ -551,19 +563,19 @@ _Display Image_ returns no text, so the Agent finishes quietly once the picture 
 These changes all start from the same Agent:
 
 - **Use a different model.** Change `MODEL` to another model's `id` and `SIZE` to one of its sizes, then test the Agent again. For anime characters, an anime SDXL model such as `wai-illustrious-sdxl` usually suits better than a photographic model.
-- **Make tall pictures for your phone screen.** Set `SIZE` to a portrait size from your model's list, such as `768x1360` for HiDream or `1088x1920` for HiDream-I1 Fast.
-- **Generate an image after every message.** Replace the first paragraph of the system prompt with an instruction to end every reply with an image prompt of the current scene, as in [Creating an image generation Agent](/creating-an-image-generation-agent/). This suits AI roleplay and storytelling, but every reply then costs one picture. A low-cost model such as `hidream-i1-fast` keeps the cost down.
+- **Make tall pictures for your phone screen.** Set `SIZE` to a portrait size from your model's list, such as `768x1360` for HiDream or `1080x1920` for HiDream-I1 Fast.
+- **Generate an image after every message.** Replace the first paragraph of the system prompt with an instruction to end every reply with an image prompt of the current scene, as in [AI roleplay with image generation](/creating-an-image-generation-agent/). This suits AI roleplay and storytelling, but every reply then costs one picture. A low-cost model such as `hidream-i1-fast` keeps the cost down.
 - **Keep your AI character's images consistent.** In the character's _Scenario_, add an instruction such as: "Whenever you write a `<stable_diffusion_prompt>`, describe yourself as a woman in her late twenties with short red hair, green eyes and freckles." The model then repeats the same appearance in every prompt. Adding a fixed art style, such as "watercolor illustration", to the same instruction helps too. For the same face in every picture, use reference images instead, as in [Consistent AI character images with reference photos](/how-to-create-a-nanogpt-reference-image-agent-in-layla/).
 - **Add generation settings.** For models that support them, add fields such as `seed: 42` to the object inside `JSON.stringify`. A fixed seed makes repeated prompts give similar pictures.
 - **Write an Agent for another service.** The system prompt, the trigger and _Display Image_ stay the same for any image service. Only the request and the way the script finds the image in the answer change. The [OpenRouter Agent](/how-to-use-the-openrouter-image-generation-agent/) and the [Nano Banana Agent](/how-to-use-the-google-nano-banana-image-generation-agent/) are two more examples of the same pattern.
 
-Only one image Agent should be switched on at a time, because they all react to the same tag.
+Attach only one image Agent to a character at a time, because they all react to the same tag.
 
 ## Troubleshooting
 
 ### Why did I get two images?
 
-Either Layla's built-in image generation is still enabled, or another Agent that reacts to `<stable_diffusion_prompt>` is switched on. Select _No Image Generation_ in the Inference Settings and turn off other image Agents.
+Either Layla's built-in image generation is still enabled, or another Agent that reacts to `<stable_diffusion_prompt>` is attached to the character. Select _No Image Generation_ in the Inference Settings and in the character's own image generation setting, and detach other image Agents.
 
 ### The Agent says "Set API_KEY in the NanoGPT Image Generation (JS) agent."
 
@@ -583,7 +595,7 @@ Turn on **Test as output**, and make sure the test input contains both the openi
 
 ### The character never sends a picture
 
-Check that the Agent's switch is on, so its system prompt is added to the chat. Smaller local models sometimes forget the tag. Asking directly, for example "draw me a picture of…", usually works. If the character writes the tag but no picture appears, run the Agent's **Test** with the character's exact reply to see which step fails.
+Check that the Agent is selected in the character's **Agents** list, or, for the built-in Layla character, that its switch is on. Otherwise its system prompt is not added to the chat. Smaller local models sometimes forget the tag. Asking directly, for example "draw me a picture of…", usually works. If the character writes the tag but no picture appears, run the Agent's **Test** with the character's exact reply to see which step fails.
 
 ### A picture was refused or came back empty
 
@@ -629,7 +641,7 @@ Yes. SillyTavern has a built-in NanoGPT image source, and this Agent gives you a
 
 ### Can an AI chatbot send pictures on Android?
 
-Yes. With this Agent, a Layla character sends a picture whenever you ask for one, or after every message if you set it up that way. Layla can also send pictures without any cloud service, using Stable Diffusion models that run on your phone, as described in [How to enable image generation in Layla](/how-to-enable-image-generation-in-layla/).
+Yes. With this Agent, a Layla character sends a picture whenever you ask for one, or after every message if you set it up as described in [AI roleplay with image generation](/creating-an-image-generation-agent/). Layla can also send pictures without any cloud service, using Stable Diffusion models that run on your phone, as described in [How to enable image generation in Layla](/how-to-enable-image-generation-in-layla/).
 
 ### Do I need the Python Interpreter mini-app?
 
@@ -659,7 +671,7 @@ Layla is built as an offline AI assistant for Android, and its local models rema
   <div class="file-download-info">
     <span class="file-download-label">Agent file</span>
     <span class="file-download-name">nanogpt-generate-image.json</span>
-    <span class="file-download-hint">Use the <em>Import</em> button in the Agents mini-app to import it, then add your API key.</span>
+    <span class="file-download-hint">Use the <em>Import</em> button in the Agents mini-app to import it, add your API key, then attach it to your character.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-create-a-nanogpt-image-generation-agent-in-layla/nanogpt-generate-image.json" download="nanogpt-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
 </div>
