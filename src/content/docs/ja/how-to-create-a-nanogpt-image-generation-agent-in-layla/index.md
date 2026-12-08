@@ -5,6 +5,7 @@ category: Image generation
 order: 60
 keywords:
   - NanoGPT 画像生成
+  - Nano GPT 画像生成
   - NanoGPT 画像生成 API
   - NanoGPT 画像モデル
   - NanoGPT 画像生成 料金
@@ -16,6 +17,7 @@ keywords:
   - NanoGPT SillyTavern 画像生成
   - NanoGPT 無検閲 画像モデル
   - NanoGPT HiDream
+  - NanoGPT FLUX
   - HiDream API
   - FLUX API
   - SDXL API
@@ -26,18 +28,16 @@ keywords:
   - images/generations エンドポイント
   - 画像生成付きAIチャット
   - 画像を送れるAIチャットボット
-  - 画像生成付きAIロールプレイ
   - AIキャラクター画像ジェネレーター
   - Android向けAI画像ジェネレーター
   - 自分のAPIキーを使うAIチャット
   - ローカルLLMとクラウド画像生成
-  - AIエージェントの作り方
   - JavaScript AIエージェント
   - Layla Evalツール
   - Layla JavaScript Agent
   - Layla画像生成Agent
   - Layla Agents
-lastUpdated: 2026-11-22
+lastUpdated: 2026-12-08
 translationKey: how-to-create-a-nanogpt-image-generation-agent-in-layla
 ai_translated: true
 ---
@@ -157,7 +157,9 @@ https://api.nano-gpt.com/api/v1/images/models
 
 Layla内蔵の画像生成も、キャラクターの返信から同じ`<stable_diffusion_prompt>`タグを読み取ります。モデルが選択されたままだと、Laylaがそのタグから独自の画像を生成し、画像が2枚届きます。*No Image Generation*を選んでおけば、タグはAgentに任されます。[Laylaで画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)で、この設定の場所を確認できます。
 
-すでに[OpenRouter Agent](/ja/how-to-use-the-openrouter-image-generation-agent/)、[Nano Banana Agent](/ja/how-to-use-the-google-nano-banana-image-generation-agent/)、または`<stable_diffusion_prompt>`に反応する別のAgentを使っている場合は、同じ理由でそれをオフにしてください。
+推論設定のモデルはデフォルトにすぎません。カスタムキャラクターには独自の画像生成モデルを設定でき、その場合はそちらが使われます。チャットするキャラクターに独自のモデルが設定されている場合は、キャラクターエディターで**詳細**タブに移動し、**画像生成**をタップして、そこでも**No Image Generation**（画像生成なし）を選んでください。[キャラクターごとに画像生成を設定する](/ja/how-to-enable-image-generation-in-layla/#キャラクターごとに画像生成を設定する)で、この設定の場所を確認できます。
+
+すでに[OpenRouter Agent](/ja/how-to-use-the-openrouter-image-generation-agent/)、[Nano Banana Agent](/ja/how-to-use-the-google-nano-banana-image-generation-agent/)、または`<stable_diffusion_prompt>`に反応する別のAgentを使っている場合は、同じ理由で、[ステップ9](#ステップ9agentをキャラクターに関連付ける)で説明するように、そのAgentをキャラクターから外してください。
 
 ## ステップ2：新しいAgentを作成する
 
@@ -167,7 +169,7 @@ Layla内蔵の画像生成も、キャラクターの返信から同じ`<stable_
 2. コピーで**Edit**を選びます。*Edit Agent*画面が開き、Agentの詳細、トリガー、ツールの流れが表示されます。
 3. コピーにある既存のトリガーをそれぞれのゴミ箱アイコンで削除し、各ツールを**Remove tool**で削除して、空のAgentから始めます。
 
-作成手順を省きたい場合は、この記事のAgentファイルをダウンロードし、代わりに*Agent*ミニアプリ上部の**Import**ボタンを使ってください。そのあとは[ステップ7](#ステップ7apiキーを追加する)に進みます。インポートしたAgentはオフの状態で始まるため、カードのスイッチをオンにしてください。
+作成手順を省きたい場合は、この記事のAgentファイルをダウンロードし、代わりに*Agent*ミニアプリ上部の**Import**ボタンを使ってください。そのあとは[ステップ7](#ステップ7apiキーを追加する)に進みます。
 
 ## ステップ3：Agentに名前を付けてシステムプロンプトを追加する
 
@@ -290,7 +292,7 @@ Here is the lighthouse I told you about.
 {{input}}
 ```
 
-**Save changes**を選びます。Agentの一覧に戻ったら、Agentのカードのスイッチがオンになっていることを確認してください。
+**Save changes**を選びます。
 
 ## ステップ7：APIキーを追加する
 
@@ -321,7 +323,17 @@ Agentのカードで**Test**を選びます。テスト画面で次のように�
 
 テストでは画像はチャットに表示されません。テストに成功したら、実際の会話でAgentを試してください。
 
-## ステップ9：チャットで画像をリクエストする
+## ステップ9：Agentをキャラクターに関連付ける
+
+LaylaのAgentは、キャラクターごとに個別に関連付けます。
+
+1. キャラクターエディターで**詳細**タブに移動します。
+2. **エージェント**をタップして**エージェントを選択**を開き、NanoGPT Agentを選びます。
+3. **保存**をタップします。
+
+内蔵のLaylaキャラクターは有効なAgentをすべて使うため、Laylaの場合は代わりに、*Agent*ミニアプリでAgentのカードのスイッチをオンにします。インポートしたAgentはオフの状態で始まります。
+
+## ステップ10：チャットで画像をリクエストする
 
 チャットを開始し、画像をリクエストします。たとえば「夕暮れの崖の上の灯台を見せて」と送ります。キャラクターがメッセージの最後に画像プロンプトを付けて返信し、Agentが実行され、数秒後に画像がチャットに表示されます。
 
@@ -331,7 +343,7 @@ Agentのカードで**Test**を選びます。テスト画面で次のように�
 
 ### 1. システムプロンプト
 
-Agentのシステムプロンプトは、Agentが有効な間、Agentが実行されるかどうかに関係なく、毎ターン、キャラクターのシステムプロンプトに追加されます。プロンプトがモデルに届く前に、Laylaは`{{char}}`をキャラクターの名前に、`{{user}}`をあなたの名前に置き換えます。
+Agentのシステムプロンプトは、Agentがそのキャラクターに関連付けられている間、Agentが実行されるかどうかに関係なく、毎ターン、キャラクターのシステムプロンプトに追加されます。プロンプトがモデルに届く前に、Laylaは`{{char}}`をキャラクターの名前に、`{{user}}`をあなたの名前に置き換えます。
 
 プロンプトの各部分には役割があります。
 
@@ -553,19 +565,19 @@ return filename;
 次の変更は、どれも同じAgentから始められます。
 
 - **別のモデルを使う。** `MODEL`を別のモデルの`id`に、`SIZE`をそのモデルのサイズの1つに変更し、もう一度Agentをテストします。アニメキャラクターには、写真向けのモデルよりも、`wai-illustrious-sdxl`などのアニメ系SDXLモデルのほうが合うことが多いです。
-- **スマートフォンの画面に合う縦長の画像にする。** `SIZE`を、使うモデルの一覧にある縦向きのサイズに設定します。HiDreamなら`768x1360`、HiDream-I1 Fastなら`1088x1920`などです。
-- **メッセージごとに画像を生成する。** [画像生成Agentを作成する方法](/ja/creating-an-image-generation-agent/)のように、システムプロンプトの最初の段落を、すべての返信の最後に現在のシーンの画像プロンプトを付ける指示に置き換えます。AIロールプレイやストーリーに向いていますが、すべての返信に画像1枚分の料金がかかります。`hidream-i1-fast`のような低価格のモデルなら費用を抑えられます。
+- **スマートフォンの画面に合う縦長の画像にする。** `SIZE`を、使うモデルの一覧にある縦向きのサイズに設定します。HiDreamなら`768x1360`、HiDream-I1 Fastなら`1080x1920`などです。
+- **メッセージごとに画像を生成する。** [画像生成付きAIロールプレイ](/ja/creating-an-image-generation-agent/)のように、システムプロンプトの最初の段落を、すべての返信の最後に現在のシーンの画像プロンプトを付ける指示に置き換えます。AIロールプレイやストーリーに向いていますが、すべての返信に画像1枚分の料金がかかります。`hidream-i1-fast`のような低価格のモデルなら費用を抑えられます。
 - **AIキャラクターの画像を一貫させる。** キャラクターの*シナリオ*に、次のような指示を追加します。「`<stable_diffusion_prompt>`を書くときは、自分自身を20代後半の女性、短い赤い髪、緑の瞳、そばかすとして描写すること。」モデルがすべてのプロンプトで同じ外見を繰り返すようになります。同じ指示に「水彩イラスト」のような固定の画風を加えるのも効果があります。どの画像でも同じ顔にするには、[参照画像で一貫したAIキャラクター画像を作る](/ja/how-to-create-a-nanogpt-reference-image-agent-in-layla/)のように、代わりに参照画像を使ってください。
 - **生成設定を追加する。** 対応しているモデルでは、`JSON.stringify`の中のオブジェクトに`seed: 42`などのフィールドを追加します。シードを固定すると、同じプロンプトを繰り返したときに似た画像になります。
 - **別のサービス向けのAgentを書く。** システムプロンプト、トリガー、*Display Image*は、どの画像サービスでも変わりません。変わるのは、リクエストと、スクリプトが応答から画像を見つける方法だけです。[OpenRouter Agent](/ja/how-to-use-the-openrouter-image-generation-agent/)と[Nano Banana Agent](/ja/how-to-use-the-google-nano-banana-image-generation-agent/)も、同じパターンの例です。
 
-画像Agentはどれも同じタグに反応するため、オンにするのは一度に1つだけにしてください。
+画像Agentはどれも同じタグに反応するため、1つのキャラクターに関連付ける画像Agentは一度に1つだけにしてください。
 
 ## トラブルシューティング
 
 ### 画像が2枚届いたのはなぜですか？
 
-Layla内蔵の画像生成がまだ有効になっているか、`<stable_diffusion_prompt>`に反応する別のAgentがオンになっています。推論設定で*No Image Generation*を選び、他の画像Agentをオフにしてください。
+Layla内蔵の画像生成がまだ有効になっているか、`<stable_diffusion_prompt>`に反応する別のAgentがキャラクターに関連付けられています。推論設定とキャラクター自身の画像生成設定で*No Image Generation*を選び、他の画像Agentをキャラクターから外してください。
 
 ### Agentに「Set API_KEY in the NanoGPT Image Generation (JS) agent.」と表示されます
 
@@ -585,7 +597,7 @@ NanoGPTがリクエストを拒否すると、Agentは「nano-gpt returned HTTP�
 
 ### キャラクターが画像を送ってこない
 
-Agentのスイッチがオンになっていて、システムプロンプトがチャットに追加されていることを確認してください。小さなローカルモデルは、タグを忘れることがあります。「…の絵を描いて」のように直接頼むと、たいていうまくいきます。キャラクターがタグを書いているのに画像が表示されない場合は、キャラクターの返信をそのまま使ってAgentの**Test**を実行し、どのステップで失敗しているかを確認してください。
+キャラクターの**エージェント**一覧でAgentが選択されていること、内蔵のLaylaキャラクターの場合はAgentのスイッチがオンになっていることを確認してください。そうでないと、システムプロンプトがチャットに追加されません。小さなローカルモデルは、タグを忘れることがあります。「…の絵を描いて」のように直接頼むと、たいていうまくいきます。キャラクターがタグを書いているのに画像が表示されない場合は、キャラクターの返信をそのまま使ってAgentの**Test**を実行し、どのステップで失敗しているかを確認してください。
 
 ### 画像が拒否された、または空で返ってきた
 
@@ -631,7 +643,7 @@ NanoGPTはWebサイトとAPIです。LaylaはNanoGPTと連携できるAndroidア
 
 ### AndroidでAIチャットボットに画像を送らせることはできますか？
 
-はい。このAgentを使うと、Laylaのキャラクターは、頼んだときに、または設定すればメッセージごとに画像を送ります。[Laylaで画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)で説明しているように、スマートフォン上で動くStable Diffusionモデルを使えば、クラウドサービスなしでも画像を送れます。
+はい。このAgentを使うと、Laylaのキャラクターは、頼んだときに、または[画像生成付きAIロールプレイ](/ja/creating-an-image-generation-agent/)の説明に従って設定すればメッセージごとに画像を送ります。[Laylaで画像生成を有効にする方法](/ja/how-to-enable-image-generation-in-layla/)で説明しているように、スマートフォン上で動くStable Diffusionモデルを使えば、クラウドサービスなしでも画像を送れます。
 
 ### Pythonインタープリターミニアプリは必要ですか？
 
@@ -661,7 +673,7 @@ LaylaはAndroid向けのオフラインAIアシスタントとして作られて
   <div class="file-download-info">
     <span class="file-download-label">Agentファイル</span>
     <span class="file-download-name">nanogpt-generate-image.json</span>
-    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートし、APIキーを追加してください。</span>
+    <span class="file-download-hint">Agentミニアプリの<em>Import</em>ボタンでインポートし、APIキーを追加してから、キャラクターに関連付けてください。</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-create-a-nanogpt-image-generation-agent-in-layla/nanogpt-generate-image.json" download="nanogpt-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>ダウンロード</a>
 </div>
