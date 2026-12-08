@@ -34,7 +34,7 @@ The first part of this article sets the Agent up step by step. The second part e
   <div class="file-download-info">
     <span class="file-download-label">Agent file</span>
     <span class="file-download-name">generate-image-agent.json</span>
-    <span class="file-download-hint">You will still need an image generation model and the character instruction described below.</span>
+    <span class="file-download-hint">The file includes the system prompt, trigger and grammar. You will still need an image generation model for your character.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/creating-an-image-generation-agent/generate-image-agent.json" download="generate-image-agent.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
 </div>
@@ -49,7 +49,8 @@ Here is the Agent in a chat. The character's reply describes a mountain path, an
 - **The picture follows the conversation.** The character writes the image prompt from what has just happened, so the image matches the reply it belongs to. You do not have to ask for it or describe the scene yourself.
 - **It can run fully offline.** Pair a local chat model with an on-device image model, and no message or picture leaves your phone. There is no per-image charge for images generated on your device.
 - **It works with any image model Layla supports.** The Agent only produces the prompt, so you can use any Stable Diffusion, SDXL, FLUX or other model from [How to enable offline AI image generation in Layla](/how-to-enable-image-generation-in-layla/), or a Layla Cloud model.
-- **It is small.** The Agent has one trigger and one tool, with no code to maintain.
+- **It is small.** The Agent has a system prompt, one trigger and one tool, with no code to maintain.
+- **It works with any character.** The instruction lives in the Agent, so attaching the Agent is enough. You do not have to edit each character's description.
 
 ## How the image generation Agent works
 
@@ -63,17 +64,17 @@ You send a message
   -> Layla's image generation turns the tag into a picture
 ```
 
-1. **An instruction in the character's _Scenario_** tells the language model to finish each message with a description of the scene inside `<stable_diffusion_prompt></stable_diffusion_prompt>` tags. This decides what goes into the prompt.
-2. **The Agent** runs on every message you send. Its only tool, _Structure Output_, attaches a grammar to the character's next reply. The grammar forces the reply into the shape the instruction asks for: one paragraph of text, a blank line, then the tag. This makes sure the tag is always there and always well formed.
+1. **The Agent's system prompt** tells the language model to finish each reply with a description of the scene inside `<stable_diffusion_prompt></stable_diffusion_prompt>` tags, and what that description should contain. Layla adds it to the system prompt of every character the Agent is attached to.
+2. **The Agent's trigger** runs on every message you send. Its only tool, _Structure Output_, attaches a grammar to the character's next reply. The grammar forces the reply into the shape the system prompt asks for: one paragraph of text, a blank line, then the tag. This makes sure the tag is always there and always well formed.
 3. **Layla's built-in image generation** watches every reply for a `<stable_diffusion_prompt>` tag. When it finds one, it generates the image with the character's image model and attaches it to the message.
 
-The instruction and the grammar back each other up. The instruction explains the task in words, which every model understands. The grammar enforces the format, but only on models that support grammars, as explained in [Which chat models the grammar works with](#which-chat-models-the-grammar-works-with).
+The system prompt and the grammar back each other up. The system prompt explains the task in words, which every model understands. The grammar enforces the format, but only on models that support grammars, as explained in [Which chat models the grammar works with](#which-chat-models-the-grammar-works-with).
 
 ## What you need
 
 - The _Agents_ mini-app. If you have not used Agents before, read [How to enable Agents, Functions, and Tool-calling in Layla](/how-to-enable-agents-functions-and-tool-calling-in-layla/) first.
 - An image generation model, either downloaded in the Local Dream mini-app or from Layla Cloud.
-- A custom character you can edit. [How to create custom characters](/how-do-i-create-custom-characters/) covers the character editor.
+- A character you can edit. You only change its image model and its Agents list, not its description. [How to create custom characters](/how-do-i-create-custom-characters/) covers the character editor.
 - Ideally, a local GGUF chat model, so the grammar is enforced.
 
 ## Step 1: Choose an image generation model
@@ -95,11 +96,33 @@ Open the _Agents_ mini-app. The quickest way to start a new Agent is to copy an 
 1. On any Agent's card, select **More**, then **Duplicate**.
 2. On the copy, select **Edit**. The _Edit Agent_ screen opens with the Agent's details, its triggers and its tool flow.
 3. Remove the copy's existing triggers with the trash icon on each one, and remove each of its tools with **Remove tool**, so you start with an empty Agent.
-4. Fill in the **Name**, such as `Generate image for each scene`, and a **Description** for your own reference. Leave **System Prompt** empty.
+4. Fill in the **Name**, such as `Generate image for each scene`, and a **Description** for your own reference.
 
-If you would rather skip the building steps, download the Agent file from this article and use the **Import** button at the top of the _Agents_ mini-app instead. Then continue at [Step 5](#step-5-add-the-image-prompt-instruction-to-your-character). An imported Agent starts switched off, so turn on the switch on its card.
+If you would rather skip the building steps, download the Agent file from this article and use the **Import** button at the top of the _Agents_ mini-app instead. Then continue at [Step 6](#step-6-attach-the-agent-to-your-character). An imported Agent starts switched off, so turn on the switch on its card.
 
-## Step 3: Add the trigger
+## Step 3: Write the system prompt
+
+The **System Prompt** field holds the instruction that tells the character to write the image prompt. Layla adds it to the end of the system prompt of every character the Agent is attached to, so you write it once and it works with any character. Paste this into the field:
+
+```text
+End every reply with an image prompt that describes the current scene. After your reply, leave a blank line and write one tag:
+
+<stable_diffusion_prompt>image prompt</stable_diffusion_prompt>
+
+Write the image prompt in English on one line, as comma-separated keywords, under 50 words. Describe only what can be seen at this moment: the characters in the scene, their appearance, pose, expression and clothing, the setting, the lighting, the camera framing and the art style. Write your reply itself as one paragraph, and write nothing after the closing tag.
+```
+
+Each part of it has a reason:
+
+- **The tag and the blank line** describe exactly the shape that the grammar in [Step 5](#step-5-add-the-structure-output-tool) enforces. A model that is told the same format the grammar expects writes it naturally, instead of being forced into it mid-sentence.
+- **English, comma-separated keywords** suit Stable Diffusion 1.5 and SDXL models, which were trained on English captions and respond best to short keyword lists.
+- **One line, one paragraph and nothing after the tag** match the grammar, which does not allow line breaks inside the reply or the prompt, and ends the reply at the closing tag.
+- **Under 50 words** keeps the prompt inside what the image model reads. The text encoder of Stable Diffusion 1.5 and SDXL reads at most 77 tokens, which is about 50 keywords with their commas, and may ignore the rest.
+- **Only what can be seen** keeps thoughts, sounds and dialogue out of the prompt, since the image model cannot draw them.
+
+The system prompt also matters on models that ignore the grammar, described in [Which chat models the grammar works with](#which-chat-models-the-grammar-works-with). There it is the only thing that makes the character add the tag.
+
+## Step 4: Add the trigger
 
 Under _Triggers_, add a trigger and choose **Regex** from the list of trigger types. Configure it like this:
 
@@ -114,7 +137,7 @@ Under _Triggers_, add a trigger and choose **Regex** from the list of trigger ty
 
 In a regular expression, `.` matches any single character. Every message that contains at least one character matches it, so the Agent runs on every message you send.
 
-## Step 4: Add the Structure Output tool
+## Step 5: Add the Structure Output tool
 
 Under _Tools flow_, select **Add tool** and choose **Structure Output**. Leave _Input mode_ on **Fixed inputs**, and paste this into the `grammar` field:
 
@@ -130,33 +153,15 @@ _Fixed inputs_ means the grammar is used exactly as written. The other mode, _AI
 
 Select **Save changes**. Back in the Agent list, make sure the switch on the Agent's card is on.
 
-## Step 5: Add the image prompt instruction to your character
-
-Open your character in the character editor. On the **Core Info** tab, add this sentence to the **Scenario** section:
-
-```text
-At the end of each message, write a description of the scene using keywords enclosed in <stable_diffusion_prompt></stable_diffusion_prompt> tags
-```
-
-![The Scenario section of the Create Character screen, containing the instruction to describe the scene in stable_diffusion_prompt tags.](./character-scenario-instructions.jpg)
-
-You can change what the prompt describes. To get pictures of your character instead of the scenery, ask for the character's appearance as well, for example:
-
-```text
-At the end of each message, describe what you look like right now, your pose, your clothing and your surroundings, using comma-separated keywords enclosed in <stable_diffusion_prompt></stable_diffusion_prompt> tags
-```
-
-Comma-separated keywords suit Stable Diffusion 1.5 and SDXL models. Newer models such as FLUX and Z-Image follow full sentences better, so for those you can ask for "a short description in plain sentences" instead.
-
 ## Step 6: Attach the Agent to your character
 
-Agents in Layla are attached to each character separately:
+Agents in Layla are attached to each character separately, and the system prompt only reaches the characters the Agent is attached to:
 
 1. In the character editor, go to the **Advanced** tab.
 2. Tap **Agents** to open **Select Agents**, and select the image generation Agent.
 3. Tap **Save**.
 
-The built-in Layla character uses every enabled Agent, so for Layla the switch on the Agent's card is enough.
+The built-in Layla character uses every enabled Agent, so for Layla the switch on the Agent's card is enough. This also means Layla gets the system prompt and a picture after every reply while the Agent is switched on. Switch it off when you want to chat with Layla without images.
 
 ## Step 7: Chat
 
@@ -184,7 +189,7 @@ The trail climbs past a waterfall, and the mist cools your face as we stop to lo
 <stable_diffusion_prompt>mountain trail, waterfall, mist, green valley, morning light, two hikers, wide shot</stable_diffusion_prompt>
 ```
 
-The grammar decides the format, not the content. What goes inside the tag comes from the instruction in the character's _Scenario_, which is why both are needed.
+The grammar decides the format, not the content. What goes inside the tag comes from the Agent's system prompt, which is why both are needed.
 
 A side effect of `fragment` is that the reply itself cannot contain line breaks, so every reply is a single paragraph. [Customise the Agent](#customise-the-agent) has a version of the grammar that allows several paragraphs.
 
@@ -192,13 +197,13 @@ A side effect of `fragment` is that the reply itself cannot contain line breaks,
 
 Layla enforces grammars only for local GGUF models, which run on llama.cpp. Even then, the grammar is dropped from a request that carries tools, which happens when the character also has an Agent that the model can call as a tool.
 
-| Chat model                                       | Grammar enforced | What happens                                                            |
-| ------------------------------------------------ | ---------------- | ----------------------------------------------------------------------- |
-| Local GGUF model                                 | Yes              | Every reply ends with the tag.                                          |
-| Local GGUF model, with tool-calling Agents       | No               | The model follows the _Scenario_ instruction, and usually adds the tag. |
-| Layla Cloud, an online API, or a LiteRT-LM model | No               | The model follows the _Scenario_ instruction, and usually adds the tag. |
+| Chat model                                       | Grammar enforced | What happens                                                           |
+| ------------------------------------------------ | ---------------- | ---------------------------------------------------------------------- |
+| Local GGUF model                                 | Yes              | Every reply ends with the tag.                                         |
+| Local GGUF model, with tool-calling Agents       | No               | The model follows the Agent's system prompt, and usually adds the tag. |
+| Layla Cloud, an online API, or a LiteRT-LM model | No               | The model follows the Agent's system prompt, and usually adds the tag. |
 
-Without the grammar, most capable models still add the tag because the instruction asks for it, but a small model may forget it from time to time. When a reply has no tag, Layla generates no image for that message.
+Without the grammar, most capable models still add the tag because the system prompt asks for it, but a small model may forget it from time to time. When a reply has no tag, Layla generates no image for that message.
 
 ## Keep image generation fast
 
@@ -211,7 +216,7 @@ Layla unloads the chat model while it generates an image, to free memory for the
 
 ## Customise the Agent
 
-- **Allow several paragraphs.** Replace the grammar with this version. The reply can contain line breaks, but not the `<` character, and the image prompt must stay on one line:
+- **Allow several paragraphs.** Replace the grammar with this version, and remove "Write your reply itself as one paragraph" from the system prompt. The reply can contain line breaks, but not the `<` character, and the image prompt must stay on one line:
 
   ```text
   root ::= reply "\n\n<stable_diffusion_prompt>" prompt "</stable_diffusion_prompt>"
@@ -221,10 +226,11 @@ Layla unloads the chat model while it generates an image, to free memory for the
   prompt ::= [^<\r\n]+
   ```
 
-- **Keep the character's appearance consistent.** A language model writes each prompt from scratch, so a character can look different from one image to the next. Describe the character's fixed features in the _Scenario_ instruction, such as "always begin the prompt with: a woman in her late twenties, short red hair, green eyes, freckles". In the **Advanced** tab you can also turn on **Generate Images based on your character's profile image**, which starts every image from the profile picture, on models that support image-to-image.
-- **Fix the art style.** Add a style to the instruction, for example "watercolor illustration" or "35mm film photograph, natural light", so every picture matches.
-- **Keep the instruction with the Agent.** Instead of the character's _Scenario_, you can put the instruction in the Agent's **System Prompt**. It is then added to every character the Agent is attached to, so you only write it once.
-- **Only some messages.** To get a picture only when you ask for one, replace the `.` trigger with a regular expression that matches words you use, such as `/picture|photo|show me/i`. The grammar then applies only to those messages. Remove the "At the end of each message" instruction as well, or the character will still add the tag to every reply.
+- **Keep the character's appearance consistent.** A language model writes each prompt from scratch, so a character can look different from one image to the next. Describe the character's fixed features in the character's **Scenario** on the **Core Info** tab, such as "Always begin the image prompt with: a woman in her late twenties, short red hair, green eyes, freckles". The Agent's system prompt applies to every character, so features that belong to one character go in that character, not in the Agent. In the **Advanced** tab you can also turn on **Generate Images based on your character's profile image**, which starts every image from the profile picture, on models that support image-to-image.
+- **Fix the art style.** In the system prompt, replace "and the art style" with a fixed style, for example "and always end with: watercolor illustration, soft colors", so every picture matches. To give each character its own style, put the style in the character's **Scenario** instead.
+- **Write sentences for newer image models.** FLUX and Z-Image follow full sentences better than keyword lists. For those, replace "as comma-separated keywords, under 50 words" with "as two or three plain sentences".
+- **Focus on the character instead of the scenery.** In the system prompt, replace the sentence that begins "Describe only what can be seen" with something like "Describe what {{char}} looks like right now: pose, expression, clothing and surroundings." Layla replaces `{{char}}` with the character's name.
+- **Only some messages.** To get a picture only when you ask for one, replace the `.` trigger with a regular expression that matches words you use, such as `/picture|photo|show me/i`. The grammar then applies only to those messages, but the system prompt is still sent with every message. Change its first sentence to "When {{user}} asks for a picture, end your reply with an image prompt that describes the scene.", or the character will still add the tag to every reply.
 - **Use a cloud image Agent instead.** The [NanoGPT](/how-to-create-a-nanogpt-image-generation-agent-in-layla/), [OpenRouter](/how-to-use-the-openrouter-image-generation-agent/) and [Nano Banana](/how-to-use-the-google-nano-banana-image-generation-agent/) Agents read the same `<stable_diffusion_prompt>` tag and send it to an online image service. Attach one of them together with this Agent, and set the image model to **No Image Generation**, so you do not receive two images. Each picture is then paid for from that service's balance.
 
 ## Troubleshooting
@@ -235,7 +241,7 @@ Check that the character has an image generation model, or that a default is set
 
 ### The reply has no image prompt tag
 
-Either the Agent did not run, or the grammar was not enforced. Check that the Agent's switch is on and that it is selected in the character's **Agents** list. If you chat with a cloud model, a LiteRT-LM model, or a local model with tool-calling Agents attached, the grammar is not applied, so the tag depends on the instruction alone. Make the instruction more prominent, or move it to the Agent's **System Prompt**.
+Either the Agent did not run, or the grammar was not enforced. Check that the Agent's switch is on and that it is selected in the character's **Agents** list. If you chat with a cloud model, a LiteRT-LM model, or a local model with tool-calling Agents attached, the grammar is not applied, so the tag depends on the system prompt alone. Check that the Agent's **System Prompt** field contains the text from [Step 3](#step-3-write-the-system-prompt). If you built the Agent from an earlier version of this guide, the field is empty and the instruction is in the character's **Scenario** instead. Paste the system prompt into the Agent, and you can then remove the old instruction from the character.
 
 ### Every reply is one paragraph
 
@@ -253,7 +259,7 @@ Layla reloads the chat model after every image. See [Keep image generation fast]
 
 ### How do I make my AI character send a picture with every message?
 
-Give the character an image generation model, add an instruction to its _Scenario_ that asks for a scene description in `<stable_diffusion_prompt>` tags at the end of each message, and attach this Agent. The Agent makes sure every reply ends with the tag, and Layla generates an image from it.
+Give the character an image generation model and attach this Agent. The Agent's system prompt asks the character to end each reply with a scene description in `<stable_diffusion_prompt>` tags, its grammar makes sure the tag is there, and Layla generates an image from it.
 
 ### Does AI roleplay with image generation work offline?
 
@@ -261,7 +267,7 @@ Yes. With a local GGUF chat model and an image model downloaded in Local Dream, 
 
 ### Does it work with Layla Cloud or an online API model?
 
-Yes, but the grammar is not enforced for those models, so the tag depends on the model following the _Scenario_ instruction. Most capable models do.
+Yes, but the grammar is not enforced for those models, so the tag depends on the model following the Agent's system prompt. Most capable models do.
 
 ### Does it cost anything?
 
@@ -285,7 +291,7 @@ Yes. _Structure Output_ accepts any GBNF grammar, so the same method can force o
 
 ## Conclusion
 
-The image generation Agent is one trigger and one grammar. The instruction in the character's _Scenario_ asks for a description of the scene, the grammar makes sure every reply ends with it in a `<stable_diffusion_prompt>` tag, and Layla's image generation turns it into a picture. With a local chat model and an on-device image model, that gives you AI roleplay with an image of every scene, generated entirely on your Android phone.
+The image generation Agent is a system prompt, one trigger and one grammar. The system prompt asks every attached character for a description of the scene, the grammar makes sure every reply ends with it in a `<stable_diffusion_prompt>` tag, and Layla's image generation turns it into a picture. With a local chat model and an on-device image model, that gives you AI roleplay with an image of every scene, generated entirely on your Android phone.
 
 ## Download the Agent
 

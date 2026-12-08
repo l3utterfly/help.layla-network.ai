@@ -36,7 +36,7 @@ La prima parte di questo articolo configura l'Agente passo dopo passo. La second
   <div class="file-download-info">
     <span class="file-download-label">File dell&#x27;Agente</span>
     <span class="file-download-name">generate-image-agent.json</span>
-    <span class="file-download-hint">Ti serviranno comunque un modello di generazione di immagini e l'istruzione per il personaggio descritta più avanti.</span>
+    <span class="file-download-hint">Il file include il prompt di sistema, l'attivatore e la grammatica. Ti servirà comunque un modello di generazione di immagini per il tuo personaggio.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/creating-an-image-generation-agent/generate-image-agent.json" download="generate-image-agent.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Scarica</a>
 </div>
@@ -51,7 +51,8 @@ Ecco l'Agente in una chat. La risposta del personaggio descrive un sentiero di m
 - **L'immagine segue la conversazione.** Il personaggio scrive il prompt dell'immagine a partire da ciò che è appena successo, quindi l'immagine corrisponde alla risposta a cui appartiene. Non devi chiederla né descrivere tu la scena.
 - **Può funzionare completamente offline.** Abbina un modello di chat locale a un modello di immagini sul dispositivo, e nessun messaggio né immagine lascia il tuo telefono. Le immagini generate sul tuo dispositivo non hanno alcun costo per immagine.
 - **Funziona con qualsiasi modello di immagini supportato da Layla.** L'Agente produce solo il prompt, quindi puoi usare qualsiasi modello Stable Diffusion, SDXL, FLUX o altro tra quelli di [Attivare la generazione di immagini IA offline in Layla](/it/how-to-enable-image-generation-in-layla/), oppure un modello Layla Cloud.
-- **È piccolo.** L'Agente ha un attivatore e uno strumento, senza codice da mantenere.
+- **È piccolo.** L'Agente ha un prompt di sistema, un attivatore e uno strumento, senza codice da mantenere.
+- **Funziona con qualsiasi personaggio.** L'istruzione si trova nell'Agente, quindi basta collegare l'Agente. Non devi modificare la descrizione di ogni personaggio.
 
 ## Come funziona l'Agente per la generazione di immagini
 
@@ -65,17 +66,17 @@ Invii un messaggio
   -> la generazione di immagini di Layla trasforma il tag in un'immagine
 ```
 
-1. **Un'istruzione nello _Scenario_ del personaggio** dice al modello linguistico di terminare ogni messaggio con una descrizione della scena tra i tag `<stable_diffusion_prompt></stable_diffusion_prompt>`. Questo decide cosa entra nel prompt.
-2. **L'Agente** viene eseguito a ogni messaggio che invii. Il suo unico strumento, _Structure Output_, associa una grammatica alla risposta successiva del personaggio. La grammatica costringe la risposta nella forma richiesta dall'istruzione: un paragrafo di testo, una riga vuota, poi il tag. In questo modo il tag è sempre presente e sempre ben formato.
+1. **Il prompt di sistema dell'Agente** dice al modello linguistico di terminare ogni risposta con una descrizione della scena tra i tag `<stable_diffusion_prompt></stable_diffusion_prompt>`, e che cosa deve contenere quella descrizione. Layla lo aggiunge al prompt di sistema di ogni personaggio a cui l'Agente è collegato.
+2. **L'attivatore dell'Agente** viene eseguito a ogni messaggio che invii. Il suo unico strumento, _Structure Output_, associa una grammatica alla risposta successiva del personaggio. La grammatica costringe la risposta nella forma richiesta dal prompt di sistema: un paragrafo di testo, una riga vuota, poi il tag. In questo modo il tag è sempre presente e sempre ben formato.
 3. **La generazione di immagini integrata di Layla** controlla ogni risposta alla ricerca di un tag `<stable_diffusion_prompt>`. Quando ne trova uno, genera l'immagine con il modello di immagini del personaggio e la allega al messaggio.
 
-L'istruzione e la grammatica si sostengono a vicenda. L'istruzione spiega il compito a parole, cosa che ogni modello capisce. La grammatica impone il formato, ma solo sui modelli che supportano le grammatiche, come spiegato in [Con quali modelli di chat funziona la grammatica](#con-quali-modelli-di-chat-funziona-la-grammatica).
+Il prompt di sistema e la grammatica si sostengono a vicenda. Il prompt di sistema spiega il compito a parole, cosa che ogni modello capisce. La grammatica impone il formato, ma solo sui modelli che supportano le grammatiche, come spiegato in [Con quali modelli di chat funziona la grammatica](#con-quali-modelli-di-chat-funziona-la-grammatica).
 
 ## Cosa ti serve
 
 - La mini-app _Agenti_. Se non hai mai usato gli Agenti, leggi prima [Come attivare Agenti, funzioni e chiamate agli strumenti in Layla](/it/how-to-enable-agents-functions-and-tool-calling-in-layla/).
 - Un modello di generazione di immagini, scaricato nella mini-app Local Dream oppure da Layla Cloud.
-- Un personaggio personalizzato che puoi modificare. [Come creare un personaggio IA personalizzato in Layla](/it/how-do-i-create-custom-characters/) spiega l'editor dei personaggi.
+- Un personaggio che puoi modificare. Cambi solo il suo modello di immagini e il suo elenco di Agenti, non la sua descrizione. [Come creare un personaggio IA personalizzato in Layla](/it/how-do-i-create-custom-characters/) spiega l'editor dei personaggi.
 - Idealmente, un modello di chat GGUF locale, così la grammatica viene applicata.
 
 ## Passaggio 1: scegliere un modello di generazione di immagini
@@ -97,11 +98,33 @@ Apri la mini-app _Agenti_. Il modo più rapido per iniziare un nuovo Agente è c
 1. Sulla scheda di un Agente qualsiasi, seleziona **More**, poi **Duplicate**.
 2. Sulla copia, seleziona **Edit**. Si apre la schermata _Edit Agent_ con i dettagli dell'Agente, i suoi attivatori e il suo flusso di strumenti.
 3. Rimuovi gli attivatori esistenti della copia con l'icona del cestino su ciascuno, e rimuovi ciascuno dei suoi strumenti con **Remove tool**, così parti da un Agente vuoto.
-4. Compila il campo **Name**, ad esempio `Generate image for each scene`, e una **Description** per tuo riferimento. Lascia vuoto **System Prompt**.
+4. Compila il campo **Name**, ad esempio `Generate image for each scene`, e una **Description** per tuo riferimento.
 
-Se preferisci saltare i passaggi di costruzione, scarica il file dell'Agente da questo articolo e usa invece il pulsante **Import** in alto nella mini-app _Agenti_. Poi prosegui dal [Passaggio 5](#passaggio-5-aggiungere-al-personaggio-listruzione-per-il-prompt-dellimmagine). Un Agente importato parte disattivato, quindi attiva l'interruttore sulla sua scheda.
+Se preferisci saltare i passaggi di costruzione, scarica il file dell'Agente da questo articolo e usa invece il pulsante **Import** in alto nella mini-app _Agenti_. Poi prosegui dal [Passaggio 6](#passaggio-6-collegare-lagente-al-personaggio). Un Agente importato parte disattivato, quindi attiva l'interruttore sulla sua scheda.
 
-## Passaggio 3: aggiungere l'attivatore
+## Passaggio 3: scrivere il prompt di sistema
+
+Il campo **System Prompt** contiene l'istruzione che dice al personaggio di scrivere il prompt dell'immagine. Layla la aggiunge alla fine del prompt di sistema di ogni personaggio a cui l'Agente è collegato, quindi la scrivi una volta sola e funziona con qualsiasi personaggio. Incolla questo testo nel campo:
+
+```text
+End every reply with an image prompt that describes the current scene. After your reply, leave a blank line and write one tag:
+
+<stable_diffusion_prompt>image prompt</stable_diffusion_prompt>
+
+Write the image prompt in English on one line, as comma-separated keywords, under 50 words. Describe only what can be seen at this moment: the characters in the scene, their appearance, pose, expression and clothing, the setting, the lighting, the camera framing and the art style. Write your reply itself as one paragraph, and write nothing after the closing tag.
+```
+
+Ogni parte ha un motivo:
+
+- **Il tag e la riga vuota** descrivono esattamente la forma che la grammatica del [Passaggio 5](#passaggio-5-aggiungere-lo-strumento-structure-output) impone. Un modello a cui viene indicato lo stesso formato che la grammatica si aspetta lo scrive in modo naturale, invece di esservi costretto a metà frase.
+- **Parole chiave in inglese separate da virgole** sono adatte ai modelli Stable Diffusion 1.5 e SDXL, che sono stati addestrati su didascalie in inglese e rispondono meglio a brevi elenchi di parole chiave.
+- **Una sola riga, un solo paragrafo e niente dopo il tag** corrispondono alla grammatica, che non consente interruzioni di riga nella risposta né nel prompt, e termina la risposta al tag di chiusura.
+- **Meno di 50 parole** mantiene il prompt entro ciò che il modello di immagini legge. Il codificatore di testo di Stable Diffusion 1.5 e SDXL legge al massimo 77 token, cioè circa 50 parole chiave con le loro virgole, e può ignorare il resto.
+- **Solo ciò che si può vedere** tiene fuori dal prompt pensieri, suoni e dialoghi, perché il modello di immagini non può disegnarli.
+
+Il prompt di sistema conta anche sui modelli che ignorano la grammatica, descritti in [Con quali modelli di chat funziona la grammatica](#con-quali-modelli-di-chat-funziona-la-grammatica). Lì è l'unica cosa che fa aggiungere il tag al personaggio.
+
+## Passaggio 4: aggiungere l'attivatore
 
 Sotto _Triggers_, aggiungi un attivatore e scegli **Regex** dall'elenco dei tipi di attivatore. Configuralo così:
 
@@ -116,7 +139,7 @@ Sotto _Triggers_, aggiungi un attivatore e scegli **Regex** dall'elenco dei tipi
 
 In un'espressione regolare, `.` corrisponde a un qualsiasi carattere singolo. Ogni messaggio che contiene almeno un carattere vi corrisponde, quindi l'Agente viene eseguito a ogni messaggio che invii.
 
-## Passaggio 4: aggiungere lo strumento Structure Output
+## Passaggio 5: aggiungere lo strumento Structure Output
 
 Sotto _Tools flow_, seleziona **Add tool** e scegli **Structure Output**. Lascia _Input mode_ su **Fixed inputs** e incolla questo testo nel campo `grammar`:
 
@@ -132,33 +155,15 @@ _Fixed inputs_ significa che la grammatica viene usata esattamente come è scrit
 
 Seleziona **Save changes**. Tornato all'elenco degli Agenti, assicurati che l'interruttore sulla scheda dell'Agente sia attivo.
 
-## Passaggio 5: aggiungere al personaggio l'istruzione per il prompt dell'immagine
-
-Apri il tuo personaggio nell'editor dei personaggi. Nella scheda **Core Info**, aggiungi questa frase alla sezione **Scenario**:
-
-```text
-At the end of each message, write a description of the scene using keywords enclosed in <stable_diffusion_prompt></stable_diffusion_prompt> tags
-```
-
-![La sezione Scenario della schermata Create Character, con l'istruzione di descrivere la scena tra i tag stable_diffusion_prompt.](./character-scenario-instructions.jpg)
-
-Puoi cambiare ciò che il prompt descrive. Per ottenere immagini del tuo personaggio invece del paesaggio, chiedi anche l'aspetto del personaggio, ad esempio:
-
-```text
-At the end of each message, describe what you look like right now, your pose, your clothing and your surroundings, using comma-separated keywords enclosed in <stable_diffusion_prompt></stable_diffusion_prompt> tags
-```
-
-Le parole chiave separate da virgole sono adatte ai modelli Stable Diffusion 1.5 e SDXL. I modelli più recenti, come FLUX e Z-Image, seguono meglio le frasi complete, quindi per questi puoi chiedere invece "a short description in plain sentences" (una breve descrizione in frasi semplici).
-
 ## Passaggio 6: collegare l'Agente al personaggio
 
-In Layla gli Agenti vengono collegati a ciascun personaggio separatamente:
+In Layla gli Agenti vengono collegati a ciascun personaggio separatamente, e il prompt di sistema raggiunge solo i personaggi a cui l'Agente è collegato:
 
 1. Nell'editor dei personaggi, vai alla scheda **Advanced**.
 2. Tocca **Agents** per aprire **Select Agents** e seleziona l'Agente per la generazione di immagini.
 3. Tocca **Save**.
 
-Il personaggio Layla integrato usa tutti gli Agenti attivi, quindi per Layla basta l'interruttore sulla scheda dell'Agente.
+Il personaggio Layla integrato usa tutti gli Agenti attivi, quindi per Layla basta l'interruttore sulla scheda dell'Agente. Questo significa anche che Layla riceve il prompt di sistema e un'immagine dopo ogni risposta finché l'Agente è attivo. Disattivalo quando vuoi chattare con Layla senza immagini.
 
 ## Passaggio 7: chattare
 
@@ -186,7 +191,7 @@ The trail climbs past a waterfall, and the mist cools your face as we stop to lo
 <stable_diffusion_prompt>mountain trail, waterfall, mist, green valley, morning light, two hikers, wide shot</stable_diffusion_prompt>
 ```
 
-La grammatica decide il formato, non il contenuto. Ciò che va all'interno del tag viene dall'istruzione nello _Scenario_ del personaggio, ed è per questo che servono entrambi.
+La grammatica decide il formato, non il contenuto. Ciò che va all'interno del tag viene dal prompt di sistema dell'Agente, ed è per questo che servono entrambi.
 
 Un effetto collaterale di `fragment` è che la risposta stessa non può contenere interruzioni di riga, quindi ogni risposta è un unico paragrafo. [Personalizzare l'Agente](#personalizzare-lagente) contiene una versione della grammatica che consente più paragrafi.
 
@@ -194,13 +199,13 @@ Un effetto collaterale di `fragment` è che la risposta stessa non può contener
 
 Layla applica le grammatiche solo ai modelli GGUF locali, che vengono eseguiti su llama.cpp. Anche in quel caso, la grammatica viene rimossa da una richiesta che contiene strumenti, cosa che succede quando il personaggio ha anche un Agente che il modello può chiamare come strumento.
 
-| Modello di chat                                         | Grammatica applicata | Cosa succede                                                                |
-| ------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
-| Modello GGUF locale                                     | Sì                   | Ogni risposta termina con il tag.                                           |
-| Modello GGUF locale, con Agenti a chiamata di strumenti | No                   | Il modello segue l'istruzione dello _Scenario_ e di solito aggiunge il tag. |
-| Layla Cloud, un'API online o un modello LiteRT-LM       | No                   | Il modello segue l'istruzione dello _Scenario_ e di solito aggiunge il tag. |
+| Modello di chat                                         | Grammatica applicata | Cosa succede                                                                   |
+| ------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------ |
+| Modello GGUF locale                                     | Sì                   | Ogni risposta termina con il tag.                                              |
+| Modello GGUF locale, con Agenti a chiamata di strumenti | No                   | Il modello segue il prompt di sistema dell'Agente e di solito aggiunge il tag. |
+| Layla Cloud, un'API online o un modello LiteRT-LM       | No                   | Il modello segue il prompt di sistema dell'Agente e di solito aggiunge il tag. |
 
-Senza la grammatica, la maggior parte dei modelli capaci aggiunge comunque il tag perché l'istruzione lo chiede, ma un modello piccolo potrebbe dimenticarlo di tanto in tanto. Quando una risposta non contiene il tag, Layla non genera alcuna immagine per quel messaggio.
+Senza la grammatica, la maggior parte dei modelli capaci aggiunge comunque il tag perché il prompt di sistema lo chiede, ma un modello piccolo potrebbe dimenticarlo di tanto in tanto. Quando una risposta non contiene il tag, Layla non genera alcuna immagine per quel messaggio.
 
 ## Mantenere veloce la generazione di immagini
 
@@ -213,7 +218,7 @@ Layla scarica dalla memoria il modello di chat mentre genera un'immagine, per li
 
 ## Personalizzare l'Agente
 
-- **Consentire più paragrafi.** Sostituisci la grammatica con questa versione. La risposta può contenere interruzioni di riga, ma non il carattere `<`, e il prompt dell'immagine deve restare su una sola riga:
+- **Consentire più paragrafi.** Sostituisci la grammatica con questa versione e rimuovi "Write your reply itself as one paragraph" dal prompt di sistema. La risposta può contenere interruzioni di riga, ma non il carattere `<`, e il prompt dell'immagine deve restare su una sola riga:
 
   ```text
   root ::= reply "\n\n<stable_diffusion_prompt>" prompt "</stable_diffusion_prompt>"
@@ -223,10 +228,11 @@ Layla scarica dalla memoria il modello di chat mentre genera un'immagine, per li
   prompt ::= [^<\r\n]+
   ```
 
-- **Mantenere coerente l'aspetto del personaggio.** Un modello linguistico scrive ogni prompt da zero, quindi un personaggio può apparire diverso da un'immagine all'altra. Descrivi le caratteristiche fisse del personaggio nell'istruzione dello _Scenario_, ad esempio "always begin the prompt with: a woman in her late twenties, short red hair, green eyes, freckles" (inizia sempre il prompt con: una donna di quasi trent'anni, capelli rossi corti, occhi verdi, lentiggini). Nella scheda **Advanced** puoi anche attivare **Generate Images based on your character's profile image**, che fa partire ogni immagine dalla foto profilo, sui modelli che supportano la generazione da immagine a immagine.
-- **Fissare lo stile artistico.** Aggiungi uno stile all'istruzione, ad esempio "watercolor illustration" (illustrazione ad acquerello) o "35mm film photograph, natural light" (fotografia su pellicola 35 mm, luce naturale), così ogni immagine è coerente con le altre.
-- **Tenere l'istruzione nell'Agente.** Invece che nello _Scenario_ del personaggio, puoi mettere l'istruzione nel **System Prompt** dell'Agente. Viene così aggiunta a ogni personaggio a cui l'Agente è collegato, quindi la scrivi una volta sola.
-- **Solo alcuni messaggi.** Per ottenere un'immagine solo quando la chiedi, sostituisci l'attivatore `.` con un'espressione regolare che corrisponda a parole che usi, ad esempio `/picture|photo|show me/i`. La grammatica si applica allora solo a quei messaggi. Rimuovi anche l'istruzione "At the end of each message", altrimenti il personaggio continuerà ad aggiungere il tag a ogni risposta.
+- **Mantenere coerente l'aspetto del personaggio.** Un modello linguistico scrive ogni prompt da zero, quindi un personaggio può apparire diverso da un'immagine all'altra. Descrivi le caratteristiche fisse del personaggio nello **Scenario** del personaggio, nella scheda **Core Info**, ad esempio "Always begin the image prompt with: a woman in her late twenties, short red hair, green eyes, freckles" (inizia sempre il prompt dell'immagine con: una donna di quasi trent'anni, capelli rossi corti, occhi verdi, lentiggini). Il prompt di sistema dell'Agente vale per ogni personaggio, quindi le caratteristiche che appartengono a un solo personaggio vanno in quel personaggio, non nell'Agente. Nella scheda **Advanced** puoi anche attivare **Generate Images based on your character's profile image**, che fa partire ogni immagine dalla foto profilo, sui modelli che supportano la generazione da immagine a immagine.
+- **Fissare lo stile artistico.** Nel prompt di sistema, sostituisci "and the art style" con uno stile fisso, ad esempio "and always end with: watercolor illustration, soft colors" (e termina sempre con: illustrazione ad acquerello, colori tenui), così ogni immagine è coerente con le altre. Per dare a ogni personaggio il proprio stile, metti invece lo stile nello **Scenario** del personaggio.
+- **Scrivere frasi per i modelli di immagini più recenti.** FLUX e Z-Image seguono le frasi complete meglio degli elenchi di parole chiave. Per questi modelli, sostituisci "as comma-separated keywords, under 50 words" con "as two or three plain sentences" (in due o tre frasi semplici).
+- **Concentrarsi sul personaggio invece che sul paesaggio.** Nel prompt di sistema, sostituisci la frase che inizia con "Describe only what can be seen" con qualcosa come "Describe what {{char}} looks like right now: pose, expression, clothing and surroundings." (descrivi l'aspetto attuale di {{char}}: posa, espressione, abbigliamento e ambiente circostante). Layla sostituisce `{{char}}` con il nome del personaggio.
+- **Solo alcuni messaggi.** Per ottenere un'immagine solo quando la chiedi, sostituisci l'attivatore `.` con un'espressione regolare che corrisponda a parole che usi, ad esempio `/picture|photo|show me/i`. La grammatica si applica allora solo a quei messaggi, ma il prompt di sistema viene comunque inviato con ogni messaggio. Cambia la sua prima frase in "When {{user}} asks for a picture, end your reply with an image prompt that describes the scene." (quando {{user}} chiede un'immagine, termina la risposta con un prompt dell'immagine che descrive la scena), altrimenti il personaggio continuerà ad aggiungere il tag a ogni risposta.
 - **Usare invece un Agente di immagini nel cloud.** Gli Agenti [NanoGPT](/it/how-to-create-a-nanogpt-image-generation-agent-in-layla/), [OpenRouter](/it/how-to-use-the-openrouter-image-generation-agent/) e [Nano Banana](/it/how-to-use-the-google-nano-banana-image-generation-agent/) leggono lo stesso tag `<stable_diffusion_prompt>` e lo inviano a un servizio di immagini online. Collegane uno insieme a questo Agente e imposta il modello di immagini su **No Image Generation**, così non ricevi due immagini. Ogni immagine viene allora pagata con il saldo di quel servizio.
 
 ## Risoluzione dei problemi
@@ -237,7 +243,7 @@ Controlla che il personaggio abbia un modello di generazione di immagini, oppure
 
 ### La risposta non contiene il tag del prompt dell'immagine
 
-O l'Agente non è stato eseguito, o la grammatica non è stata applicata. Controlla che l'interruttore dell'Agente sia attivo e che l'Agente sia selezionato nell'elenco **Agents** del personaggio. Se chatti con un modello nel cloud, un modello LiteRT-LM o un modello locale con Agenti a chiamata di strumenti collegati, la grammatica non viene applicata, quindi il tag dipende solo dall'istruzione. Rendi l'istruzione più evidente, oppure spostala nel **System Prompt** dell'Agente.
+O l'Agente non è stato eseguito, o la grammatica non è stata applicata. Controlla che l'interruttore dell'Agente sia attivo e che l'Agente sia selezionato nell'elenco **Agents** del personaggio. Se chatti con un modello nel cloud, un modello LiteRT-LM o un modello locale con Agenti a chiamata di strumenti collegati, la grammatica non viene applicata, quindi il tag dipende solo dal prompt di sistema. Controlla che il campo **System Prompt** dell'Agente contenga il testo del [Passaggio 3](#passaggio-3-scrivere-il-prompt-di-sistema). Se hai costruito l'Agente seguendo una versione precedente di questa guida, il campo è vuoto e l'istruzione si trova invece nello **Scenario** del personaggio. Incolla il prompt di sistema nell'Agente, dopodiché puoi rimuovere la vecchia istruzione dal personaggio.
 
 ### Ogni risposta è di un solo paragrafo
 
@@ -255,7 +261,7 @@ Layla ricarica il modello di chat dopo ogni immagine. Vedi [Mantenere veloce la 
 
 ### Come faccio in modo che il mio personaggio IA invii un'immagine con ogni messaggio?
 
-Assegna al personaggio un modello di generazione di immagini, aggiungi al suo _Scenario_ un'istruzione che chieda una descrizione della scena tra i tag `<stable_diffusion_prompt>` alla fine di ogni messaggio, e collega questo Agente. L'Agente si assicura che ogni risposta termini con il tag, e Layla ne genera un'immagine.
+Assegna al personaggio un modello di generazione di immagini e collega questo Agente. Il prompt di sistema dell'Agente chiede al personaggio di terminare ogni risposta con una descrizione della scena tra i tag `<stable_diffusion_prompt>`, la sua grammatica si assicura che il tag ci sia, e Layla ne genera un'immagine.
 
 ### Il gioco di ruolo IA con generazione di immagini funziona offline?
 
@@ -263,7 +269,7 @@ Sì. Con un modello di chat GGUF locale e un modello di immagini scaricato in Lo
 
 ### Funziona con Layla Cloud o con un modello tramite API online?
 
-Sì, ma per quei modelli la grammatica non viene applicata, quindi il tag dipende dal fatto che il modello segua l'istruzione dello _Scenario_. La maggior parte dei modelli capaci lo fa.
+Sì, ma per quei modelli la grammatica non viene applicata, quindi il tag dipende dal fatto che il modello segua il prompt di sistema dell'Agente. La maggior parte dei modelli capaci lo fa.
 
 ### Ha un costo?
 
@@ -287,7 +293,7 @@ Sì. _Structure Output_ accetta qualsiasi grammatica GBNF, quindi lo stesso meto
 
 ## Conclusione
 
-L'Agente per la generazione di immagini è un attivatore e una grammatica. L'istruzione nello _Scenario_ del personaggio chiede una descrizione della scena, la grammatica si assicura che ogni risposta termini con quella descrizione in un tag `<stable_diffusion_prompt>`, e la generazione di immagini di Layla la trasforma in un'immagine. Con un modello di chat locale e un modello di immagini sul dispositivo, ottieni un gioco di ruolo IA con un'immagine di ogni scena, generato interamente sul tuo telefono Android.
+L'Agente per la generazione di immagini è un prompt di sistema, un attivatore e una grammatica. Il prompt di sistema chiede a ogni personaggio collegato una descrizione della scena, la grammatica si assicura che ogni risposta termini con quella descrizione in un tag `<stable_diffusion_prompt>`, e la generazione di immagini di Layla la trasforma in un'immagine. Con un modello di chat locale e un modello di immagini sul dispositivo, ottieni un gioco di ruolo IA con un'immagine di ogni scena, generato interamente sul tuo telefono Android.
 
 ## Scarica l'Agente
 

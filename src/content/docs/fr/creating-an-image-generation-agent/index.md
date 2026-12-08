@@ -36,7 +36,7 @@ La première partie de cet article configure l'Agent pas à pas. La seconde expl
   <div class="file-download-info">
     <span class="file-download-label">Fichier de l&#x27;Agent</span>
     <span class="file-download-name">generate-image-agent.json</span>
-    <span class="file-download-hint">Il vous faudra quand même un modèle de génération d'images et l'instruction du personnage décrite plus bas.</span>
+    <span class="file-download-hint">Le fichier comprend le prompt système, le déclencheur et la grammaire. Il vous faudra quand même un modèle de génération d'images pour votre personnage.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/creating-an-image-generation-agent/generate-image-agent.json" download="generate-image-agent.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Télécharger</a>
 </div>
@@ -51,7 +51,8 @@ Voici l'Agent dans une conversation. La réponse du personnage décrit un sentie
 - **L'image suit la conversation.** Le personnage écrit le prompt d'image à partir de ce qui vient de se passer, l'image correspond donc à la réponse à laquelle elle appartient. Vous n'avez pas besoin de la demander ni de décrire la scène vous-même.
 - **Tout peut fonctionner hors ligne.** Associez un modèle de chat local à un modèle d'images sur l'appareil, et aucun message ni aucune image ne quitte votre téléphone. Les images générées sur votre appareil ne sont pas facturées à l'unité.
 - **Compatible avec tous les modèles d'images pris en charge par Layla.** L'Agent ne produit que le prompt, vous pouvez donc utiliser n'importe quel modèle Stable Diffusion, SDXL, FLUX ou autre présenté dans [Activer la génération d'images par IA hors ligne dans Layla](/fr/how-to-enable-image-generation-in-layla/), ou un modèle Layla Cloud.
-- **Il est léger.** L'Agent comporte un seul déclencheur et un seul outil, sans code à maintenir.
+- **Il est léger.** L'Agent comporte un prompt système, un seul déclencheur et un seul outil, sans code à maintenir.
+- **Compatible avec n'importe quel personnage.** L'instruction se trouve dans l'Agent, il suffit donc d'associer l'Agent. Vous n'avez pas à modifier la description de chaque personnage.
 
 ## Fonctionnement de l'Agent de génération d'images
 
@@ -65,17 +66,17 @@ You send a message
   -> Layla's image generation turns the tag into a picture
 ```
 
-1. **Une instruction dans le _Scénario_ du personnage** demande au modèle de langage de terminer chaque message par une description de la scène entre les balises `<stable_diffusion_prompt></stable_diffusion_prompt>`. C'est elle qui détermine le contenu du prompt.
-2. **L'Agent** s'exécute à chaque message que vous envoyez. Son unique outil, _Structure Output_, associe une grammaire à la prochaine réponse du personnage. La grammaire impose à la réponse la forme demandée par l'instruction : un paragraphe de texte, une ligne vide, puis la balise. Cela garantit que la balise est toujours présente et toujours bien formée.
+1. **Le prompt système de l'Agent** demande au modèle de langage de terminer chaque réponse par une description de la scène entre les balises `<stable_diffusion_prompt></stable_diffusion_prompt>`, et précise ce que cette description doit contenir. Layla l'ajoute au prompt système de chaque personnage auquel l'Agent est associé.
+2. **Le déclencheur de l'Agent** s'exécute à chaque message que vous envoyez. Son unique outil, _Structure Output_, associe une grammaire à la prochaine réponse du personnage. La grammaire impose à la réponse la forme demandée par le prompt système : un paragraphe de texte, une ligne vide, puis la balise. Cela garantit que la balise est toujours présente et toujours bien formée.
 3. **La génération d'images intégrée de Layla** surveille chaque réponse à la recherche d'une balise `<stable_diffusion_prompt>`. Lorsqu'elle en trouve une, elle génère l'image avec le modèle d'images du personnage et la joint au message.
 
-L'instruction et la grammaire se complètent. L'instruction explique la tâche avec des mots, ce que tous les modèles comprennent. La grammaire impose le format, mais uniquement sur les modèles qui prennent en charge les grammaires, comme l'explique [Modèles de chat compatibles avec la grammaire](#modèles-de-chat-compatibles-avec-la-grammaire).
+Le prompt système et la grammaire se complètent. Le prompt système explique la tâche avec des mots, ce que tous les modèles comprennent. La grammaire impose le format, mais uniquement sur les modèles qui prennent en charge les grammaires, comme l'explique [Modèles de chat compatibles avec la grammaire](#modèles-de-chat-compatibles-avec-la-grammaire).
 
 ## Ce dont vous avez besoin
 
 - La mini-app _Agents_. Si vous n'avez jamais utilisé les Agents, lisez d'abord [Comment activer les Agents, les fonctions et l'appel d'outils dans Layla](/fr/how-to-enable-agents-functions-and-tool-calling-in-layla/).
 - Un modèle de génération d'images, téléchargé dans la mini-app Local Dream ou fourni par Layla Cloud.
-- Un personnage personnalisé que vous pouvez modifier. [Comment créer un personnage IA personnalisé dans Layla](/fr/how-do-i-create-custom-characters/) présente l'éditeur de personnage.
+- Un personnage que vous pouvez modifier. Vous ne changez que son modèle d'images et sa liste d'Agents, pas sa description. [Comment créer un personnage IA personnalisé dans Layla](/fr/how-do-i-create-custom-characters/) présente l'éditeur de personnage.
 - Idéalement, un modèle de chat GGUF local, pour que la grammaire soit appliquée.
 
 ## Étape 1 : choisir un modèle de génération d'images
@@ -97,11 +98,33 @@ Ouvrez la mini-app _Agents_. Le moyen le plus rapide de commencer un nouvel Agen
 1. Sur la carte de n'importe quel Agent, sélectionnez **Plus**, puis **Dupliquer**.
 2. Sur la copie, sélectionnez **Modifier**. L'écran _Modifier l’agent_ s'ouvre avec les informations de l'Agent, ses déclencheurs et son enchaînement d'outils.
 3. Supprimez les déclencheurs existants de la copie avec l'icône de corbeille de chacun, et retirez chacun de ses outils avec **Supprimer l’outil**, afin de partir d'un Agent vide.
-4. Remplissez le champ **Nom**, par exemple `Generate image for each scene`, et une **Description** pour votre propre référence. Laissez **Prompt système** vide.
+4. Remplissez le champ **Nom**, par exemple `Generate image for each scene`, et une **Description** pour votre propre référence.
 
-Si vous préférez sauter les étapes de construction, téléchargez le fichier de l'Agent depuis cet article et utilisez plutôt le bouton **Importer** en haut de la mini-app _Agents_. Passez ensuite à l'[Étape 5](#étape-5--ajouter-linstruction-de-prompt-dimage-à-votre-personnage). Un Agent importé est désactivé au départ, activez donc l'interrupteur de sa carte.
+Si vous préférez sauter les étapes de construction, téléchargez le fichier de l'Agent depuis cet article et utilisez plutôt le bouton **Importer** en haut de la mini-app _Agents_. Passez ensuite à l'[Étape 6](#étape-6--associer-lagent-à-votre-personnage). Un Agent importé est désactivé au départ, activez donc l'interrupteur de sa carte.
 
-## Étape 3 : ajouter le déclencheur
+## Étape 3 : rédiger le prompt système
+
+Le champ **Prompt système** contient l'instruction qui demande au personnage d'écrire le prompt d'image. Layla l'ajoute à la fin du prompt système de chaque personnage auquel l'Agent est associé, vous l'écrivez donc une seule fois et elle fonctionne avec n'importe quel personnage. Collez ceci dans le champ :
+
+```text
+End every reply with an image prompt that describes the current scene. After your reply, leave a blank line and write one tag:
+
+<stable_diffusion_prompt>image prompt</stable_diffusion_prompt>
+
+Write the image prompt in English on one line, as comma-separated keywords, under 50 words. Describe only what can be seen at this moment: the characters in the scene, their appearance, pose, expression and clothing, the setting, the lighting, the camera framing and the art style. Write your reply itself as one paragraph, and write nothing after the closing tag.
+```
+
+Chaque partie a sa raison d'être :
+
+- **La balise et la ligne vide** décrivent exactement la forme qu'impose la grammaire de l'[Étape 5](#étape-5--ajouter-loutil-structure-output). Un modèle à qui l'on indique le format même qu'attend la grammaire l'écrit naturellement, au lieu d'y être contraint au milieu d'une phrase.
+- **Des mots-clés en anglais, séparés par des virgules** conviennent aux modèles Stable Diffusion 1.5 et SDXL, qui ont été entraînés sur des légendes en anglais et répondent le mieux à de courtes listes de mots-clés.
+- **Une seule ligne, un seul paragraphe et rien après la balise** correspondent à la grammaire, qui n'autorise pas de sauts de ligne dans la réponse ni dans le prompt, et termine la réponse à la balise fermante.
+- **Moins de 50 mots** maintient le prompt dans ce que le modèle d'images lit. L'encodeur de texte de Stable Diffusion 1.5 et SDXL lit au maximum 77 tokens, soit environ 50 mots-clés avec leurs virgules, et peut ignorer le reste.
+- **Seulement ce qui est visible** garde les pensées, les sons et les dialogues hors du prompt, puisque le modèle d'images ne peut pas les dessiner.
+
+Le prompt système compte aussi sur les modèles qui ignorent la grammaire, décrits dans [Modèles de chat compatibles avec la grammaire](#modèles-de-chat-compatibles-avec-la-grammaire). Sur ceux-ci, c'est la seule chose qui fait ajouter la balise au personnage.
+
+## Étape 4 : ajouter le déclencheur
 
 Sous _Triggers_, ajoutez un déclencheur et choisissez **Regex** dans la liste des types de déclencheurs. Configurez-le ainsi :
 
@@ -116,7 +139,7 @@ Sous _Triggers_, ajoutez un déclencheur et choisissez **Regex** dans la liste d
 
 Dans une expression régulière, `.` correspond à n'importe quel caractère unique. Tout message qui contient au moins un caractère correspond, l'Agent s'exécute donc à chaque message que vous envoyez.
 
-## Étape 4 : ajouter l'outil Structure Output
+## Étape 5 : ajouter l'outil Structure Output
 
 Sous _Flux d’outils_, sélectionnez **Ajouter un outil** et choisissez **Structure Output**. Laissez _Mode d’entrée_ sur **Entrées fixes**, et collez ceci dans le champ `grammar` :
 
@@ -132,33 +155,15 @@ _Entrées fixes_ signifie que la grammaire est utilisée exactement telle qu'ell
 
 Sélectionnez **Enregistrer les modifications**. De retour dans la liste des Agents, vérifiez que l'interrupteur de la carte de l'Agent est activé.
 
-## Étape 5 : ajouter l'instruction de prompt d'image à votre personnage
-
-Ouvrez votre personnage dans l'éditeur de personnage. Dans l'onglet **Core Info**, ajoutez cette phrase à la section **Scénario** :
-
-```text
-At the end of each message, write a description of the scene using keywords enclosed in <stable_diffusion_prompt></stable_diffusion_prompt> tags
-```
-
-![La section Scénario de l'écran Create Character, contenant l'instruction de décrire la scène entre des balises stable_diffusion_prompt.](./character-scenario-instructions.jpg)
-
-Vous pouvez changer ce que décrit le prompt. Pour obtenir des images de votre personnage plutôt que du décor, demandez aussi l'apparence du personnage, par exemple :
-
-```text
-At the end of each message, describe what you look like right now, your pose, your clothing and your surroundings, using comma-separated keywords enclosed in <stable_diffusion_prompt></stable_diffusion_prompt> tags
-```
-
-Les mots-clés séparés par des virgules conviennent aux modèles Stable Diffusion 1.5 et SDXL. Les modèles plus récents comme FLUX et Z-Image suivent mieux des phrases complètes, vous pouvez donc pour ceux-ci demander plutôt « a short description in plain sentences » (une courte description en phrases simples).
-
 ## Étape 6 : associer l'Agent à votre personnage
 
-Dans Layla, les Agents sont associés à chaque personnage séparément :
+Dans Layla, les Agents sont associés à chaque personnage séparément, et le prompt système n'atteint que les personnages auxquels l'Agent est associé :
 
 1. Dans l'éditeur de personnage, allez dans l'onglet **Avancé**.
 2. Appuyez sur **Agents** pour ouvrir **Sélectionner des agents**, et sélectionnez l'Agent de génération d'images.
 3. Appuyez sur **Enregistrer**.
 
-Le personnage Layla intégré utilise tous les Agents activés, donc pour Layla, l'interrupteur de la carte de l'Agent suffit.
+Le personnage Layla intégré utilise tous les Agents activés, donc pour Layla, l'interrupteur de la carte de l'Agent suffit. Cela signifie aussi que Layla reçoit le prompt système et une image après chaque réponse tant que l'Agent est activé. Désactivez-le lorsque vous voulez discuter avec Layla sans images.
 
 ## Étape 7 : discuter
 
@@ -186,7 +191,7 @@ The trail climbs past a waterfall, and the mist cools your face as we stop to lo
 <stable_diffusion_prompt>mountain trail, waterfall, mist, green valley, morning light, two hikers, wide shot</stable_diffusion_prompt>
 ```
 
-La grammaire décide du format, pas du contenu. Ce qui se trouve dans la balise vient de l'instruction du _Scénario_ du personnage, c'est pourquoi les deux sont nécessaires.
+La grammaire décide du format, pas du contenu. Ce qui se trouve dans la balise vient du prompt système de l'Agent, c'est pourquoi les deux sont nécessaires.
 
 Un effet secondaire de `fragment` est que la réponse elle-même ne peut pas contenir de sauts de ligne, chaque réponse tient donc en un seul paragraphe. [Personnaliser l'Agent](#personnaliser-lagent) propose une version de la grammaire qui autorise plusieurs paragraphes.
 
@@ -194,13 +199,13 @@ Un effet secondaire de `fragment` est que la réponse elle-même ne peut pas con
 
 Layla n'applique les grammaires qu'aux modèles GGUF locaux, qui s'exécutent sur llama.cpp. Même dans ce cas, la grammaire est retirée d'une requête qui comporte des outils, ce qui arrive lorsque le personnage dispose aussi d'un Agent que le modèle peut appeler comme outil.
 
-| Modèle de chat                                       | Grammaire appliquée | Ce qui se passe                                                               |
-| ---------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------- |
-| Modèle GGUF local                                    | Oui                 | Chaque réponse se termine par la balise.                                      |
-| Modèle GGUF local, avec des Agents d'appel d'outils  | Non                 | Le modèle suit l'instruction du _Scénario_, et ajoute généralement la balise. |
-| Layla Cloud, une API en ligne ou un modèle LiteRT-LM | Non                 | Le modèle suit l'instruction du _Scénario_, et ajoute généralement la balise. |
+| Modèle de chat                                       | Grammaire appliquée | Ce qui se passe                                                                |
+| ---------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------ |
+| Modèle GGUF local                                    | Oui                 | Chaque réponse se termine par la balise.                                       |
+| Modèle GGUF local, avec des Agents d'appel d'outils  | Non                 | Le modèle suit le prompt système de l'Agent, et ajoute généralement la balise. |
+| Layla Cloud, une API en ligne ou un modèle LiteRT-LM | Non                 | Le modèle suit le prompt système de l'Agent, et ajoute généralement la balise. |
 
-Sans la grammaire, la plupart des modèles performants ajoutent quand même la balise parce que l'instruction la demande, mais un petit modèle peut l'oublier de temps en temps. Lorsqu'une réponse ne contient pas de balise, Layla ne génère pas d'image pour ce message.
+Sans la grammaire, la plupart des modèles performants ajoutent quand même la balise parce que le prompt système la demande, mais un petit modèle peut l'oublier de temps en temps. Lorsqu'une réponse ne contient pas de balise, Layla ne génère pas d'image pour ce message.
 
 ## Garder une génération d'images rapide
 
@@ -213,7 +218,7 @@ Layla décharge le modèle de chat pendant qu'il génère une image, afin de lib
 
 ## Personnaliser l'Agent
 
-- **Autoriser plusieurs paragraphes.** Remplacez la grammaire par cette version. La réponse peut contenir des sauts de ligne, mais pas le caractère `<`, et le prompt d'image doit tenir sur une seule ligne :
+- **Autoriser plusieurs paragraphes.** Remplacez la grammaire par cette version, et retirez « Write your reply itself as one paragraph » du prompt système. La réponse peut contenir des sauts de ligne, mais pas le caractère `<`, et le prompt d'image doit tenir sur une seule ligne :
 
   ```text
   root ::= reply "\n\n<stable_diffusion_prompt>" prompt "</stable_diffusion_prompt>"
@@ -223,10 +228,11 @@ Layla décharge le modèle de chat pendant qu'il génère une image, afin de lib
   prompt ::= [^<\r\n]+
   ```
 
-- **Garder une apparence cohérente pour le personnage.** Un modèle de langage écrit chaque prompt à partir de zéro, si bien qu'un personnage peut avoir une apparence différente d'une image à l'autre. Décrivez les traits fixes du personnage dans l'instruction du _Scénario_, par exemple « always begin the prompt with: a woman in her late twenties, short red hair, green eyes, freckles » (commence toujours le prompt par : une femme approchant la trentaine, cheveux roux courts, yeux verts, taches de rousseur). Dans l'onglet **Avancé**, vous pouvez aussi activer **Générer des images à partir de l’image de profil de votre personnage**, qui part de la photo de profil pour chaque image, sur les modèles qui prennent en charge l'image vers image.
-- **Fixer le style artistique.** Ajoutez un style à l'instruction, par exemple « watercolor illustration » (illustration à l'aquarelle) ou « 35mm film photograph, natural light » (photographie argentique 35 mm, lumière naturelle), pour que toutes les images soient assorties.
-- **Garder l'instruction avec l'Agent.** Au lieu du _Scénario_ du personnage, vous pouvez placer l'instruction dans le **Prompt système** de l'Agent. Elle est alors ajoutée à chaque personnage auquel l'Agent est associé, vous ne l'écrivez donc qu'une seule fois.
-- **Seulement certains messages.** Pour n'obtenir une image que lorsque vous en demandez une, remplacez le déclencheur `.` par une expression régulière qui correspond à des mots que vous utilisez, comme `/picture|photo|show me/i`. La grammaire ne s'applique alors qu'à ces messages. Retirez aussi l'instruction « At the end of each message », sinon le personnage ajoutera quand même la balise à chaque réponse.
+- **Garder une apparence cohérente pour le personnage.** Un modèle de langage écrit chaque prompt à partir de zéro, si bien qu'un personnage peut avoir une apparence différente d'une image à l'autre. Décrivez les traits fixes du personnage dans le **Scénario** du personnage, dans l'onglet **Core Info**, par exemple « Always begin the image prompt with: a woman in her late twenties, short red hair, green eyes, freckles » (commence toujours le prompt d'image par : une femme approchant la trentaine, cheveux roux courts, yeux verts, taches de rousseur). Le prompt système de l'Agent s'applique à chaque personnage, les traits propres à un personnage vont donc dans ce personnage, pas dans l'Agent. Dans l'onglet **Avancé**, vous pouvez aussi activer **Générer des images à partir de l’image de profil de votre personnage**, qui part de la photo de profil pour chaque image, sur les modèles qui prennent en charge l'image vers image.
+- **Fixer le style artistique.** Dans le prompt système, remplacez « and the art style » par un style fixe, par exemple « and always end with: watercolor illustration, soft colors » (et termine toujours par : illustration à l'aquarelle, couleurs douces), pour que toutes les images soient assorties. Pour donner à chaque personnage son propre style, placez plutôt le style dans le **Scénario** du personnage.
+- **Écrire des phrases pour les modèles d'images plus récents.** FLUX et Z-Image suivent mieux des phrases complètes que des listes de mots-clés. Pour ceux-ci, remplacez « as comma-separated keywords, under 50 words » par « as two or three plain sentences » (en deux ou trois phrases simples).
+- **Mettre l'accent sur le personnage plutôt que sur le décor.** Dans le prompt système, remplacez la phrase qui commence par « Describe only what can be seen » par quelque chose comme « Describe what {{char}} looks like right now: pose, expression, clothing and surroundings. » (Décris l'apparence actuelle de {{char}} : pose, expression, vêtements et environnement.) Layla remplace `{{char}}` par le nom du personnage.
+- **Seulement certains messages.** Pour n'obtenir une image que lorsque vous en demandez une, remplacez le déclencheur `.` par une expression régulière qui correspond à des mots que vous utilisez, comme `/picture|photo|show me/i`. La grammaire ne s'applique alors qu'à ces messages, mais le prompt système est toujours envoyé avec chaque message. Remplacez sa première phrase par « When {{user}} asks for a picture, end your reply with an image prompt that describes the scene. » (Quand {{user}} demande une image, termine ta réponse par un prompt d'image qui décrit la scène.), sinon le personnage ajoutera quand même la balise à chaque réponse.
 - **Utiliser plutôt un Agent d'images dans le cloud.** Les Agents [NanoGPT](/fr/how-to-create-a-nanogpt-image-generation-agent-in-layla/), [OpenRouter](/fr/how-to-use-the-openrouter-image-generation-agent/) et [Nano Banana](/fr/how-to-use-the-google-nano-banana-image-generation-agent/) lisent la même balise `<stable_diffusion_prompt>` et l'envoient à un service d'images en ligne. Associez l'un d'eux avec cet Agent, et définissez le modèle d'images sur **Pas de génération d’images**, pour ne pas recevoir deux images. Chaque image est alors payée sur le solde de ce service.
 
 ## Dépannage
@@ -237,7 +243,7 @@ Vérifiez que le personnage dispose d'un modèle de génération d'images, ou qu
 
 ### La réponse ne contient pas de balise de prompt d'image
 
-Soit l'Agent ne s'est pas exécuté, soit la grammaire n'a pas été appliquée. Vérifiez que l'interrupteur de l'Agent est activé et qu'il est sélectionné dans la liste **Agents** du personnage. Si vous discutez avec un modèle dans le cloud, un modèle LiteRT-LM ou un modèle local auquel sont associés des Agents d'appel d'outils, la grammaire n'est pas appliquée, la balise dépend donc uniquement de l'instruction. Rendez l'instruction plus visible, ou déplacez-la dans le **Prompt système** de l'Agent.
+Soit l'Agent ne s'est pas exécuté, soit la grammaire n'a pas été appliquée. Vérifiez que l'interrupteur de l'Agent est activé et qu'il est sélectionné dans la liste **Agents** du personnage. Si vous discutez avec un modèle dans le cloud, un modèle LiteRT-LM ou un modèle local auquel sont associés des Agents d'appel d'outils, la grammaire n'est pas appliquée, la balise dépend donc uniquement du prompt système. Vérifiez que le champ **Prompt système** de l'Agent contient le texte de l'[Étape 3](#étape-3--rédiger-le-prompt-système). Si vous avez construit l'Agent à partir d'une version antérieure de ce guide, le champ est vide et l'instruction se trouve plutôt dans le **Scénario** du personnage. Collez le prompt système dans l'Agent, puis vous pouvez retirer l'ancienne instruction du personnage.
 
 ### Chaque réponse tient en un seul paragraphe
 
@@ -255,7 +261,7 @@ Layla recharge le modèle de chat après chaque image. Consultez [Garder une gé
 
 ### Comment faire envoyer une image à mon personnage IA avec chaque message ?
 
-Donnez au personnage un modèle de génération d'images, ajoutez à son _Scénario_ une instruction qui demande une description de la scène entre des balises `<stable_diffusion_prompt>` à la fin de chaque message, et associez-lui cet Agent. L'Agent garantit que chaque réponse se termine par la balise, et Layla génère une image à partir de celle-ci.
+Donnez au personnage un modèle de génération d'images et associez-lui cet Agent. Le prompt système de l'Agent demande au personnage de terminer chaque réponse par une description de la scène entre des balises `<stable_diffusion_prompt>`, sa grammaire garantit que la balise est présente, et Layla génère une image à partir de celle-ci.
 
 ### Le jeu de rôle IA avec génération d'images fonctionne-t-il hors ligne ?
 
@@ -263,7 +269,7 @@ Oui. Avec un modèle de chat GGUF local et un modèle d'images téléchargé dan
 
 ### Cela fonctionne-t-il avec Layla Cloud ou un modèle d'API en ligne ?
 
-Oui, mais la grammaire n'est pas appliquée pour ces modèles, la balise dépend donc du fait que le modèle suive l'instruction du _Scénario_. La plupart des modèles performants le font.
+Oui, mais la grammaire n'est pas appliquée pour ces modèles, la balise dépend donc du fait que le modèle suive le prompt système de l'Agent. La plupart des modèles performants le font.
 
 ### Est-ce payant ?
 
@@ -287,7 +293,7 @@ Oui. _Structure Output_ accepte n'importe quelle grammaire GBNF, la même métho
 
 ## Conclusion
 
-L'Agent de génération d'images se résume à un déclencheur et une grammaire. L'instruction du _Scénario_ du personnage demande une description de la scène, la grammaire garantit que chaque réponse se termine par cette description dans une balise `<stable_diffusion_prompt>`, et la génération d'images de Layla la transforme en image. Avec un modèle de chat local et un modèle d'images sur l'appareil, vous obtenez un jeu de rôle IA avec une image de chaque scène, générée entièrement sur votre téléphone Android.
+L'Agent de génération d'images se résume à un prompt système, un déclencheur et une grammaire. Le prompt système demande à chaque personnage associé une description de la scène, la grammaire garantit que chaque réponse se termine par cette description dans une balise `<stable_diffusion_prompt>`, et la génération d'images de Layla la transforme en image. Avec un modèle de chat local et un modèle d'images sur l'appareil, vous obtenez un jeu de rôle IA avec une image de chaque scène, générée entièrement sur votre téléphone Android.
 
 ## Télécharger l'Agent
 

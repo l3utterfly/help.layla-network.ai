@@ -36,7 +36,7 @@ Der erste Teil dieses Artikels richtet den Agenten Schritt für Schritt ein. Der
   <div class="file-download-info">
     <span class="file-download-label">Agent-Datei</span>
     <span class="file-download-name">generate-image-agent.json</span>
-    <span class="file-download-hint">Du brauchst trotzdem ein Bildgenerierungsmodell und die unten beschriebene Anweisung für den Charakter.</span>
+    <span class="file-download-hint">Die Datei enthält den System-Prompt, den Trigger und die Grammatik. Du brauchst trotzdem ein Bildgenerierungsmodell für deinen Charakter.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/creating-an-image-generation-agent/generate-image-agent.json" download="generate-image-agent.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Herunterladen</a>
 </div>
@@ -51,7 +51,8 @@ So sieht der Agent in einem Chat aus. Die Antwort des Charakters beschreibt eine
 - **Das Bild folgt der Unterhaltung.** Der Charakter schreibt den Bild-Prompt aus dem, was gerade passiert ist, sodass das Bild zu der Antwort passt, zu der es gehört. Du musst nicht darum bitten und die Szene nicht selbst beschreiben.
 - **Es kann vollständig offline laufen.** Kombiniere ein lokales Chatmodell mit einem Bildmodell auf dem Gerät, und keine Nachricht und kein Bild verlässt dein Smartphone. Für Bilder, die auf deinem Gerät erzeugt werden, fallen keine Kosten pro Bild an.
 - **Es funktioniert mit jedem Bildmodell, das Layla unterstützt.** Der Agent erzeugt nur den Prompt, du kannst also jedes Stable-Diffusion-, SDXL-, FLUX- oder andere Modell aus [Offline-KI-Bildgenerierung in Layla aktivieren](/de/how-to-enable-image-generation-in-layla/) verwenden, oder ein Modell von Layla Cloud.
-- **Der Agent ist klein.** Er hat einen Trigger und ein Tool, ohne Code, den du pflegen musst.
+- **Der Agent ist klein.** Er hat einen System-Prompt, einen Trigger und ein Tool, ohne Code, den du pflegen musst.
+- **Es funktioniert mit jedem Charakter.** Die Anweisung steckt im Agenten, es genügt also, den Agenten zuzuweisen. Du musst nicht die Beschreibung jedes einzelnen Charakters bearbeiten.
 
 ## So funktioniert der Agent zur Bilderzeugung
 
@@ -65,17 +66,17 @@ You send a message
   -> Layla's image generation turns the tag into a picture
 ```
 
-1. **Eine Anweisung im _Szenario_ des Charakters** fordert das Sprachmodell auf, jede Nachricht mit einer Beschreibung der Szene in `<stable_diffusion_prompt></stable_diffusion_prompt>`-Tags zu beenden. Sie bestimmt, was in den Prompt kommt.
-2. **Der Agent** läuft bei jeder Nachricht, die du sendest. Sein einziges Tool, _Structure Output_, hängt an die nächste Antwort des Charakters eine Grammatik an. Die Grammatik zwingt die Antwort in die Form, die die Anweisung verlangt: ein Absatz Text, eine Leerzeile, dann der Tag. So ist der Tag immer vorhanden und immer korrekt aufgebaut.
+1. **Der System-Prompt des Agenten** fordert das Sprachmodell auf, jede Antwort mit einer Beschreibung der Szene in `<stable_diffusion_prompt></stable_diffusion_prompt>`-Tags zu beenden, und legt fest, was diese Beschreibung enthalten soll. Layla fügt ihn dem System-Prompt jedes Charakters hinzu, dem der Agent zugewiesen ist.
+2. **Der Trigger des Agenten** läuft bei jeder Nachricht, die du sendest. Sein einziges Tool, _Structure Output_, hängt an die nächste Antwort des Charakters eine Grammatik an. Die Grammatik zwingt die Antwort in die Form, die der System-Prompt verlangt: ein Absatz Text, eine Leerzeile, dann der Tag. So ist der Tag immer vorhanden und immer korrekt aufgebaut.
 3. **Laylas integrierte Bilderzeugung** prüft jede Antwort auf einen `<stable_diffusion_prompt>`-Tag. Findet sie einen, erzeugt sie das Bild mit dem Bildmodell des Charakters und hängt es an die Nachricht an.
 
-Anweisung und Grammatik ergänzen sich. Die Anweisung erklärt die Aufgabe in Worten, die jedes Modell versteht. Die Grammatik erzwingt das Format, allerdings nur bei Modellen, die Grammatiken unterstützen, wie in [Mit welchen Chatmodellen die Grammatik funktioniert](#mit-welchen-chatmodellen-die-grammatik-funktioniert) erklärt.
+System-Prompt und Grammatik ergänzen sich. Der System-Prompt erklärt die Aufgabe in Worten, die jedes Modell versteht. Die Grammatik erzwingt das Format, allerdings nur bei Modellen, die Grammatiken unterstützen, wie in [Mit welchen Chatmodellen die Grammatik funktioniert](#mit-welchen-chatmodellen-die-grammatik-funktioniert) erklärt.
 
 ## Was du brauchst
 
 - Die Mini-App _Agenten_. Falls du noch nicht mit Agenten gearbeitet hast, lies zuerst [So aktivierst du Agenten, Funktionen und Tool-Aufrufe in Layla](/de/how-to-enable-agents-functions-and-tool-calling-in-layla/).
 - Ein Bildgenerierungsmodell, entweder in der Mini-App Local Dream heruntergeladen oder von Layla Cloud.
-- Einen eigenen Charakter, den du bearbeiten kannst. [So erstellst du einen eigenen KI-Charakter in Layla](/de/how-do-i-create-custom-characters/) behandelt den Charakter-Editor.
+- Einen Charakter, den du bearbeiten kannst. Du änderst nur sein Bildmodell und seine Agentenliste, nicht seine Beschreibung. [So erstellst du einen eigenen KI-Charakter in Layla](/de/how-do-i-create-custom-characters/) behandelt den Charakter-Editor.
 - Idealerweise ein lokales GGUF-Chatmodell, damit die Grammatik erzwungen wird.
 
 ## Schritt 1: Ein Bildgenerierungsmodell auswählen
@@ -97,11 +98,33 @@ Wenn dein Smartphone einen unterstützten Snapdragon-Chip hat, wähle ein NPU-Mo
 1. Wähle auf der Karte eines beliebigen Agenten **Mehr** und dann **Duplizieren**.
 2. Wähle auf der Kopie **Bearbeiten**. Der Bildschirm _Agenten bearbeiten_ öffnet sich mit den Angaben des Agenten, seinen Triggern und seinem Tool-Ablauf.
 3. Entferne die vorhandenen Trigger der Kopie jeweils mit dem Papierkorbsymbol und jedes ihrer Tools mit **Tool entfernen**, sodass du mit einem leeren Agenten beginnst.
-4. Trage einen **Name** ein, etwa `Generate image for each scene`, und eine **Beschreibung** für dich selbst. Lass **System-Prompt** leer.
+4. Trage einen **Name** ein, etwa `Generate image for each scene`, und eine **Beschreibung** für dich selbst.
 
-Wenn du die Bauschritte lieber überspringen möchtest, lade die Agent-Datei aus diesem Artikel herunter und nutze stattdessen die Schaltfläche **Importieren** oben in der Mini-App _Agenten_. Mach dann bei [Schritt 5](#schritt-5-die-anweisung-für-den-bild-prompt-zu-deinem-charakter-hinzufügen) weiter. Ein importierter Agent ist zunächst ausgeschaltet, schalte also den Schalter auf seiner Karte ein.
+Wenn du die Bauschritte lieber überspringen möchtest, lade die Agent-Datei aus diesem Artikel herunter und nutze stattdessen die Schaltfläche **Importieren** oben in der Mini-App _Agenten_. Mach dann bei [Schritt 6](#schritt-6-den-agenten-mit-deinem-charakter-verknüpfen) weiter. Ein importierter Agent ist zunächst ausgeschaltet, schalte also den Schalter auf seiner Karte ein.
 
-## Schritt 3: Den Trigger hinzufügen
+## Schritt 3: Den System-Prompt schreiben
+
+Das Feld **System-Prompt** enthält die Anweisung, die den Charakter auffordert, den Bild-Prompt zu schreiben. Layla fügt sie am Ende des System-Prompts jedes Charakters hinzu, dem der Agent zugewiesen ist. Du schreibst sie also einmal, und sie funktioniert mit jedem Charakter. Füge Folgendes in das Feld ein:
+
+```text
+End every reply with an image prompt that describes the current scene. After your reply, leave a blank line and write one tag:
+
+<stable_diffusion_prompt>image prompt</stable_diffusion_prompt>
+
+Write the image prompt in English on one line, as comma-separated keywords, under 50 words. Describe only what can be seen at this moment: the characters in the scene, their appearance, pose, expression and clothing, the setting, the lighting, the camera framing and the art style. Write your reply itself as one paragraph, and write nothing after the closing tag.
+```
+
+Jeder Teil davon hat einen Grund:
+
+- **Der Tag und die Leerzeile** beschreiben genau die Form, die die Grammatik aus [Schritt 5](#schritt-5-das-tool-structure-output-hinzufügen) erzwingt. Ein Modell, dem dasselbe Format genannt wird, das die Grammatik erwartet, schreibt es von sich aus, statt mitten im Satz hineingezwungen zu werden.
+- **Englische, durch Kommas getrennte Schlüsselwörter** eignen sich für Stable-Diffusion-1.5- und SDXL-Modelle, die mit englischen Bildbeschreibungen trainiert wurden und am besten auf kurze Schlüsselwortlisten reagieren.
+- **Eine Zeile, ein Absatz und nichts nach dem Tag** passen zur Grammatik, die innerhalb der Antwort und des Prompts keine Zeilenumbrüche erlaubt und die Antwort mit dem schließenden Tag beendet.
+- **Unter 50 Wörtern** hält den Prompt innerhalb dessen, was das Bildmodell liest. Der Text-Encoder von Stable Diffusion 1.5 und SDXL liest höchstens 77 Tokens, also etwa 50 Schlüsselwörter mit ihren Kommas, und ignoriert den Rest unter Umständen.
+- **Nur, was zu sehen ist** hält Gedanken, Geräusche und Dialoge aus dem Prompt heraus, da das Bildmodell sie nicht zeichnen kann.
+
+Der System-Prompt ist auch bei Modellen wichtig, die die Grammatik ignorieren, wie unter [Mit welchen Chatmodellen die Grammatik funktioniert](#mit-welchen-chatmodellen-die-grammatik-funktioniert) beschrieben. Dort ist er das Einzige, was den Charakter dazu bringt, den Tag hinzuzufügen.
+
+## Schritt 4: Den Trigger hinzufügen
 
 Füge unter _Triggers_ einen Trigger hinzu und wähle in der Liste der Trigger-Typen **Regex**. Richte ihn so ein:
 
@@ -116,7 +139,7 @@ Füge unter _Triggers_ einen Trigger hinzu und wähle in der Liste der Trigger-T
 
 In einem regulären Ausdruck passt `.` auf ein beliebiges einzelnes Zeichen. Jede Nachricht, die mindestens ein Zeichen enthält, passt darauf, sodass der Agent bei jeder Nachricht läuft, die du sendest.
 
-## Schritt 4: Das Tool Structure Output hinzufügen
+## Schritt 5: Das Tool Structure Output hinzufügen
 
 Wähle unter _Tool-Ablauf_ **Tool hinzufügen** und dann **Structure Output**. Lass _Eingabemodus_ auf **Feste Eingaben** und füge Folgendes in das Feld `grammar` ein:
 
@@ -132,33 +155,15 @@ _Feste Eingaben_ bedeutet, dass die Grammatik genau so verwendet wird, wie sie d
 
 Wähle **Änderungen speichern**. Achte danach in der Agentenliste darauf, dass der Schalter auf der Karte des Agenten eingeschaltet ist.
 
-## Schritt 5: Die Anweisung für den Bild-Prompt zu deinem Charakter hinzufügen
-
-Öffne deinen Charakter im Charakter-Editor. Füge auf dem Tab **Core Info** im Abschnitt **Szenario** diesen Satz hinzu:
-
-```text
-At the end of each message, write a description of the scene using keywords enclosed in <stable_diffusion_prompt></stable_diffusion_prompt> tags
-```
-
-![Der Abschnitt Szenario auf dem Bildschirm Charakter erstellen mit der Anweisung, die Szene in stable_diffusion_prompt-Tags zu beschreiben.](./character-scenario-instructions.jpg)
-
-Du kannst ändern, was der Prompt beschreibt. Wenn du statt der Umgebung Bilder deines Charakters möchtest, bitte zusätzlich um das Aussehen des Charakters, zum Beispiel:
-
-```text
-At the end of each message, describe what you look like right now, your pose, your clothing and your surroundings, using comma-separated keywords enclosed in <stable_diffusion_prompt></stable_diffusion_prompt> tags
-```
-
-Durch Kommas getrennte Schlüsselwörter eignen sich für Stable-Diffusion-1.5- und SDXL-Modelle. Neuere Modelle wie FLUX und Z-Image folgen ganzen Sätzen besser, für sie kannst du also stattdessen um „a short description in plain sentences“ (eine kurze Beschreibung in einfachen Sätzen) bitten.
-
 ## Schritt 6: Den Agenten mit deinem Charakter verknüpfen
 
-Agenten werden in Layla jedem Charakter einzeln zugewiesen:
+Agenten werden in Layla jedem Charakter einzeln zugewiesen, und der System-Prompt erreicht nur die Charaktere, denen der Agent zugewiesen ist:
 
 1. Wechsle im Charakter-Editor zum Tab **Erweitert**.
 2. Tippe auf **Agenten**, um **Agenten auswählen** zu öffnen, und wähle den Agenten zur Bilderzeugung aus.
 3. Tippe auf **Speichern**.
 
-Der integrierte Charakter Layla nutzt jeden aktivierten Agenten, für Layla genügt also der Schalter auf der Karte des Agenten.
+Der integrierte Charakter Layla nutzt jeden aktivierten Agenten, für Layla genügt also der Schalter auf der Karte des Agenten. Das bedeutet auch, dass Layla den System-Prompt erhält und nach jeder Antwort ein Bild schickt, solange der Agent eingeschaltet ist. Schalte ihn aus, wenn du ohne Bilder mit Layla chatten möchtest.
 
 ## Schritt 7: Chatten
 
@@ -186,7 +191,7 @@ The trail climbs past a waterfall, and the mist cools your face as we stop to lo
 <stable_diffusion_prompt>mountain trail, waterfall, mist, green valley, morning light, two hikers, wide shot</stable_diffusion_prompt>
 ```
 
-Die Grammatik bestimmt das Format, nicht den Inhalt. Was in den Tag kommt, stammt aus der Anweisung im _Szenario_ des Charakters, und deshalb braucht es beides.
+Die Grammatik bestimmt das Format, nicht den Inhalt. Was in den Tag kommt, stammt aus dem System-Prompt des Agenten, und deshalb braucht es beides.
 
 Eine Nebenwirkung von `fragment` ist, dass die Antwort selbst keine Zeilenumbrüche enthalten kann, sodass jede Antwort aus einem einzigen Absatz besteht. [Den Agenten anpassen](#den-agenten-anpassen) enthält eine Version der Grammatik, die mehrere Absätze erlaubt.
 
@@ -194,13 +199,13 @@ Eine Nebenwirkung von `fragment` ist, dass die Antwort selbst keine Zeilenumbrü
 
 Layla erzwingt Grammatiken nur für lokale GGUF-Modelle, die mit llama.cpp laufen. Selbst dann wird die Grammatik aus einer Anfrage entfernt, die Tools enthält. Das passiert, wenn der Charakter zusätzlich einen Agenten hat, den das Modell als Tool aufrufen kann.
 
-| Chatmodell                                             | Grammatik erzwungen | Was passiert                                                               |
-| ------------------------------------------------------ | ------------------- | -------------------------------------------------------------------------- |
-| Lokales GGUF-Modell                                    | Ja                  | Jede Antwort endet mit dem Tag.                                            |
-| Lokales GGUF-Modell mit Tool-Calling-Agenten           | Nein                | Das Modell folgt der Anweisung im _Szenario_ und fügt den Tag meist hinzu. |
-| Layla Cloud, eine Online-API oder ein LiteRT-LM-Modell | Nein                | Das Modell folgt der Anweisung im _Szenario_ und fügt den Tag meist hinzu. |
+| Chatmodell                                             | Grammatik erzwungen | Was passiert                                                                 |
+| ------------------------------------------------------ | ------------------- | ---------------------------------------------------------------------------- |
+| Lokales GGUF-Modell                                    | Ja                  | Jede Antwort endet mit dem Tag.                                              |
+| Lokales GGUF-Modell mit Tool-Calling-Agenten           | Nein                | Das Modell folgt dem System-Prompt des Agenten und fügt den Tag meist hinzu. |
+| Layla Cloud, eine Online-API oder ein LiteRT-LM-Modell | Nein                | Das Modell folgt dem System-Prompt des Agenten und fügt den Tag meist hinzu. |
 
-Ohne die Grammatik fügen die meisten leistungsfähigen Modelle den Tag trotzdem hinzu, weil die Anweisung danach verlangt, aber ein kleines Modell vergisst ihn gelegentlich. Wenn eine Antwort keinen Tag enthält, erzeugt Layla für diese Nachricht kein Bild.
+Ohne die Grammatik fügen die meisten leistungsfähigen Modelle den Tag trotzdem hinzu, weil der System-Prompt danach verlangt, aber ein kleines Modell vergisst ihn gelegentlich. Wenn eine Antwort keinen Tag enthält, erzeugt Layla für diese Nachricht kein Bild.
 
 ## Die Bilderzeugung schnell halten
 
@@ -213,7 +218,7 @@ Layla entlädt das Chatmodell, während es ein Bild erzeugt, um Speicher für da
 
 ## Den Agenten anpassen
 
-- **Mehrere Absätze erlauben.** Ersetze die Grammatik durch diese Version. Die Antwort kann Zeilenumbrüche enthalten, aber nicht das Zeichen `<`, und der Bild-Prompt muss in einer Zeile bleiben:
+- **Mehrere Absätze erlauben.** Ersetze die Grammatik durch diese Version und entferne „Write your reply itself as one paragraph“ aus dem System-Prompt. Die Antwort kann Zeilenumbrüche enthalten, aber nicht das Zeichen `<`, und der Bild-Prompt muss in einer Zeile bleiben:
 
   ```text
   root ::= reply "\n\n<stable_diffusion_prompt>" prompt "</stable_diffusion_prompt>"
@@ -223,10 +228,11 @@ Layla entlädt das Chatmodell, während es ein Bild erzeugt, um Speicher für da
   prompt ::= [^<\r\n]+
   ```
 
-- **Das Aussehen des Charakters einheitlich halten.** Ein Sprachmodell schreibt jeden Prompt neu, sodass ein Charakter von Bild zu Bild anders aussehen kann. Beschreibe die festen Merkmale des Charakters in der Anweisung im _Szenario_, etwa „always begin the prompt with: a woman in her late twenties, short red hair, green eyes, freckles“ (beginne den Prompt immer mit: eine Frau Ende zwanzig, kurze rote Haare, grüne Augen, Sommersprossen). Im Tab **Erweitert** kannst du außerdem **Bilder auf Basis des Profilbilds deines Charakters generieren** einschalten. Dann geht jedes Bild vom Profilbild aus, bei Modellen, die Image-to-Image unterstützen.
-- **Den Stil festlegen.** Füge der Anweisung einen Stil hinzu, zum Beispiel „watercolor illustration“ (Aquarellillustration) oder „35mm film photograph, natural light“ (35-mm-Filmfoto, natürliches Licht), damit alle Bilder zusammenpassen.
-- **Die Anweisung beim Agenten speichern.** Statt im _Szenario_ des Charakters kannst du die Anweisung in den **System-Prompt** des Agenten schreiben. Sie wird dann jedem Charakter hinzugefügt, dem der Agent zugewiesen ist, sodass du sie nur einmal schreiben musst.
-- **Nur bei manchen Nachrichten.** Wenn du nur dann ein Bild möchtest, wenn du darum bittest, ersetze den Trigger `.` durch einen regulären Ausdruck, der auf Wörter passt, die du verwendest, etwa `/picture|photo|show me/i`. Die Grammatik gilt dann nur für diese Nachrichten. Entferne auch die Anweisung „At the end of each message“, sonst fügt der Charakter den Tag weiterhin jeder Antwort hinzu.
+- **Das Aussehen des Charakters einheitlich halten.** Ein Sprachmodell schreibt jeden Prompt neu, sodass ein Charakter von Bild zu Bild anders aussehen kann. Beschreibe die festen Merkmale des Charakters im **Szenario** des Charakters auf dem Tab **Core Info**, etwa „Always begin the image prompt with: a woman in her late twenties, short red hair, green eyes, freckles“ (beginne den Bild-Prompt immer mit: eine Frau Ende zwanzig, kurze rote Haare, grüne Augen, Sommersprossen). Der System-Prompt des Agenten gilt für jeden Charakter, Merkmale eines einzelnen Charakters gehören also in diesen Charakter, nicht in den Agenten. Im Tab **Erweitert** kannst du außerdem **Bilder auf Basis des Profilbilds deines Charakters generieren** einschalten. Dann geht jedes Bild vom Profilbild aus, bei Modellen, die Image-to-Image unterstützen.
+- **Den Stil festlegen.** Ersetze im System-Prompt „and the art style“ durch einen festen Stil, zum Beispiel „and always end with: watercolor illustration, soft colors“ (und ende immer mit: Aquarellillustration, sanfte Farben), damit alle Bilder zusammenpassen. Wenn jeder Charakter seinen eigenen Stil haben soll, schreib den Stil stattdessen in das **Szenario** des Charakters.
+- **Sätze für neuere Bildmodelle schreiben.** FLUX und Z-Image folgen ganzen Sätzen besser als Schlüsselwortlisten. Ersetze für sie „as comma-separated keywords, under 50 words“ durch „as two or three plain sentences“ (als zwei oder drei einfache Sätze).
+- **Den Charakter statt der Umgebung zeigen.** Ersetze im System-Prompt den Satz, der mit „Describe only what can be seen“ beginnt, durch etwas wie „Describe what {{char}} looks like right now: pose, expression, clothing and surroundings.“ (Beschreibe, wie {{char}} gerade aussieht: Haltung, Gesichtsausdruck, Kleidung und Umgebung.) Layla ersetzt `{{char}}` durch den Namen des Charakters.
+- **Nur bei manchen Nachrichten.** Wenn du nur dann ein Bild möchtest, wenn du darum bittest, ersetze den Trigger `.` durch einen regulären Ausdruck, der auf Wörter passt, die du verwendest, etwa `/picture|photo|show me/i`. Die Grammatik gilt dann nur für diese Nachrichten, der System-Prompt wird aber weiterhin mit jeder Nachricht gesendet. Ändere seinen ersten Satz in „When {{user}} asks for a picture, end your reply with an image prompt that describes the scene.“ (Wenn {{user}} um ein Bild bittet, beende deine Antwort mit einem Bild-Prompt, der die Szene beschreibt.), sonst fügt der Charakter den Tag weiterhin jeder Antwort hinzu.
 - **Stattdessen einen Cloud-Bild-Agenten verwenden.** Die Agenten für [NanoGPT](/de/how-to-create-a-nanogpt-image-generation-agent-in-layla/), [OpenRouter](/de/how-to-use-the-openrouter-image-generation-agent/) und [Nano Banana](/de/how-to-use-the-google-nano-banana-image-generation-agent/) lesen denselben `<stable_diffusion_prompt>`-Tag und senden ihn an einen Online-Bilddienst. Weise einen davon zusammen mit diesem Agenten zu und stelle das Bildmodell auf **Keine Bildgenerierung**, damit du nicht zwei Bilder bekommst. Jedes Bild wird dann vom Guthaben dieses Dienstes bezahlt.
 
 ## Fehlerbehebung
@@ -237,7 +243,7 @@ Prüfe, ob der Charakter ein Bildgenerierungsmodell hat oder ob in den Inferenz-
 
 ### Die Antwort enthält keinen Bild-Prompt-Tag
 
-Entweder ist der Agent nicht gelaufen, oder die Grammatik wurde nicht erzwungen. Prüfe, ob der Schalter des Agenten eingeschaltet ist und ob er in der Liste **Agenten** des Charakters ausgewählt ist. Wenn du mit einem Cloud-Modell, einem LiteRT-LM-Modell oder einem lokalen Modell mit zugewiesenen Tool-Calling-Agenten chattest, wird die Grammatik nicht angewendet, und der Tag hängt allein von der Anweisung ab. Mach die Anweisung deutlicher oder verschiebe sie in den **System-Prompt** des Agenten.
+Entweder ist der Agent nicht gelaufen, oder die Grammatik wurde nicht erzwungen. Prüfe, ob der Schalter des Agenten eingeschaltet ist und ob er in der Liste **Agenten** des Charakters ausgewählt ist. Wenn du mit einem Cloud-Modell, einem LiteRT-LM-Modell oder einem lokalen Modell mit zugewiesenen Tool-Calling-Agenten chattest, wird die Grammatik nicht angewendet, und der Tag hängt allein vom System-Prompt ab. Prüfe, ob das Feld **System-Prompt** des Agenten den Text aus [Schritt 3](#schritt-3-den-system-prompt-schreiben) enthält. Wenn du den Agenten nach einer früheren Version dieser Anleitung gebaut hast, ist das Feld leer, und die Anweisung steht stattdessen im **Szenario** des Charakters. Füge den System-Prompt in den Agenten ein, danach kannst du die alte Anweisung aus dem Charakter entfernen.
 
 ### Jede Antwort besteht aus einem Absatz
 
@@ -255,7 +261,7 @@ Layla lädt das Chatmodell nach jedem Bild neu. Siehe [Die Bilderzeugung schnell
 
 ### Wie bringe ich meinen KI-Charakter dazu, zu jeder Nachricht ein Bild zu senden?
 
-Gib dem Charakter ein Bildgenerierungsmodell, füge seinem _Szenario_ eine Anweisung hinzu, die am Ende jeder Nachricht eine Beschreibung der Szene in `<stable_diffusion_prompt>`-Tags verlangt, und weise ihm diesen Agenten zu. Der Agent sorgt dafür, dass jede Antwort mit dem Tag endet, und Layla erzeugt daraus ein Bild.
+Gib dem Charakter ein Bildgenerierungsmodell und weise ihm diesen Agenten zu. Der System-Prompt des Agenten fordert den Charakter auf, jede Antwort mit einer Beschreibung der Szene in `<stable_diffusion_prompt>`-Tags zu beenden, seine Grammatik sorgt dafür, dass der Tag vorhanden ist, und Layla erzeugt daraus ein Bild.
 
 ### Funktioniert KI-Rollenspiel mit Bilderzeugung offline?
 
@@ -263,7 +269,7 @@ Ja. Mit einem lokalen GGUF-Chatmodell und einem in Local Dream heruntergeladenen
 
 ### Funktioniert es mit Layla Cloud oder einem Online-API-Modell?
 
-Ja, aber für diese Modelle wird die Grammatik nicht erzwungen, der Tag hängt also davon ab, ob das Modell der Anweisung im _Szenario_ folgt. Die meisten leistungsfähigen Modelle tun das.
+Ja, aber für diese Modelle wird die Grammatik nicht erzwungen, der Tag hängt also davon ab, ob das Modell dem System-Prompt des Agenten folgt. Die meisten leistungsfähigen Modelle tun das.
 
 ### Kostet es etwas?
 
@@ -287,7 +293,7 @@ Ja. _Structure Output_ akzeptiert jede GBNF-Grammatik, mit derselben Methode las
 
 ## Fazit
 
-Der Agent zur Bilderzeugung besteht aus einem Trigger und einer Grammatik. Die Anweisung im _Szenario_ des Charakters verlangt eine Beschreibung der Szene, die Grammatik sorgt dafür, dass jede Antwort damit in einem `<stable_diffusion_prompt>`-Tag endet, und Laylas Bilderzeugung macht daraus ein Bild. Mit einem lokalen Chatmodell und einem Bildmodell auf dem Gerät bekommst du so KI-Rollenspiel mit einem Bild zu jeder Szene, vollständig auf deinem Android-Smartphone erzeugt.
+Der Agent zur Bilderzeugung besteht aus einem System-Prompt, einem Trigger und einer Grammatik. Der System-Prompt verlangt von jedem zugewiesenen Charakter eine Beschreibung der Szene, die Grammatik sorgt dafür, dass jede Antwort damit in einem `<stable_diffusion_prompt>`-Tag endet, und Laylas Bilderzeugung macht daraus ein Bild. Mit einem lokalen Chatmodell und einem Bildmodell auf dem Gerät bekommst du so KI-Rollenspiel mit einem Bild zu jeder Szene, vollständig auf deinem Android-Smartphone erzeugt.
 
 ## Den Agenten herunterladen
 
