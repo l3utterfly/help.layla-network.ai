@@ -30,7 +30,7 @@ keywords:
   - local LLM with cloud image generation
   - Layla image generation Agent
   - Layla Agents
-lastUpdated: 2026-11-14
+lastUpdated: 2026-12-08
 ---
 
 **OpenRouter image generation gives you one API key for image models from many companies, including FLUX from Black Forest Labs, Seedream from ByteDance, Nano Banana from Google and GPT Image from OpenAI.** This guide connects the OpenRouter image generation API to Layla, an AI chat app for Android, so your AI characters can send pictures in chat. When a character describes a picture in its reply, a Layla Agent sends that description to OpenRouter, receives the finished image, and shows it in the conversation.
@@ -176,13 +176,13 @@ Open your _Inference Settings_, scroll to the _Image Generation_ section, and se
 
 Layla's built-in image generation reads the same `<stable_diffusion_prompt>` tag from a character's reply. If a model is still selected, Layla generates its own image from the tag and you receive two pictures. With _No Image Generation_ selected, the tag is left for the Agent. [How to enable image generation in Layla](/how-to-enable-image-generation-in-layla/) shows where this setting is.
 
+The model in Inference Settings is only the default. A custom character can have its own image generation model, which takes its place. If the character you will chat with has one, open the character editor, go to the **Advanced** tab, tap **Image generation** and choose **No Image Generation** there too. [Configure image generation for each character](/how-to-enable-image-generation-in-layla/#configure-image-generation-for-each-character) shows where this is.
+
 ### Step 2: Import the Agent
 
 Download the Agent file at the end of this article. Open the _Agents_ mini-app and use the **Import** button at the top right to import it. The Agent is named _OpenRouter: generate image_, and its card lists the two tools it uses: _Eval_ and _Display Image_.
 
-Make sure the switch at the top right of the Agent's card is on.
-
-If you already use the [Nano Banana Agent](/how-to-use-the-google-nano-banana-image-generation-agent/) or another Agent that reacts to `<stable_diffusion_prompt>`, turn it off. Otherwise both Agents run on every image request, and you pay for two pictures.
+If you already use the [Nano Banana Agent](/how-to-use-the-google-nano-banana-image-generation-agent/) or another Agent that reacts to `<stable_diffusion_prompt>`, detach it from your character in [Step 4](#step-4-attach-the-agent-to-your-character). Otherwise both Agents run on every image request, and you pay for two pictures.
 
 ### Step 3: Add your API key
 
@@ -196,7 +196,17 @@ Replace `PUT YOUR API KEY HERE` with your key, and keep the quotation marks. Sav
 
 Your key is now stored inside the Agent. Before you share or upload the Agent file anywhere, replace the key with the placeholder again.
 
-### Step 4: Ask for an image
+### Step 4: Attach the Agent to your character
+
+Agents in Layla are attached to each character separately:
+
+1. In the character editor, go to the **Advanced** tab.
+2. Tap **Agents** to open **Select Agents**, and select the OpenRouter Agent.
+3. Tap **Save**.
+
+The built-in Layla character uses every enabled Agent, so for Layla, turn on the switch on the Agent's card in the _Agents_ mini-app instead. An imported Agent starts switched off.
+
+### Step 5: Ask for an image
 
 Start a chat and ask for a picture, for example "show me a lighthouse on a cliff at dusk". The character replies with an image description, the Agent runs, and the picture appears in the chat after a few seconds.
 
@@ -208,7 +218,7 @@ An Agent has three parts: a system prompt, a trigger, and a list of tools that r
 
 ### 1. The system prompt
 
-The system prompt is an instruction that Layla adds to the conversation whenever the Agent is enabled:
+The system prompt is an instruction that Layla adds to the conversation whenever the Agent is attached to the character you are chatting with:
 
 ```text
 When the user asks you to generate, draw or create an image, write a detailed
@@ -430,7 +440,7 @@ A language model writes each image description from scratch, so without guidance
 
 The system prompt, the regex trigger, and the _Display Image_ step stay the same for any image service. Only the script changes, which is why this Agent and the [Nano Banana Agent](/how-to-use-the-google-nano-banana-image-generation-agent/) differ only in their request and response handling. A few ideas build on it:
 
-- **Keep two versions.** Duplicate the Agent, give each copy a different `MODEL_ID`, and turn on the one you want. Only one should be enabled at a time, because both react to the same tag.
+- **Keep two versions.** Duplicate the Agent, give each copy a different `MODEL_ID`, and attach the one you want to your character. Attach only one at a time, because both react to the same tag.
 - **Ask the model for more than a description.** The system prompt can request a few fields instead of free text, for example a short JSON object with a `prompt` and an `aspect_ratio`. The script then reads the fields from the captured text. Keep the placeholder inside a string literal, as the Agent does with `PROMPT`, and parse the text in your own code.
 - **Control where your prompt goes.** OpenRouter can restrict a request to providers that do not train on your data. Add `payload.provider = { data_collection: 'deny' };` to the script, or set the same preference for your whole account on OpenRouter's [privacy settings page](https://openrouter.ai/settings/privacy). If no provider of the model meets the condition, the request fails with an error.
 - **Do something other than images.** Choose a different tag, let _Eval_ call a different API, and finish with the _Provide Context_ tool so the character can talk about the result. The [Brave Search Agent](/how-to-create-a-brave-search-agent/) is an example of this flow.
@@ -471,7 +481,7 @@ Yes. Layla imports [TavernPNG character cards](/how-to-import-tavernpng-characte
 
 ### Why did I get two images?
 
-Either Layla's built-in image generation is still enabled, or another Agent that reacts to `<stable_diffusion_prompt>` is turned on. Select _No Image Generation_ in the Inference Settings and turn off other image Agents.
+Either Layla's built-in image generation is still enabled, or another Agent that reacts to `<stable_diffusion_prompt>` is attached to the character. Select _No Image Generation_ in the Inference Settings and in the character's own image generation setting, and detach other image Agents.
 
 ### The Agent says "Set API_KEY in this agent first."
 
@@ -505,7 +515,7 @@ Layla is built as an offline AI assistant for Android, and its local models rema
   <div class="file-download-info">
     <span class="file-download-label">Agent file</span>
     <span class="file-download-name">openrouter-generate-image.json</span>
-    <span class="file-download-hint">Use the <em>Import</em> button in the Agents mini-app to import it, then add your API key.</span>
+    <span class="file-download-hint">Use the <em>Import</em> button in the Agents mini-app to import it, add your API key, then attach it to your character.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-use-the-openrouter-image-generation-agent/openrouter-generate-image.json" download="openrouter-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
 </div>

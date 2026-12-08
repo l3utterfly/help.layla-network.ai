@@ -28,7 +28,7 @@ keywords:
   - Layla Agents
   - Eval tool
   - Stable Diffusion alternative
-lastUpdated: 2026-10-28
+lastUpdated: 2026-12-08
 ---
 
 **A custom image generation Agent turns Layla into an AI chatbot that generates images with any service that offers an API, instead of being limited to the models built into the app.** When your AI character describes a picture in its reply, the Agent sends that description to the service, receives the finished image, and shows it in your chat.
@@ -165,13 +165,15 @@ Open your _Inference Settings_, scroll to the _Image Generation_ section, and se
 
 Layla's built-in image generation reads the same `<stable_diffusion_prompt>` tag from a character's reply. If a model is still selected, Layla generates its own image from the tag and you receive two pictures. With _No Image Generation_ selected, the tag is left for the Agent. [How to enable image generation in Layla](/how-to-enable-image-generation-in-layla/) shows where this setting is.
 
+The model in Inference Settings is only the default. A custom character can have its own image generation model, which takes its place. If the character you will chat with has one, open the character editor, go to the **Advanced** tab, tap **Image generation** and choose **No Image Generation** there too. [Configure image generation for each character](/how-to-enable-image-generation-in-layla/#configure-image-generation-for-each-character) shows where this is.
+
 ### Step 2: Import the Agent
 
 Download the Agent file at the end of this article. Open the _Agents_ mini-app and use the **Import** button at the top right to import it. The Agent is named _Google Nano Banana: generate image_, and its card lists the two tools it uses: _Eval_ and _Display Image_.
 
 ![The Agents mini-app showing the imported Google Nano Banana Agent with its Eval and Display Image tools and Edit, Test and More buttons.](./imported-agent.jpg)
 
-Make sure the switch at the top right of the Agent's card is on. In the screenshot it is still off.
+An imported Agent starts switched off, as in the screenshot. [Step 4](#step-4-attach-the-agent-to-your-character) explains how to make it run for your character.
 
 ### Step 3: Add your API key
 
@@ -185,7 +187,17 @@ Replace `PUT YOUR API KEY HERE` with your key, and keep the quotation marks. Sav
 
 Your key is now stored inside the Agent. Before you share or upload the Agent file anywhere, replace the key with the placeholder again.
 
-### Step 4: Ask for an image
+### Step 4: Attach the Agent to your character
+
+Agents in Layla are attached to each character separately:
+
+1. In the character editor, go to the **Advanced** tab.
+2. Tap **Agents** to open **Select Agents**, and select the Nano Banana Agent.
+3. Tap **Save**.
+
+The built-in Layla character uses every enabled Agent, so for Layla, turn on the switch on the Agent's card in the _Agents_ mini-app instead. An imported Agent starts switched off.
+
+### Step 5: Ask for an image
 
 Start a chat and ask for a picture, for example "show me a lighthouse on a cliff at dusk". The character replies with an image description, the Agent runs, and the picture appears in the chat after a few seconds, as in the screenshot at the top of this article.
 
@@ -197,7 +209,7 @@ An Agent has three parts: a system prompt, a trigger, and a list of tools that r
 
 ### 1. The system prompt
 
-The system prompt is an instruction that Layla adds to the conversation whenever the Agent is enabled:
+The system prompt is an instruction that Layla adds to the conversation whenever the Agent is attached to the character you are chatting with:
 
 ```text
 When the user asks you to generate, draw or create an image, write a detailed
@@ -414,7 +426,7 @@ A language model writes each image description from scratch, so without guidance
 
 - **Describe the character once.** In the character's _Scenario_, add an instruction such as: "Whenever you write a `<stable_diffusion_prompt>`, begin with this description of yourself: a woman in her late twenties with short red hair, green eyes and freckles. Then describe the scene." The model repeats the appearance in every prompt, which helps the image model draw the same character each time.
 - **Fix the art style.** Add a style to the same instruction, for example "35mm film photograph, natural light" or "watercolor illustration". [How to use the Perchance image generation Agent](/how-to-use-the-perchance-image-generation-agent/) describes the same approach, and it works with any Agent that uses this tag.
-- **Generate an image after every message.** Add an instruction to the _Scenario_ to end each reply with the tag, as in [Creating an image generation Agent](/creating-an-image-generation-agent/). Every reply then comes with a picture, which suits AI roleplay and storytelling. Each picture is billed, so this costs more than asking for images on request.
+- **Generate an image after every message.** Add an instruction to the _Scenario_ to end each reply with the tag, as in [AI roleplay with image generation](/creating-an-image-generation-agent/). Every reply then comes with a picture, which suits AI roleplay and storytelling. Each picture is billed, so this costs more than asking for images on request.
 - **Use reference images.** Nano Banana models can also take an image as input, which helps a character keep the same face. This Agent sends text only, so adding a reference image to the request is a good next project.
 
 ## Use the same pattern for other Agents
@@ -433,7 +445,7 @@ When you write your own Agent, a few habits from this one are worth keeping:
 - **Always set a timeout.** A request that never finishes is worse than one that fails with a message.
 - **Return something readable on failure.** The error text is what the **Test** button shows, so make it say what went wrong.
 - **Hand over a path, not a payload.** The script saves the image and passes a short path to the next tool, which keeps large data out of the chain.
-- **Pick one Agent per tag.** If you build another Agent that reacts to `<stable_diffusion_prompt>`, disable this one. Alternatively, give the new Agent a distinctive tag in both its system prompt and its trigger.
+- **Pick one Agent per tag.** If you build another Agent that reacts to `<stable_diffusion_prompt>`, attach only one of them to a character. Alternatively, give the new Agent a distinctive tag in both its system prompt and its trigger.
 - **Treat `{{match$1}}` as code.** The captured text is pasted into the script before it runs, so wrap it in a string literal and tell the model which characters to avoid.
 
 ## Frequently asked questions
@@ -468,7 +480,7 @@ Yes. Google applies its own safety policies to the Gemini API, and a request it 
 
 ### Why did I get two images?
 
-Layla's built-in image generation is probably still enabled. Select _No Image Generation_ in the Inference Settings so that only the Agent handles the tag.
+Either Layla's built-in image generation is still enabled, or another Agent that reacts to `<stable_diffusion_prompt>` is attached to the character. Select _No Image Generation_ in the Inference Settings and in the character's own image generation setting, and detach other image Agents, so that only this Agent handles the tag.
 
 ### The Agent says "Set API_KEY in this agent first."
 
@@ -510,7 +522,7 @@ Layla's local models remain the choice for fully offline image generation. Agent
   <div class="file-download-info">
     <span class="file-download-label">Agent file</span>
     <span class="file-download-name">google-nano-banana-generate-image.json</span>
-    <span class="file-download-hint">Use the <em>Import</em> button in the Agents mini-app to import it, then add your API key.</span>
+    <span class="file-download-hint">Use the <em>Import</em> button in the Agents mini-app to import it, add your API key, then attach it to your character.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-use-the-google-nano-banana-image-generation-agent/google-nano-banana-generate-image.json" download="google-nano-banana-generate-image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
 </div>

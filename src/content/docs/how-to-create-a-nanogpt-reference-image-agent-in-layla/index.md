@@ -31,7 +31,7 @@ keywords:
   - Layla JavaScript Agent
   - Layla image generation Agent
   - Layla Agents
-lastUpdated: 2026-11-29
+lastUpdated: 2026-12-08
 ---
 
 **A reference image Agent sends one or more photos of a person to an image model together with each prompt, so the same face appears in every picture your AI character sends.** This guide builds that Agent in Layla, an AI chat app for Android, using NanoGPT's MiniMax H3 Image Edit model. When your character describes a picture in its reply, the Agent downloads your reference photos, sends them to NanoGPT with the description, saves the image it gets back, and shows it in the conversation.
@@ -148,7 +148,9 @@ Open your _Inference Settings_, scroll to the _Image Generation_ section, and se
 
 Layla's built-in image generation reads the same `<stable_diffusion_prompt>` tag from a character's reply. If a model is still selected, Layla generates its own image from the tag and you receive two pictures. With _No Image Generation_ selected, the tag is left for the Agent.
 
-If you also use the [NanoGPT image generation Agent](/how-to-create-a-nanogpt-image-generation-agent-in-layla/), the [OpenRouter Agent](/how-to-use-the-openrouter-image-generation-agent/), the [Nano Banana Agent](/how-to-use-the-google-nano-banana-image-generation-agent/) or another Agent that reacts to `<stable_diffusion_prompt>`, turn it off for the same reason.
+The model in Inference Settings is only the default. A custom character can have its own image generation model, which takes its place. If the character you will chat with has one, open the character editor, go to the **Advanced** tab, tap **Image generation** and choose **No Image Generation** there too. [Configure image generation for each character](/how-to-enable-image-generation-in-layla/#configure-image-generation-for-each-character) shows where this is.
+
+If you also use the [NanoGPT image generation Agent](/how-to-create-a-nanogpt-image-generation-agent-in-layla/), the [OpenRouter Agent](/how-to-use-the-openrouter-image-generation-agent/), the [Nano Banana Agent](/how-to-use-the-google-nano-banana-image-generation-agent/) or another Agent that reacts to `<stable_diffusion_prompt>`, detach it from your character for the same reason, as described in [Step 9](#step-9-attach-the-agent-to-your-character).
 
 ## Step 2: Create a new Agent
 
@@ -158,7 +160,7 @@ Open the _Agents_ mini-app. The quickest way to start a new Agent is to copy an 
 2. On the copy, select **Edit**. The _Edit Agent_ screen opens with the Agent's details, its triggers and its tool flow.
 3. Remove the copy's existing triggers with the trash icon on each one, and remove each of its tools with **Remove tool**, so you start with an empty Agent.
 
-If you would rather skip the building steps, download the Agent file from this article and use the **Import** button at the top of the _Agents_ mini-app instead. Then continue at [Step 7](#step-7-add-your-api-key-and-reference-images). An imported Agent starts switched off, so turn on the switch on its card.
+If you would rather skip the building steps, download the Agent file from this article and use the **Import** button at the top of the _Agents_ mini-app instead. Then continue at [Step 7](#step-7-add-your-api-key-and-reference-images).
 
 ## Step 3: Name the Agent and add the system prompt
 
@@ -335,7 +337,7 @@ Select **Add tool** again and choose **Display Image**. It appears below _Eval_ 
 {{input}}
 ```
 
-Select **Save changes**. Back in the Agent list, make sure the switch on the Agent's card is on.
+Select **Save changes**.
 
 ## Step 7: Add your API key and reference images
 
@@ -375,7 +377,17 @@ The _Activity_ list shows each tool's status as it runs, along with the script's
 
 The test does not put the picture in a chat. Once the test passes, try the Agent in a real conversation.
 
-## Step 9: Ask for an image in chat
+## Step 9: Attach the Agent to your character
+
+Agents in Layla are attached to each character separately:
+
+1. In the character editor, go to the **Advanced** tab.
+2. Tap **Agents** to open **Select Agents**, and select the NanoGPT Reference Image Agent.
+3. Tap **Save**.
+
+The built-in Layla character uses every enabled Agent, so for Layla, turn on the switch on the Agent's card in the _Agents_ mini-app instead. An imported Agent starts switched off.
+
+## Step 10: Ask for an image in chat
 
 Start a chat and ask for a picture, for example "show me a picture of you walking on the beach at sunset". The character replies with an image prompt at the end of its message, the Agent runs, and the picture appears in the chat a little later. The person in the picture should be the person from your reference image.
 
@@ -385,7 +397,7 @@ This section explains each part of the Agent. The parts it shares with the first
 
 ### 1. The system prompt
 
-An Agent's system prompt is added to your character's system prompt on every turn while the Agent is enabled. Layla replaces `{{user}}` with your name before the prompt reaches the model.
+An Agent's system prompt is added to your character's system prompt on every turn while the Agent is attached to that character. Layla replaces `{{user}}` with your name before the prompt reaches the model.
 
 This prompt is shorter than the one in the first NanoGPT Agent, because the reference image does part of the work:
 
@@ -630,19 +642,23 @@ _Display Image_ receives the file name through `{{input}}`, finds the file in th
 - **Sharper pictures.** Set `RESOLUTION` to `"2k"`. Each image then costs $0.09 instead of $0.03.
 - **Use a different model.** Change `MODEL` to another model that accepts reference images, and `RESOLUTION` to a value from its `supported_parameters` in the catalog. Some models use size names such as `1024x1024`, and some accept fewer than nine references, so check both. If the new model takes fewer references, change the `9` in the reference check to match.
 - **A different reference for each character.** The references are part of the Agent, so every character that uses it gets the same face. For a second character, duplicate the Agent, give the copy its own references, and turn on only the Agent for the character you are chatting with.
-- **Generate an image after every message.** Change the system prompt to ask for an image prompt of the current scene at the end of every reply, as in [Creating an image generation Agent](/creating-an-image-generation-agent/). This suits AI roleplay, but every reply then costs one picture.
+- **Generate an image after every message.** Change the system prompt to ask for an image prompt of the current scene at the end of every reply, as in [AI roleplay with image generation](/creating-an-image-generation-agent/). This suits AI roleplay, but every reply then costs one picture.
 
-Only one image Agent should be switched on at a time, because they all react to the same tag.
+Attach only one image Agent to a character at a time, because they all react to the same tag.
 
 ## Troubleshooting
 
 ### Why did I get two images?
 
-Either Layla's built-in image generation is still enabled, or another Agent that reacts to `<stable_diffusion_prompt>` is switched on. Select _No Image Generation_ in the Inference Settings and turn off other image Agents.
+Either Layla's built-in image generation is still enabled, or another Agent that reacts to `<stable_diffusion_prompt>` is attached to the character. Select _No Image Generation_ in the Inference Settings and in the character's own image generation setting, and detach other image Agents.
 
 ### The Agent says "Set API_KEY in the NanoGPT Reference Image agent."
 
 The key placeholder is still in the code. Open the Agent, edit the _Eval_ code, and replace `YOUR_NANOGPT_API_KEY` with your key.
+
+### The character never writes the tag
+
+Check that the Agent is selected in the character's **Agents** list, or, for the built-in Layla character, that its switch is on. Otherwise its system prompt is not added to the chat, and the character does not know it can send pictures.
 
 ### The character writes the tag but nothing happens
 
@@ -693,7 +709,7 @@ Only use photos of yourself, of people who have agreed to it, or images licensed
 
 ### Does this work with the first NanoGPT image Agent?
 
-They are separate Agents that react to the same tag, so switch on only one of them at a time. Both can use the same NanoGPT API key. The [first NanoGPT Agent](/how-to-create-a-nanogpt-image-generation-agent-in-layla/) generates images from text alone and offers cheaper models, while this one keeps a person consistent.
+They are separate Agents that react to the same tag, so attach only one of them to a character at a time. Both can use the same NanoGPT API key. The [first NanoGPT Agent](/how-to-create-a-nanogpt-image-generation-agent-in-layla/) generates images from text alone and offers cheaper models, while this one keeps a person consistent.
 
 ### Are my reference images private?
 
@@ -719,7 +735,7 @@ Layla's local models remain the choice for fully private, offline chat and image
   <div class="file-download-info">
     <span class="file-download-label">Agent file</span>
     <span class="file-download-name">nanogpt-reference-image-agent.json</span>
-    <span class="file-download-hint">Use the <em>Import</em> button in the Agents mini-app to import it, then add your API key and reference images.</span>
+    <span class="file-download-hint">Use the <em>Import</em> button in the Agents mini-app to import it, add your API key and reference images, then attach it to your character.</span>
   </div>
   <a class="file-download-button" href="/assets/articles/how-to-create-a-nanogpt-reference-image-agent-in-layla/nanogpt-reference-image-agent.json" download="nanogpt-reference-image-agent.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
 </div>
