@@ -3,6 +3,7 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { satteriHeadingAnchors } from "./src/lib/satteri-heading-anchors.mjs";
+import { satteriTableScroll } from "./src/lib/satteri-table-scroll.mjs";
 
 export default defineConfig({
   site: "https://help.layla-network.ai",
@@ -16,7 +17,7 @@ export default defineConfig({
     },
   },
   markdown: {
-    processor: satteri({ hastPlugins: [satteriHeadingAnchors()] }),
+    processor: satteri({ hastPlugins: [satteriHeadingAnchors(), satteriTableScroll()] }),
   },
   integrations: [react(), sitemap()],
 });
